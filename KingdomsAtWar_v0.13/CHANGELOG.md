@@ -326,3 +326,9 @@ FREE mostra 0/4 porque os quatro lugares disponíveis no motor atual estão ocup
 ## v0.21 - musica dos Insepultos
 - 6 musicas novas em `tools/music.py` (ids 6..11, `SONG_SIDE_STEP`): titulo/briefing (la menor harmonica, 66 bpm, oboe, vibrafone e tons), calma (mi menor, 60 bpm, flauta e violao), batalha (144 bpm, tons e caixa pesados, trompete e oboe), vitoria, derrota e fim da campanha. `music_play(id)` soma `SONG_SIDE_STEP` quando `side==1`; `music_cur`/`music_side` evitam reiniciar a mesma faixa e trocam de faixa ao escolher o lado.
 - Bancos das musicas movidos para 74..86 (70..73 sao codigo, icones e textos). `music.tcl`, `music_render.tcl` e `undead_campaign.tcl` leem os bancos de `music_data.h`; o ultimo confere calma e batalha dos mortos. Trilha de referencia: `entrega/trilha_FM_insepultos_v0.21.mp3`.
+
+## v0.22 - regras dos Insepultos
+- `src/factions.h`: regras que valem so para o jogador com `side==1` (a campanha humana nao muda): vida (`hp_u`: escravo 28, guerreiro/chacal 40, arqueiro 28, cameleiro 60, sarcofago 88), custos (`recruit_*_u`: escravo 6 de ouro, arqueiro 10, cameleiro 20, chacal 6 de madeira; tumulo 12 de madeira) e tumulos com 3 vagas.
+- **Colheita de almas** (+3 de ouro por inimigo derrubado), **ressurgimento** unico de soldados com metade da vida (mascara `revived`, aviso "ELE RESSURGIU!"), **regeneracao** de 1 de vida a cada 3 s fora de combate (`end_check`). Barra de vida e HUD usam `HPK`.
+- Teste `undead_rules.tcl`: vida inicial, regeneracao, custo do escravo, ressurgimento e colheita.
+- Limite: nao ha unidade nova (sem arte); a IA nunca usa estas regras.

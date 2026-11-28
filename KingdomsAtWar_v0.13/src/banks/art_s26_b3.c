@@ -59,7 +59,11 @@ void combat_impact(u8 t,u8 damage,u8 owner) __banked {
  } else {
   if(!combat_alive(t) || units[t].owner==owner)return;
   if(!units[t].owner && research_level && unit_kind[t]>=1 && unit_kind[t]<=5 && damage>1)--damage;
-  hurt_flash[t]=8;if(unit_hp[t]>damage)unit_hp[t]-=damage;else die(t);
+  hurt_flash[t]=8;
+  if(unit_hp[t]>damage)unit_hp[t]-=damage;
+  else if(side && t<N && !(revived&(1<<t)) && unit_kind[t]>=1 && unit_kind[t]<=4) { /* the Unburied: every soldier rises once, at half health */
+   revived|=(u8)(1<<t);unit_hp[t]=HPK(unit_kind[t])>>1;hud_dirty=3;ui_note_id=TXT_NOTE_REVIVE;ui_note_t=3;sfx_play(SFX_TRAINED);
+  } else {if(side && owner==0 && t>=N)gold+=3; /* soul harvest */die(t);}
  }
  if(t&128)structure_dirty(t&127);
  ++combat_hits;sprites_dirty=3;
@@ -83,7 +87,8 @@ void combat_init(void) __banked {
  u8 i,x,y;
  for(i=0;i<PS;++i)shot_time[i]=0;
  combat_shots=shot_active=0;combat_active=0;combat_hits=combat_kills=combat_buildings=enemy_kills=0;enemy_selected=NONE;command_last=0;
- for(i=0;i<RN;++i) {shot_time[i]=0;unit_hp[i]=i<unit_count?unit_max_hp[unit_kind[i]]:0;combat_target[i]=NONE;attack_cooldown[i]=attack_flash[i]=hurt_flash[i]=0;}
+ revived=0;
+ for(i=0;i<RN;++i) {shot_time[i]=0;unit_hp[i]=i<unit_count?HPK(unit_kind[i]):0;combat_target[i]=NONE;attack_cooldown[i]=attack_flash[i]=hurt_flash[i]=0;}
  for(i=0;i<N;++i){stance[i]=0;auto_hx[i]=255;}
  for(i=0;i<BMAX;++i) {building_owner[i]=0;building_hp[i]=i?0:240;}
  nav_base_dirty=1;
@@ -363,7 +368,7 @@ static void number(c8* p,u8 value) {p[0]='0'+value/100;p[1]='0'+value/10%10;p[2]
 u8 combat_context(void) __banked {
  c8 text[30];u8 i=0,hp,max;const c8* name;
  if(enemy_selected!=NONE) {u8 t=enemy_selected;if(t&128) {u8 bt=buildings[t&127].type;hp=building_hp[t&127];max=bt?96:180;name=bt?bname_f(bt,(u8)(1-side)):tr(TXT_ENEMY_KEEP);}else {hp=unit_hp[t];max=48;name=side?rname_f(unit_kind[t],0):tr(TXT_ENEMY_SWORD);}}
- else if(selected!=NONE && unit_kind[selected]>=1 && unit_kind[selected]<=5) {hp=unit_hp[selected];max=unit_max_hp[unit_kind[selected]];name=rname(unit_kind[selected]);}
+ else if(selected!=NONE && unit_kind[selected]>=1 && unit_kind[selected]<=5) {hp=unit_hp[selected];max=HPK(unit_kind[selected]);name=rname(unit_kind[selected]);}
  else return 0;
  while(*name)text[i++]=*name++;text[i++]=' ';{const c8* h=tr(TXT_HP);text[i++]=h[0];text[i++]=h[1];}text[i++]=' ';number(text+i,hp);i+=3;text[i++]='/';number(text+i,max);i+=3;
  if(enemy_selected==NONE && selected!=NONE) {u8 d=military_damage(unit_kind[selected],0);text[i++]=' ';text[i++]='A';text[i++]='0'+d/10;text[i++]='0'+d%10;text[i++]=' ';text[i++]='D';text[i++]=research_level?'1':'0';text[i]=0;}

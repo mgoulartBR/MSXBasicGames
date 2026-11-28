@@ -636,7 +636,7 @@ void ae_occ(u8 i) {
 }
 void bar_calc(u8 i) {
  bar_sig[i]=unit_hp[i]|((u16)unit_kind[i]<<8);
- {u8 w=(u8)(((u8)((u16)unit_hp[i]*16/unit_max_hp[unit_kind[i]])+1)>>1);bar_w[i]=w>8?8:w;}
+ {u8 w=(u8)(((u8)((u16)unit_hp[i]*16/(i<N?HPK(unit_kind[i]):unit_max_hp[unit_kind[i]]))+1)>>1);bar_w[i]=w>8?8:w;}
 }
 static u8 ab_i,ab_w,ab_y;static u16 ab_x;
 static const u8 cbw=CELL_BAR_WHITE,ccross=CELL_CROSS,cba=CELL_BAR_ALLY,cbe=CELL_BAR_ENEMY;

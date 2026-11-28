@@ -4,7 +4,7 @@ u8 has_building(u8 type) __banked {
  u8 i;for(i=0;i<building_count;++i)if(!building_owner[i] && buildings[i].state==2 && buildings[i].type==type)return 1;return 0;
 }
 u8 population_limit(void) __banked {
- u8 i,n=4;for(i=1;i<building_count;++i)if(!building_owner[i] && buildings[i].state==2 && buildings[i].type==1)n+=2;
+ u8 i,n=4;for(i=1;i<building_count;++i)if(!building_owner[i] && buildings[i].state==2 && buildings[i].type==1)n+=side?3:2; /* tombs hold 3 */
  return n>N?N:n;
 }
 u8 population_free(void) __banked {
@@ -26,7 +26,7 @@ void building_refresh(u8 id) __banked {
 }
 u8 placement_valid(u8 x,u8 y) __banked {
  u8 dx,dy,i,n=building_size(build_kind);
- if(!build_unlocked(build_kind) || x+n>map_w || y+n>map_h || wood<build_wood[build_kind] || gold<build_gold[build_kind])return 0;
+ if(!build_unlocked(build_kind) || x+n>map_w || y+n>map_h || wood<BW(build_kind) || gold<BG(build_kind))return 0;
  for(i=1;i<BMAX;++i)if(!buildings[i].state)break;
  if(i==BMAX)return 0;
  for(dy=y;dy<y+n;++dy)for(dx=x;dx<x+n;++dx) {
@@ -73,7 +73,7 @@ void placement_confirm(void) __banked {
  b=&buildings[id];b->type=build_kind;b->state=1;b->x=place_x;b->y=place_y;b->worker=NONE;
  b->remaining=build_kind==2?180:240;b->training=0;b->time=0;b->rallyx=place_x;b->rallyy=place_y+building_size(build_kind);
  if(id>=building_count)building_count=id+1;
- wood-=build_wood[build_kind];gold-=build_gold[build_kind];placement_mode=0;sfx_play(SFX_BUILD);
+ wood-=BW(build_kind);gold-=BG(build_kind);placement_mode=0;sfx_play(SFX_BUILD);
  building_refresh(id);build_assign(id,place_worker);hud_dirty=3;sprites_dirty=3;
 }
 u8 recruit_allowed(u8 id,u8 kind) __banked {
@@ -93,8 +93,8 @@ void train_kind(u8 kind) __banked {
   u8 j;for(j=0;j<building_count;++j)if(buildings[j].training==7)return;
   if(wood<16 || gold<16)return;wood-=16;gold-=16;b->time=180;
  } else {
-  if(!population_free() || wood<recruit_wood[kind] || gold<recruit_gold[kind]) {sfx_play(SFX_ERROR);return;}
-  wood-=recruit_wood[kind];gold-=recruit_gold[kind];b->time=kind==0?90:kind>=4?180:120;
+  if(!population_free() || wood<RW(kind) || gold<RG(kind)) {sfx_play(SFX_ERROR);return;}
+  wood-=RW(kind);gold-=RG(kind);b->time=kind==0?90:kind>=4?180:120;
  }
  b->training=kind+1;hud_dirty=3;
 }
@@ -107,12 +107,12 @@ void production_cancel(void) __banked {
  u8 id=building_selected?building_selected-1:WORKER(selected)?unit_build[selected]:NONE;
  Building* b;if(id==NONE)return;b=&buildings[id];
  if(b->state==1) {
-  wood+=build_wood[b->type];gold+=build_gold[b->type];b->state=0;
+  wood+=BW(b->type);gold+=BG(b->type);b->state=0;
   if(b->worker!=NONE) {builder_working&=~(1<<b->worker);unit_build[b->worker]=NONE;work_stop(b->worker);}
   building_refresh(id);building_selected=0;
  } else if(b->training) {
   u8 k=b->training-1;
-  wood+=k==6?16:recruit_wood[k];gold+=k==6?16:recruit_gold[k];b->training=0;b->time=0;
+  wood+=k==6?16:RW(k);gold+=k==6?16:RG(k);b->training=0;b->time=0;
  }
  hud_dirty=3;sprites_dirty=3;
 }
@@ -146,7 +146,7 @@ void production(void) __banked {
    {Unit* u=&units[who];
     u->x=u->tx=u->nx=x;u->y=u->ty=u->ny=y;u->px=x*16;u->py=y*16;
     u->owner=u->len=u->pos=u->progress=u->phase=u->state=0;
-    repair_target[who]=NONE;repair_timer[who]=0;fog_refresh=1;fog_build_dirty=1;shot_time[who]=0;unit_kind[who]=b->training-1;unit_hp[who]=unit_max_hp[unit_kind[who]];combat_target[who]=NONE;attack_cooldown[who]=attack_flash[who]=hurt_flash[who]=stance[who]=0;unit_build[who]=NONE;
+    repair_target[who]=NONE;repair_timer[who]=0;fog_refresh=1;fog_build_dirty=1;shot_time[who]=0;unit_kind[who]=b->training-1;unit_hp[who]=HPK(unit_kind[who]);revived&=(u8)~(1<<who);combat_target[who]=NONE;attack_cooldown[who]=attack_flash[who]=hurt_flash[who]=stance[who]=0;unit_build[who]=NONE;
     unit_walk_dist[who]=unit_walk_phase[who]=0;requested[who]=retry_wait[who]=retry_left[who]=unit_facing[who]=unit_frame[who]=worker_task[who]=mine_phase[who]=mine_step[who]=cargo[who]=cargo_kind[who]=worker_kind[who]=work_timer[who]=0;
     work_tries[who]=0;deposit_id[who]=0;
    }
@@ -169,8 +169,8 @@ void hud_actions(void) __banked {
  else if(ui_note_t)hud_context_text(tr(ui_note_id));
  else if(placement_mode) {
   c8 text[30];u8 k=0;const c8* name=bname(build_kind);
-  while(*name)text[k++]=*name++;text[k++]=' ';text[k++]='[';text[k++]='0'+build_wood[build_kind]/10;text[k++]='0'+build_wood[build_kind]%10;
-  text[k++]=']';text[k++]='0'+build_gold[build_kind]/10;text[k++]='0'+build_gold[build_kind]%10;
+  while(*name)text[k++]=*name++;text[k++]=' ';text[k++]='[';text[k++]='0'+BW(build_kind)/10;text[k++]='0'+BW(build_kind)%10;
+  text[k++]=']';text[k++]='0'+BG(build_kind)/10;text[k++]='0'+BG(build_kind)%10;
   text[k++]=' ';text[k++]=build_unlocked(build_kind)?(place_valid?'O':'X'):'L';text[k]=0;hud_context_text(text);
  } else if(selection_count>1)group_context();
  else if(repair_context() || combat_context() || structure_context()) {}
@@ -216,8 +216,8 @@ void hud_actions(void) __banked {
  if(hover_slot<n && !game_over && !ui_note_t && !placement_mode) {
   c8 t[30];u8 k=0,code=kd[hover_slot];const c8* name;u8 w,g;
   if(code>=200)name=tr(code==200?TXT_CMD_STOP:TXT_CMD_HOLD),w=g=255;
-  else if(code>=100) {u8 kind=code-100;if(kind==6)name=tr(TXT_UPGRADE),w=g=16;else name=rname(kind),w=recruit_wood[kind],g=recruit_gold[kind];}
-  else name=bname(code),w=build_wood[code],g=build_gold[code];
+  else if(code>=100) {u8 kind=code-100;if(kind==6)name=tr(TXT_UPGRADE),w=g=16;else name=rname(kind),w=RW(kind),g=RG(kind);}
+  else name=bname(code),w=BW(code),g=BG(code);
   while(*name && k<18)t[k++]=*name++;
   if(w!=255) {t[k++]=' ';t[k++]='[';t[k++]='0'+w/10;t[k++]='0'+w%10;t[k++]=']';t[k++]='0'+g/10;t[k++]='0'+g%10;}
   if(code<100 && !build_unlocked(code)) {t[k++]=' ';t[k++]='L';}

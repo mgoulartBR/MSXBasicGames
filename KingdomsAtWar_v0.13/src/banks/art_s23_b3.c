@@ -111,6 +111,8 @@ void end_check(void) __banked {
  if(game_over)return;
  music_mood();
  if(ui_note_t) {--ui_note_t;hud_dirty=3;}
+ if(side && !(game_seconds%3)) /* the Unburied mend by themselves while they are not fighting */
+  for(i=0;i<N;++i)if(unit_hp[i] && unit_hp[i]<HPK(unit_kind[i]) && !hurt_flash[i] && !attack_flash[i] && combat_target[i]==NONE) {++unit_hp[i];if(i==selected)hud_dirty=3;}
  if(!end_enabled)return;
  if(!buildings[0].state || !building_hp[0])game_over=2;
  else {

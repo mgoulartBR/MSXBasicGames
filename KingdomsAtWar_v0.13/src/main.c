@@ -89,6 +89,9 @@ u8 building_count,building_selected,build_kind,placement_mode,place_worker,place
 u8 builder_working,research_level,hud_context[2][30],hud_action_cache[2][30];
 u8 hud_markers[2][2],hud_progress[2][2],hud_act_mode[2],hud_icon_cache[2][9],hover_slot;
 const u8 site_tiles[]={1,4,5,8};
+const u8 hp_u[]={28,40,40,28,60,88,40}; /* the Unburied: frailer light units, heavier ram (src/factions.h) */
+const u8 recruit_wood_u[]={0,8,6,8,16,24},recruit_gold_u[]={6,8,8,10,20,16};
+u8 revived; /* bit i: the player's unit i already rose once */
 const u8 build_wood[]={0,16,24,24,24,32,24,40};
 const u8 build_gold[]={0,0,16,8,16,24,8,24};
 const u8 recruit_wood[]={0,8,8,8,16,24};
@@ -110,6 +113,8 @@ const u8 cursor[] = {128,192,224,240,248,252,254,248,216,140,12,6,0,0,0,0,0,0,0,
 u8 graphics_slot,bios_slot,asset_bank;
 #include "asset_codec.h"
 #include "music.h"
+#define KAW_IN_MAIN
+#include "factions.h"
 /* Sample edges while the VDP is busy so short clicks survive a slow frame. */
 /* One matrix scan per video frame; every key test below is a constant-mask lookup. */
 u8 ui_note_id,ui_note_t;
