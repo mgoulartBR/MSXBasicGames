@@ -63,7 +63,7 @@ void combat_impact(u8 t,u8 damage,u8 owner) __banked {
   if(unit_hp[t]>damage)unit_hp[t]-=damage;
   else if(side && t<N && !(revived&(1<<t)) && unit_kind[t]>=1 && unit_kind[t]<=4) { /* the Unburied: every soldier rises once, at half health */
    revived|=(u8)(1<<t);unit_hp[t]=HPK(unit_kind[t])>>1;hud_dirty=3;ui_note_id=TXT_NOTE_REVIVE;ui_note_t=3;sfx_play(SFX_TRAINED);
-  } else {if(side && owner==0 && t>=N)gold+=3; /* soul harvest */die(t);}
+  } else {if(side && owner==0 && t>=N)gold+=2; /* soul harvest */die(t);}
  }
  if(t&128)structure_dirty(t&127);
  ++combat_hits;sprites_dirty=3;

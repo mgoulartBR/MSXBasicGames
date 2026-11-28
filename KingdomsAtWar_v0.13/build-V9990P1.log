@@ -345,7 +345,7 @@ Saving /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/KAW9990P1.rom...
  Seg[0023]: Lower=A000h Higher=B13Eh Size=4415 (Holes=0)
  Seg[0024]: Lower=A000h Higher=A461h Size=1122 (Holes=0)
  Seg[0025]: Lower=A000h Higher=A111h Size=274 (Holes=0)
- Seg[0026]: Lower=A000h Higher=BCBCh Size=7357 (Holes=0)
+ Seg[0026]: Lower=A000h Higher=BCBBh Size=7356 (Holes=0)
  Seg[0027]: Lower=A000h Higher=B870h Size=6257 (Holes=0)
  Seg[0028]: Lower=A000h Higher=A4F8h Size=1273 (Holes=0)
  Seg[0029]: Lower=A000h Higher=BC61h Size=7266 (Holes=0)
@@ -402,7 +402,7 @@ Saving /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/KAW9990P1.rom...
  Seg[0105]: Lower=A000h Higher=AE8Ch Size=3725 (Holes=0)
  Seg[0106]: Lower=A000h Higher=B372h Size=4979 (Holes=0)
  Seg[0107]: Lower=A000h Higher=B8B2h Size=6323 (Holes=0)
- Total size: 388826
+ Total size: 388825
 [92mSuccess[0m
 
 ┌───────────────────────────────────────────────────────────────────────────┐

@@ -146,11 +146,11 @@ Cavaleiros deslocam-se mais rápido; aríetes, mais devagar. O combate dos espad
 
 Em NOVO JOGO escolha **Humanos** ou **Insepultos**: cada lado tem 8 missões nos mesmos mapas (64×64 e 128×128), com objetivos e textos próprios. Os Insepultos têm regras próprias (só valem para quem joga com eles; a IA dos mortos nas missões humanas não as usa):
 
-- **Colheita de almas:** cada inimigo derrubado dá +3 de ouro.
+- **Colheita de almas:** cada inimigo derrubado dá +2 de ouro.
 - **Ressurgimento:** cada soldado (espada, lanceiro/chacal, arqueiro, cavaleiro/cameleiro) levanta uma vez, com metade da vida, ao morrer.
 - **Regeneração:** unidades paradas e fora de combate recuperam 1 de vida a cada 3 s.
 - **Túmulos** (casas) acomodam 3 unidades (humanos: 2) e custam 12 de madeira (humanos: 16).
-- **Unidades mais baratas e mais frágeis:** escravo 6 de ouro (vida 28), guerreiro e chacal vida 40, arqueiro 10 de ouro (vida 28), cameleiro 20 de ouro (vida 60), sarcófago vida 88.
+- **Unidades mais baratas só no escravo** (6 de ouro, vida 28); os demais custam o mesmo que os humanos, mas têm cerca de dois terços da vida: guerreiro 31, chacal 30, arqueiro 21, cameleiro 47; o sarcófago tem 88 (humano: 96). Com o ressurgimento, isso deixa os duelos do mesmo tipo praticamente empatados; a vantagem dos mortos é a economia e a recuperação.
 
 ## Controles
 

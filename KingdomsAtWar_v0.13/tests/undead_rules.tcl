@@ -12,7 +12,7 @@ proc ur_case {} {
  delay 38
  tapkey 7 128;tapkey 7 128;tapkey 8 64;tapkey 7 128;delay 6;tapkey 7 128;wait_game
  ck undead {[b side]==1}
- ck hp_light_units {[b unit_hp 0]==28 && [b unit_hp 2]==40}
+ ck hp_light_units {[b unit_hp 0]==28 && [b unit_hp 2]==31}
  # regeneracao: soldado ferido cura sozinho
  debug write memory [expr {$::S(unit_hp)+2}] 10
  delay 9
@@ -36,14 +36,14 @@ proc ur_case {} {
  set t0 [machine_info time];while {[machine_info time]-$t0<25 && ![expr {[b revived]&8}]} {delay 0.5}
  puts stderr "INFO revived mask=[b revived] hp3=[b unit_hp 3] hp8=[b unit_hp 8]"
  ck revived_once {[b revived]&8 && [b unit_hp 3]>=1}
- # colheita de almas: o soldado 2 derruba um inimigo com 1 de vida ao lado e ganha 3 de ouro
+ # colheita de almas: o soldado 2 derruba um inimigo com 1 de vida ao lado e ganha 2 de ouro
  debug write memory [expr {$::S(unit_hp)+8}] 1
  place 2 [expr {[b pb_x]+10}] [expr {[b pb_y]-6}]
  place 8 [expr {[b pb_x]+11}] [expr {[b pb_y]-6}]
  set g1 [w gold]
  set t0 [machine_info time];while {[machine_info time]-$t0<25 && [b unit_hp 8]>0} {delay 0.5}
  puts stderr "INFO harvest gold $g1 -> [w gold] hp8=[b unit_hp 8]"
- ck soul_harvest {[b unit_hp 8]==0 && [w gold]>=$g1+3}
+ ck soul_harvest {[b unit_hp 8]==0 && [w gold]>=$g1+2}
  puts stderr "RESULT failures=$::failures";exit
 }
 coroutine ur_run guard ur_case

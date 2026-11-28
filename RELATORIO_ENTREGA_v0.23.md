@@ -4,7 +4,7 @@ Branch `claude/trusting-dirac-x9z16y` (repositório `mgoulartBR/MSXBasicGames`).
 
 | Item | Valor |
 |---|---|
-| SHA-256 da ROM | `3dd8bff26099fc93c740e6ef03d15f96a020342f8300e41daf3a59ea85edb79e` |
+| SHA-256 da ROM | `d2032ac5cb512d02cbd72033db9ea0382dcbc77017b1321cdef18c272e2e8ebd` |
 | Tamanho | 1 048 576 B (128 segmentos de 8 KB; usados até o 107) |
 | Código fixo | termina em 9ED5 (limite A000: sobram ~300 B) |
 | RAM | termina em EA44 (limite F380: sobram ~2,3 KB) |
@@ -44,7 +44,7 @@ Branch `claude/trusting-dirac-x9z16y` (repositório `mgoulartBR/MSXBasicGames`).
 ### Insepultos (v0.20–v0.23)
 - NOVO JOGO → HUMANOS / INSEPULTOS. Cada lado tem 8 missões, texto próprio e briefing próprio.
 - **Arte por facção:** o jogador usa as unidades, prédios, ícones e nomes dos mortos; a IA joga com a arte dos humanos.
-- **Regras dos mortos** (só para o jogador; a campanha humana não mudou): colheita de almas (+3 de ouro por inimigo), ressurgimento único de soldados com metade da vida, regeneração de 1 de vida a cada 3 s fora de combate, túmulos com 3 vagas e custo 12 de madeira, vidas e custos próprios.
+- **Regras dos mortos** (só para o jogador; a campanha humana não mudou): colheita de almas (+2 de ouro por inimigo), ressurgimento único de soldados com metade da vida, regeneração de 1 de vida a cada 3 s fora de combate, túmulos com 3 vagas e custo 12 de madeira, vidas e custos próprios.
 - Tela de briefing dos mortos derivada do pergaminho existente (espelhada, papiro esverdeado).
 
 Detalhes por versão: `KingdomsAtWar_v0.13/CHANGELOG.md`. Roteiro: `PLANO_v1.md`.
@@ -69,14 +69,14 @@ Detalhes por versão: `KingdomsAtWar_v0.13/CHANGELOG.md`. Roteiro: `PLANO_v1.md`
 
 ## 3. Como foi verificado
 
-- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa, com o ROM final (SHA acima): código de saída 0, 72 blocos de resultado sem falha. A única falha que aparece no log é `fast_drag_keeps_press_origin` (teste instável, absorvido pelas repetições).
+- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa da suíte (ROM v0.23; a v0.24 mexeu só em constantes dos mortos e rodou `undead_rules`, `undead_campaign` e `campaign_flow`): código de saída 0, 72 blocos de resultado sem falha. A única falha que aparece no log é `fast_drag_keeps_press_origin` (teste instável, absorvido pelas repetições).
 - Os testes de música usam a máquina `C-BIOS_MSX2+` (traz MSX-Music); os demais, `C-BIOS_MSX2` com `gfx9000`.
 - Gravações de referência do áudio (feitas do emulador): `entrega/trilha_FM_v0.16.mp3` (humanos e efeitos) e `entrega/trilha_FM_insepultos_v0.21.mp3`.
 - **Testes instáveis conhecidos:** `box011` (arrasto rápido do mouse) falha de vez em quando e é repetido até 3 vezes na suíte; cliques de teclado em `ui_hud` e `ui_polish` têm repetição por causa disso.
 
 ## 4. Limites e coisas que ficaram como estão
 
-- Regras dos mortos só para o jogador; a IA nunca as usa. Os valores (vidas, custos, ressurgimento) são palpites: **nunca foram jogados para equilibrar**.
+- Regras dos mortos só para o jogador; a IA nunca as usa. Os valores foram calibrados por um modelo de duelo (v0.24: vida dos mortos ≈ 2/3 da humana, custos iguais exceto o escravo), mas **nunca foram jogados para equilibrar**.
 - Não há unidades novas dos mortos (dependem de arte). A IA ainda é abstrata (economia simples, 2 soldados pesados + reforços).
 - Ícones de prédios e unidades foram reduzidos da arte de referência e ficam toscos em 16×16; os ícones não ficam "apagados" quando falta recurso (o custo aparece na dica).
 - As opções (música, efeitos, volume) não são salvas: voltam ao padrão a cada boot. O menu de opções só existe no título.

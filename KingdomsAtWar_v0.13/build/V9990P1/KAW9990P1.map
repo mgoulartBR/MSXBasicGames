@@ -211,7 +211,7 @@ Area                                    Addr        Size        Decimal Bytes (A
      00001ADF  l__SEG90                        
      00001B68  l__SEG88                        
      00001C62  l__SEG29                        
-     00001CBD  l__SEG26                        
+     00001CBC  l__SEG26                        
      00001D89  l__SEG103                       
      00001DCB  l__SEG101                       
      00001DFE  l__SEG61                        
@@ -1543,19 +1543,19 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG26                              001AA000    00001CBD =        7357. bytes (REL,CON)
+_SEG26                              001AA000    00001CBC =        7356. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
      001AA2BA  _combat_position                   art_s26_b3
      001AA318  _military_selected                 art_s26_b3
      001AA51F  _combat_impact                     art_s26_b3
-     001AA98E  _combat_init                       art_s26_b3
-     001AAD8B  _combat_hit_test                   art_s26_b3
-     001AAF6B  _combat_click                      art_s26_b3
-     001AB031  _combat_stop                       art_s26_b3
-     001AB25A  _combat_tick                       art_s26_b3
-     001ABA55  _combat_context                    art_s26_b3
+     001AA98D  _combat_init                       art_s26_b3
+     001AAD8A  _combat_hit_test                   art_s26_b3
+     001AAF6A  _combat_click                      art_s26_b3
+     001AB030  _combat_stop                       art_s26_b3
+     001AB259  _combat_tick                       art_s26_b3
+     001ABA54  _combat_context                    art_s26_b3
 ASxxxx Linker V05.50.4-SDLD,  page 49.
 Hexadecimal  [32-Bits]
 

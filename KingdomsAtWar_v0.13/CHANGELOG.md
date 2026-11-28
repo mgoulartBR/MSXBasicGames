@@ -336,3 +336,8 @@ FREE mostra 0/4 porque os quatro lugares disponíveis no motor atual estão ocup
 ## v0.23 - briefing por faccao
 - Tela de briefing dos Insepultos (`SCR_BRIEF_UNDEAD`): derivada do pergaminho dos humanos por `tools/integrate_screens.py` (espelhada, para o castelo dos mortos ficar do lado do jogador, e remapeada para papiro esverdeado). `briefing()` escolhe a tela por `side`. Nao ha arte nova do autor: se houver, basta trocar `BriefingInsepultos` por um `_idx.npy` proprio.
 - Telas movidas para os bancos 87..107 (32..49 deixaram de caber ao lado do codigo do menu no 50).
+
+## v0.24 - equilibrio dos Insepultos
+- Calibragem por modelo (duelo 1x1 com as tabelas do motor: dano, recarga, bonus do lanceiro contra cavaleiro, ressurgimento): na v0.22 os mortos venciam todos os duelos do mesmo tipo ficando com ~30% da vida contra 0 do humano. Vida minima para vencer o espelho: ~0,69 (espada), 0,62 (lanceiro), 0,69 (arqueiro), 0,68 (cavaleiro) da vida humana.
+- Novos valores (`hp_u`): guerreiro 31, chacal 30, arqueiro 21, cameleiro 47 (escravo 28 e sarcofago 88 iguais); custos iguais aos humanos exceto o escravo (6 de ouro); colheita de almas +2 (era +3). Mantidos: ressurgimento unico, regeneracao, tumulos com 3 vagas por 12 de madeira.
+- Resultado esperado: duelos do mesmo tipo quase empatados; a vantagem dos mortos fica na economia (escravo e tumulo baratos, colheita) e na recuperacao entre combates. Continua sem partidas reais: ajustar depois de jogar.

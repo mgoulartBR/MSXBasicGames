@@ -1,5 +1,5 @@
 /* Rules of the Unburied ("the Curse"): they apply to the player's side only when `side==1`, so the human campaign keeps its balance.
- * Cheaper and frailer units, houses (tombs) hold 3, idle undead regenerate, every kill gives 3 gold (soul harvest) and each soldier
+ * Cheaper and frailer units, houses (tombs) hold 3, idle undead regenerate, every kill gives 2 gold (soul harvest) and each soldier
  * rises once at half health (revived mask). */
 #ifndef KAW_FACTIONS_H
 #define KAW_FACTIONS_H

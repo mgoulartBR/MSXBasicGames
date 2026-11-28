@@ -89,8 +89,8 @@ u8 building_count,building_selected,build_kind,placement_mode,place_worker,place
 u8 builder_working,research_level,hud_context[2][30],hud_action_cache[2][30];
 u8 hud_markers[2][2],hud_progress[2][2],hud_act_mode[2],hud_icon_cache[2][9],hover_slot;
 const u8 site_tiles[]={1,4,5,8};
-const u8 hp_u[]={28,40,40,28,60,88,40}; /* the Unburied: frailer light units, heavier ram (src/factions.h) */
-const u8 recruit_wood_u[]={0,8,6,8,16,24},recruit_gold_u[]={6,8,8,10,20,16};
+const u8 hp_u[]={28,31,30,21,47,88,31}; /* the Unburied: frailer light units, heavier ram (src/factions.h) */
+const u8 recruit_wood_u[]={0,8,8,8,16,24},recruit_gold_u[]={6,8,8,12,24,16};
 u8 revived; /* bit i: the player's unit i already rose once */
 const u8 build_wood[]={0,16,24,24,24,32,24,40};
 const u8 build_gold[]={0,0,16,8,16,24,8,24};
