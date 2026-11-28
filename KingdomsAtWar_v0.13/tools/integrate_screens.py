@@ -9,11 +9,18 @@ import numpy as np
 r=Path(__file__).resolve().parents[1]
 src=(r/'tools/prepare09.py').read_text();ns={};exec(re.search(r'def lz\(a\):.*?return bytes\(out\)',src,re.S)[0],ns);lz=ns['lz']
 def pack(a):return bytes((a[:,::2]*16+a[:,1::2]).flatten())
-NAMES=['Titlescreen','VictoryHuman','DefeatHuman','EndCampainHuman','Menu_Briefing','VictoryInsepultos','DefeatInsepultos','EndCampainInsepultos']
-IDS=['TITLE','VICTORY_HUMAN','DEFEAT_HUMAN','END_HUMAN','MENU','VICTORY_UNDEAD','DEFEAT_UNDEAD','END_UNDEAD']
-FIRST=32;banks=[bytearray()];refs=[]
+NAMES=['Titlescreen','VictoryHuman','DefeatHuman','EndCampainHuman','Menu_Briefing','VictoryInsepultos','DefeatInsepultos','EndCampainInsepultos','BriefingInsepultos']
+IDS=['TITLE','VICTORY_HUMAN','DEFEAT_HUMAN','END_HUMAN','MENU','VICTORY_UNDEAD','DEFEAT_UNDEAD','END_UNDEAD','BRIEF_UNDEAD']
+FIRST=87;   # 32..49 ficaram pequenos (50 = codigo do menu, 51..73 texto/icones/codigo, 74..86 musica)
+def load(n):
+    if n=='BriefingInsepultos':   # briefing dos mortos: o pergaminho dos humanos espelhado (castelo dos mortos a esquerda, do lado do jogador) e em papiro esverdeado
+        a=np.load(r/'reference/telas/Menu_Briefing_idx.npy')[:160]
+        lut=np.arange(16);lut[8]=2;lut[9]=3;lut[10]=13;lut[11]=14;lut[7]=8
+        return np.fliplr(lut[a]).astype(np.uint8)
+    return np.load(r/f'reference/telas/{n}_idx.npy')[:160]
+banks=[bytearray()];refs=[]
 for n in NAMES:
-    a=np.load(r/f'reference/telas/{n}_idx.npy')[:160]
+    a=load(n)
     for k in range(4):
         blob=lz(pack(a[k*40:(k+1)*40]));assert len(blob)<=8192
         if len(banks[-1])+len(blob)>8192:banks.append(bytearray())

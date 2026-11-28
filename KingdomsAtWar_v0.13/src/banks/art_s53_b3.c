@@ -39,7 +39,7 @@ void briefing(u8 m) __banked {
  u8 prev=1,i;u16 t;
  if(menu_auto)return;
  mission_n=m;mission_load(m);
- end_show(SCR_MENU);
+ end_show(side?SCR_BRIEF_UNDEAD:SCR_MENU);
  for(i=0;i<5;++i)video_text(8,168+i*8,tr(mis.text+i));
  for(;;) {
   u8 k,click;

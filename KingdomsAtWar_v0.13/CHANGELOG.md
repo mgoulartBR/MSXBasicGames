@@ -332,3 +332,7 @@ FREE mostra 0/4 porque os quatro lugares disponíveis no motor atual estão ocup
 - **Colheita de almas** (+3 de ouro por inimigo derrubado), **ressurgimento** unico de soldados com metade da vida (mascara `revived`, aviso "ELE RESSURGIU!"), **regeneracao** de 1 de vida a cada 3 s fora de combate (`end_check`). Barra de vida e HUD usam `HPK`.
 - Teste `undead_rules.tcl`: vida inicial, regeneracao, custo do escravo, ressurgimento e colheita.
 - Limite: nao ha unidade nova (sem arte); a IA nunca usa estas regras.
+
+## v0.23 - briefing por faccao
+- Tela de briefing dos Insepultos (`SCR_BRIEF_UNDEAD`): derivada do pergaminho dos humanos por `tools/integrate_screens.py` (espelhada, para o castelo dos mortos ficar do lado do jogador, e remapeada para papiro esverdeado). `briefing()` escolhe a tela por `side`. Nao ha arte nova do autor: se houver, basta trocar `BriefingInsepultos` por um `_idx.npy` proprio.
+- Telas movidas para os bancos 87..107 (32..49 deixaram de caber ao lado do codigo do menu no 50).

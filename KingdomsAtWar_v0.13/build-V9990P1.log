@@ -148,60 +148,6 @@ Segment found: banks/art_s30_b3.c (addr: 001EA000h)
 Segment found: banks/art_s31_b3.c (addr: 001FA000h)
 [94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s31_b3.c using SDCC C compiler...[0m
 [92mSuccess[0m
-Segment found: banks/art_s32_b3.c (addr: 0020A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s32_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s33_b3.c (addr: 0021A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s33_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s34_b3.c (addr: 0022A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s34_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s35_b3.c (addr: 0023A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s35_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s36_b3.c (addr: 0024A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s36_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s37_b3.c (addr: 0025A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s37_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s38_b3.c (addr: 0026A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s38_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s39_b3.c (addr: 0027A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s39_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s40_b3.c (addr: 0028A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s40_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s41_b3.c (addr: 0029A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s41_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s42_b3.c (addr: 002AA000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s42_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s43_b3.c (addr: 002BA000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s43_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s44_b3.c (addr: 002CA000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s44_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s45_b3.c (addr: 002DA000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s45_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s46_b3.c (addr: 002EA000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s46_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s47_b3.c (addr: 002FA000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s47_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s48_b3.c (addr: 0030A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s48_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s49_b3.c (addr: 0031A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s49_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
 Segment found: banks/art_s50_b3.c (addr: 0032A000h)
 [94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s50_b3.c using SDCC C compiler...[0m
 [92mSuccess[0m
@@ -296,6 +242,69 @@ Segment found: banks/art_s85_b3.c (addr: 0055A000h)
 Segment found: banks/art_s86_b3.c (addr: 0056A000h)
 [94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s86_b3.c using SDCC C compiler...[0m
 [92mSuccess[0m
+Segment found: banks/art_s87_b3.c (addr: 0057A000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s87_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s88_b3.c (addr: 0058A000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s88_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s89_b3.c (addr: 0059A000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s89_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s90_b3.c (addr: 005AA000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s90_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s91_b3.c (addr: 005BA000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s91_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s92_b3.c (addr: 005CA000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s92_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s93_b3.c (addr: 005DA000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s93_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s94_b3.c (addr: 005EA000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s94_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s95_b3.c (addr: 005FA000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s95_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s96_b3.c (addr: 0060A000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s96_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s97_b3.c (addr: 0061A000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s97_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s98_b3.c (addr: 0062A000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s98_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s99_b3.c (addr: 0063A000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s99_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s100_b3.c (addr: 0064A000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s100_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s101_b3.c (addr: 0065A000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s101_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s102_b3.c (addr: 0066A000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s102_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s103_b3.c (addr: 0067A000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s103_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s104_b3.c (addr: 0068A000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s104_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s105_b3.c (addr: 0069A000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s105_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s106_b3.c (addr: 006AA000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s106_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
+Segment found: banks/art_s107_b3.c (addr: 006BA000h)
+[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s107_b3.c using SDCC C compiler...[0m
+[92mSuccess[0m
 
 ┌───────────────────────────────────────────────────────────────────────────┐
 │ LINK                                                                      │
@@ -314,7 +323,7 @@ published under GNU General Public License (GPL)
 MSXhex 1.0.0 - Convert an Intel HEX file to binary
  Start=00004000h Size=00100000h Bank=00002000h Pad=FFh
 Saving /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/KAW9990P1.rom...
- Seg[0000]: Lower=4000h Higher=9ED2h Size=24275 (Holes=0)
+ Seg[0000]: Lower=4000h Higher=9EDEh Size=24287 (Holes=0)
  Seg[0004]: Lower=A000h Higher=BEF6h Size=7927 (Holes=0)
  Seg[0005]: Lower=A000h Higher=BF45h Size=8006 (Holes=0)
  Seg[0006]: Lower=A000h Higher=BEB3h Size=7860 (Holes=0)
@@ -342,28 +351,10 @@ Saving /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/KAW9990P1.rom...
  Seg[0029]: Lower=A000h Higher=BC61h Size=7266 (Holes=0)
  Seg[0030]: Lower=A000h Higher=B4DFh Size=5344 (Holes=0)
  Seg[0031]: Lower=A000h Higher=BFF3h Size=8180 (Holes=0)
- Seg[0032]: Lower=A000h Higher=B668h Size=5737 (Holes=0)
- Seg[0033]: Lower=A000h Higher=BB67h Size=7016 (Holes=0)
- Seg[0034]: Lower=A000h Higher=ADA7h Size=3496 (Holes=0)
- Seg[0035]: Lower=A000h Higher=BADEh Size=6879 (Holes=0)
- Seg[0036]: Lower=A000h Higher=B145h Size=4422 (Holes=0)
- Seg[0037]: Lower=A000h Higher=B36Ah Size=4971 (Holes=0)
- Seg[0038]: Lower=A000h Higher=B5CDh Size=5582 (Holes=0)
- Seg[0039]: Lower=A000h Higher=BE07h Size=7688 (Holes=0)
- Seg[0040]: Lower=A000h Higher=B68Bh Size=5772 (Holes=0)
- Seg[0041]: Lower=A000h Higher=AE99h Size=3738 (Holes=0)
- Seg[0042]: Lower=A000h Higher=B4E5h Size=5350 (Holes=0)
- Seg[0043]: Lower=A000h Higher=B9A4h Size=6565 (Holes=0)
- Seg[0044]: Lower=A000h Higher=BE93h Size=7828 (Holes=0)
- Seg[0045]: Lower=A000h Higher=B91Dh Size=6430 (Holes=0)
- Seg[0046]: Lower=A000h Higher=BDCAh Size=7627 (Holes=0)
- Seg[0047]: Lower=A000h Higher=BADEh Size=6879 (Holes=0)
- Seg[0048]: Lower=A000h Higher=BD88h Size=7561 (Holes=0)
- Seg[0049]: Lower=A000h Higher=BA3Fh Size=6720 (Holes=0)
  Seg[0050]: Lower=A000h Higher=A8C7h Size=2248 (Holes=0)
  Seg[0051]: Lower=A000h Higher=B2E4h Size=4837 (Holes=0)
  Seg[0052]: Lower=A000h Higher=A4E0h Size=1249 (Holes=0)
- Seg[0053]: Lower=A000h Higher=A495h Size=1174 (Holes=0)
+ Seg[0053]: Lower=A000h Higher=A49Dh Size=1182 (Holes=0)
  Seg[0054]: Lower=A000h Higher=AE79h Size=3706 (Holes=0)
  Seg[0055]: Lower=A000h Higher=A821h Size=2082 (Holes=0)
  Seg[0056]: Lower=A000h Higher=BEE8h Size=7913 (Holes=0)
@@ -390,7 +381,28 @@ Saving /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/KAW9990P1.rom...
  Seg[0084]: Lower=A000h Higher=A0A3h Size=164 (Holes=0)
  Seg[0085]: Lower=A000h Higher=A4C3h Size=1220 (Holes=0)
  Seg[0086]: Lower=A000h Higher=A198h Size=409 (Holes=0)
- Total size: 373779
+ Seg[0087]: Lower=A000h Higher=B668h Size=5737 (Holes=0)
+ Seg[0088]: Lower=A000h Higher=BB67h Size=7016 (Holes=0)
+ Seg[0089]: Lower=A000h Higher=ADA7h Size=3496 (Holes=0)
+ Seg[0090]: Lower=A000h Higher=BADEh Size=6879 (Holes=0)
+ Seg[0091]: Lower=A000h Higher=B145h Size=4422 (Holes=0)
+ Seg[0092]: Lower=A000h Higher=B36Ah Size=4971 (Holes=0)
+ Seg[0093]: Lower=A000h Higher=B5CDh Size=5582 (Holes=0)
+ Seg[0094]: Lower=A000h Higher=BE07h Size=7688 (Holes=0)
+ Seg[0095]: Lower=A000h Higher=B68Bh Size=5772 (Holes=0)
+ Seg[0096]: Lower=A000h Higher=AE99h Size=3738 (Holes=0)
+ Seg[0097]: Lower=A000h Higher=B4E5h Size=5350 (Holes=0)
+ Seg[0098]: Lower=A000h Higher=B9A4h Size=6565 (Holes=0)
+ Seg[0099]: Lower=A000h Higher=BE93h Size=7828 (Holes=0)
+ Seg[0100]: Lower=A000h Higher=B91Dh Size=6430 (Holes=0)
+ Seg[0101]: Lower=A000h Higher=BDCAh Size=7627 (Holes=0)
+ Seg[0102]: Lower=A000h Higher=BADEh Size=6879 (Holes=0)
+ Seg[0103]: Lower=A000h Higher=BD88h Size=7561 (Holes=0)
+ Seg[0104]: Lower=A000h Higher=BA3Fh Size=6720 (Holes=0)
+ Seg[0105]: Lower=A000h Higher=AE8Ch Size=3725 (Holes=0)
+ Seg[0106]: Lower=A000h Higher=B372h Size=4979 (Holes=0)
+ Seg[0107]: Lower=A000h Higher=B8B2h Size=6323 (Holes=0)
+ Total size: 388826
 [92mSuccess[0m
 
 ┌───────────────────────────────────────────────────────────────────────────┐
