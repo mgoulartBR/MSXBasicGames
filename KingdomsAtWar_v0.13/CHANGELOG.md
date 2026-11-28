@@ -341,3 +341,9 @@ FREE mostra 0/4 porque os quatro lugares disponíveis no motor atual estão ocup
 - Calibragem por modelo (duelo 1x1 com as tabelas do motor: dano, recarga, bonus do lanceiro contra cavaleiro, ressurgimento): na v0.22 os mortos venciam todos os duelos do mesmo tipo ficando com ~30% da vida contra 0 do humano. Vida minima para vencer o espelho: ~0,69 (espada), 0,62 (lanceiro), 0,69 (arqueiro), 0,68 (cavaleiro) da vida humana.
 - Novos valores (`hp_u`): guerreiro 31, chacal 30, arqueiro 21, cameleiro 47 (escravo 28 e sarcofago 88 iguais); custos iguais aos humanos exceto o escravo (6 de ouro); colheita de almas +2 (era +3). Mantidos: ressurgimento unico, regeneracao, tumulos com 3 vagas por 12 de madeira.
 - Resultado esperado: duelos do mesmo tipo quase empatados; a vantagem dos mortos fica na economia (escravo e tumulo baratos, colheita) e na recuperacao entre combates. Continua sem partidas reais: ajustar depois de jogar.
+
+## v0.25 - salvamento por senha
+- Sem SRAM/flash garantida no cartucho, o progresso e as opcoes viajam numa **senha de 6 caracteres** (30 bits: lado, missao 0..7, musica, efeitos, volume 1..4 + 22 bits de verificacao, embaralhados por uma multiplicacao invertivel). Alfabeto de 32 caracteres sem I, O, 0, 1. Codigo em `art_s50_b3.c` (`pw_make`, `pw_parse`, `pw_enter`); `tools/password.py` e a mesma conta em Python.
+- Menu principal: NOVO JOGO / **CONTINUAR** / OPCOES / IDIOMA. CONTINUAR abre a entrada da senha (letras pelo teclado, Backspace, Enter, Esc) e, se valida, aplica lado, missao e opcoes e inicia no briefing da missao. A senha da proxima missao aparece na tela de vitoria, a da atual na de derrota, e a do estado atual no topo do menu de opcoes.
+- Teste `password_flow.tcl` (senha invalida recusada, senha valida aplicada e missao 4 carregada); `menu_flow` e `options_menu` ajustados aos 4 itens.
+- Limite: o idioma nao entra na senha; a senha nao guarda recursos nem o estado dentro da missao.

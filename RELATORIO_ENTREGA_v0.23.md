@@ -4,7 +4,7 @@ Branch `claude/trusting-dirac-x9z16y` (repositório `mgoulartBR/MSXBasicGames`).
 
 | Item | Valor |
 |---|---|
-| SHA-256 da ROM | `d2032ac5cb512d02cbd72033db9ea0382dcbc77017b1321cdef18c272e2e8ebd` |
+| SHA-256 da ROM | `6f9fc07654c6b2f47389cc0a3e7b1f8f5aa7641b57cb2f3599952ea5f46ad414` |
 | Tamanho | 1 048 576 B (128 segmentos de 8 KB; usados até o 107) |
 | Código fixo | termina em 9ED5 (limite A000: sobram ~300 B) |
 | RAM | termina em EA44 (limite F380: sobram ~2,3 KB) |
@@ -69,7 +69,7 @@ Detalhes por versão: `KingdomsAtWar_v0.13/CHANGELOG.md`. Roteiro: `PLANO_v1.md`
 
 ## 3. Como foi verificado
 
-- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa, com o ROM final v0.24 (SHA `d2032ac5…`): código de saída 0, 70 blocos de resultado, nenhuma falha (nem sequer a do `box011`, que costuma oscilar).
+- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa, com o ROM final v0.25 (SHA acima): código de saída 0, 73 blocos de resultado; a única falha no log é a do `box011` (teste instável, absorvido pelas repetições).
 - Os testes de música usam a máquina `C-BIOS_MSX2+` (traz MSX-Music); os demais, `C-BIOS_MSX2` com `gfx9000`.
 - Gravações de referência do áudio (feitas do emulador): `entrega/trilha_FM_v0.16.mp3` (humanos e efeitos) e `entrega/trilha_FM_insepultos_v0.21.mp3`.
 - **Testes instáveis conhecidos:** `box011` (arrasto rápido do mouse) falha de vez em quando e é repetido até 3 vezes na suíte; cliques de teclado em `ui_hud` e `ui_polish` têm repetição por causa disso.
@@ -79,7 +79,7 @@ Detalhes por versão: `KingdomsAtWar_v0.13/CHANGELOG.md`. Roteiro: `PLANO_v1.md`
 - Regras dos mortos só para o jogador; a IA nunca as usa. Os valores foram calibrados por um modelo de duelo (v0.24: vida dos mortos ≈ 2/3 da humana, custos iguais exceto o escravo), mas **nunca foram jogados para equilibrar**.
 - Não há unidades novas dos mortos (dependem de arte). A IA ainda é abstrata (economia simples, 2 soldados pesados + reforços).
 - Ícones de prédios e unidades foram reduzidos da arte de referência e ficam toscos em 16×16; os ícones não ficam "apagados" quando falta recurso (o custo aparece na dica).
-- As opções (música, efeitos, volume) não são salvas: voltam ao padrão a cada boot. O menu de opções só existe no título.
+- **Salvamento por senha (v0.25):** o cartucho ROM não tem memória de salvamento, então progresso e opções (música, efeitos, volume) vão numa senha de 6 caracteres, mostrada nas telas de vitória/derrota e no menu de opções e aplicada em CONTINUAR. O idioma não entra na senha. O menu de opções só existe no título. Salvar em SRAM/flash exigiria hardware e mapper específicos.
 - O andamento da música assume 60 quadros/s (tick = quadro da V9990).
 - Revisão dos kanas por um falante nativo continua pendente (glifos desenhados à mão).
 - O castelo da IA, quando ela é humana, ainda é chamado de "fortaleza inimiga".
@@ -123,7 +123,7 @@ Equipamento: MSX2 ou superior com GFX9000 (V9990), cartucho flash ou emulador de
 3. **Jogar e equilibrar:** primeira onda, intervalo, ouro, vidas e custos dos mortos.
 4. **Arte:** unidades novas dos mortos, briefing próprio (se quiser substituir o derivado), ícones melhores.
 5. **Revisão por falante nativo** dos kanas e dos textos novos.
-6. **Opcionais:** salvar opções e progresso da campanha; música por missão; mais objetivos (escolta, capturar ponto).
+6. **Opcionais:** salvamento em SRAM/flash (hoje só por senha); música por missão; mais objetivos (escolta, capturar ponto).
 
 ## 7. Como reconstruir e testar
 

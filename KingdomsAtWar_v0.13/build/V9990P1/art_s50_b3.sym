@@ -8,13 +8,14 @@ Symbol Table
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
     ___sdcc_bcall_ehl                                               ******** GX
-  7 ___str_0                                                        0000028C R
-  7 ___str_1                                                        0000028E R
+  7 ___str_1                                                        000008D8 R
+  7 ___str_2                                                        000008DA R
+    __mullong                                                       ******** GX
   7 _band_clear                                                     00000011 R
-  7 _draw_items                                                     00000196 R
+  7 _draw_items                                                     00000745 R
   7 _draw_title                                                     00000025 R
     _end_hide                                                       ******** GX
-  7 _end_screen                                                     000006ED GR
+  7 _end_screen                                                     00000D4E GR
     _end_show                                                       ******** GX
     _fm_found                                                       ******** GX
     _g_ACPAGE                                                   =   0000FAF6 G
@@ -57,12 +58,12 @@ Symbol Table
     _g_DPPAGE                                                   =   0000FAF5 G
     _g_DRWANG                                                   =   0000FCBD G
     _g_DRWFLG                                                   =   0000FCBB G
-    _g_DRWSCL                                                   =   0000FCBC G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 2
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_DRWSCL                                                   =   0000FCBC G
     _g_ENSTOP                                                   =   0000FBB0 G
     _g_ERRORS                                                   =   0000FB1A G
     _g_ESCCNT                                                   =   0000FCA7 G
@@ -117,12 +118,12 @@ Symbol Table
     _g_MASTER                                                   =   0000F348 G
     _g_MAXUPD                                                   =   0000F3EC G
     _g_MCLLEN                                                   =   0000FB3B G
-    _g_MCLPTR                                                   =   0000FB3C G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 3
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_MCLPTR                                                   =   0000FB3C G
     _g_MEXBIh                                                   =   0000FB07 G
     _g_MINROM                                                   =   0000FFF7 G
     _g_MINUPD                                                   =   0000F3EF G
@@ -177,12 +178,12 @@ Symbol Table
     _g_RAMAD2                                                   =   0000F343 G
     _g_RAMAD3                                                   =   0000F344 G
     _g_RDPRIM                                                   =   0000F380 G
-    _g_REPCNT                                                   =   0000F3F7 G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 4
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_REPCNT                                                   =   0000F3F7 G
     _g_RG08SAV                                                  =   0000FFE7 G
     _g_RG09SAV                                                  =   0000FFE8 G
     _g_RG0SAV                                                   =   0000F3DF G
@@ -237,12 +238,12 @@ Symbol Table
     _g_T32COL                                                   =   0000F3BF G
     _g_T32NAM                                                   =   0000F3BD G
     _g_T32PAT                                                   =   0000F3C5 G
-    _g_TOCNT                                                    =   0000FB03 G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 5
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_TOCNT                                                    =   0000FB03 G
     _g_TRGFLG                                                   =   0000F3E8 G
     _g_TRPTBL                                                   =   0000FC4C G
     _g_TXTATR                                                   =   0000F3B9 G
@@ -293,32 +294,43 @@ Symbol Table
     _kbrow                                                          ******** GX
     _lang                                                           ******** GX
     _menu_auto                                                      ******** GX
-  7 _menu_run                                                       0000031F GR
+  7 _menu_run                                                       0000096B GR
     _mission_n                                                      ******** GX
     _mission_total                                                  ******** GX
     _mouse_x                                                        ******** GX
-    _mouse_y                                                        ******** GX
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 6
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _mouse_y                                                        ******** GX
     _music_cur                                                      ******** GX
     _music_play                                                     ******** GX
     _music_stop                                                     ******** GX
-  7 _opt_change                                                     000002B3 R
-  7 _opt_line                                                       00000061 R
+  7 _opt_change                                                     000008FF R
+  7 _opt_line                                                       00000610 R
     _opt_music                                                      ******** GX
     _opt_sfx                                                        ******** GX
     _opt_vol                                                        ******** GX
     _poll_input                                                     ******** GX
+  7 _pw_alpha                                                       000000E6 R
+  7 _pw_draw                                                        00000469 R
+  7 _pw_enter                                                       00000522 R
+  7 _pw_key                                                         000002F6 R
+  7 _pw_key_row2_10000_1684                                         00000449 R
+  7 _pw_key_row3_10000_1684                                         00000451 R
+  7 _pw_key_row4_10000_1684                                         00000459 R
+  7 _pw_key_row5_10000_1684                                         00000461 R
+  7 _pw_make                                                        00000107 R
+  7 _pw_mix                                                         00000061 R
+  7 _pw_parse                                                       000001CC R
     _raw_dx                                                         ******** GX
     _raw_dy                                                         ******** GX
     _raw_latched                                                    ******** GX
     _sfx_play                                                       ******** GX
     _side                                                           ******** GX
   7 _slen                                                           00000000 R
-  7 _sound_changed                                                  00000290 R
+  7 _sound_changed                                                  000008DC R
     _tr                                                             ******** GX
     _video_clock                                                    ******** GX
     _video_fill                                                     ******** GX
@@ -341,7 +353,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG50                                     size      8C8   flags    0
+   7 _SEG50                                     size      FCC   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

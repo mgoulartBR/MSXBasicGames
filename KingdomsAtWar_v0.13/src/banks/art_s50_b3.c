@@ -11,6 +11,70 @@ static void draw_title(void) {
  video_text(128-(u8)(slen(tr(TXT_TITLE))*4),176,tr(TXT_TITLE));
  video_text(128-(u8)(slen(tr(TXT_PRESS))*4),192,tr(TXT_PRESS));
 }
+/* ---- Password: progress (side, mission) and options in 6 characters (tools/password.py is the same algorithm). ---- */
+extern u8 kbrow[9];
+#define PW_K 0x1D3A5B79UL
+#define PW_KI 0x16A61EC9UL
+static const c8 pw_alpha[]="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+static u32 pw_mix(u8 w) {u32 m=(u32)w*0x9E3779B1UL+0x7F4A7C15UL;m^=m>>13;m*=0x85EBCA6BUL;m^=m>>16;return m&0x3FFFFFUL;}
+static void pw_make(c8* o,u8 sd,u8 mis) {
+ u8 w=(u8)((sd<<7)|((mis&7)<<4)|(opt_music<<3)|(opt_sfx<<2)|(opt_vol-1)),i;
+ u32 p=((((u32)w<<22)|pw_mix(w))*PW_K)&0x3FFFFFFFUL;
+ for(i=0;i<6;++i) {o[5-i]=pw_alpha[p&31];p>>=5;}
+ o[6]=0;
+}
+static u8 pw_parse(const c8* t) {
+ u32 p=0,v;u8 i,j,w;
+ for(i=0;i<6;++i) {for(j=0;j<32 && pw_alpha[j]!=t[i];++j){} if(j==32)return 0;p=(p<<5)|j;}
+ v=(p*PW_KI)&0x3FFFFFFFUL;w=(u8)(v>>22);
+ if((v&0x3FFFFFUL)!=pw_mix(w))return 0;
+ side=w>>7;mission_n=(w>>4)&7;opt_music=(w>>3)&1;opt_sfx=(w>>2)&1;opt_vol=(u8)((w&3)+1);
+ return 1;
+}
+/* A newly pressed character key (letters except I/O, digits 2..9), 8 = backspace, 13 = enter, 27 = escape, 0 = none. kprev: the rows of the last call. */
+static u8 pw_key(u8* kprev) {
+ static const c8 row2[8]={0,0,0,0,0,0,'A','B'},row3[8]={'C','D','E','F','G','H',0,'J'},row4[8]={'K','L','M','N',0,'P','Q','R'},row5[8]={'S','T','U','V','W','X','Y','Z'};
+ u8 r,b,e,ret=0;
+ for(r=0;r<8;++r) {
+  e=(u8)(kprev[r]&~kbrow[r]);kprev[r]=kbrow[r];
+  if(!e || ret)continue;
+  for(b=0;b<8;++b)if(e&(1<<b)) {
+   c8 c=0;
+   if(r==0 && b>=2)c='0'+b; else if(r==1 && b<2)c='8'+b;
+   else if(r==2)c=row2[b]; else if(r==3)c=row3[b]; else if(r==4)c=row4[b]; else if(r==5)c=row5[b];
+   else if(r==7 && b==7)c=13; else if(r==7 && b==2)c=27; else if(r==7 && b==5)c=8; /* RET, ESC, BS */
+   if(c){ret=(u8)c;break;}
+  }
+ }
+ return ret;
+}
+static void pw_draw(const c8* buf,u8 n,u8 bad) {
+ c8 line[10];u8 i;
+ band_clear();
+ video_text(128-(u8)(slen(tr(TXT_PW_LABEL))*4),168,tr(TXT_PW_LABEL));
+ for(i=0;i<6;++i)line[i]=i<n?buf[i]:'_';
+ line[6]=0;video_text(104,184,line);
+ if(bad)video_text(128-(u8)(slen(tr(TXT_PW_BAD))*4),192,tr(TXT_PW_BAD)); else video_text(128-(u8)(slen(tr(TXT_PW_HINT))*4),192,tr(TXT_PW_HINT));
+}
+/* Password entry screen: returns 1 when a valid password was applied (side, mission, options), 0 on Esc. */
+static u8 pw_enter(void) {
+ c8 buf[8];u8 n=0,bad=0,kprev[8],k,i;u16 t;
+ for(i=0;i<8;++i)kprev[i]=255;
+ pw_draw(buf,0,0);
+ for(;;) {
+  t=video_clock();while(video_clock()==t){}
+  poll_input();raw_dx=raw_dy=0;raw_latched=0;
+  k=pw_key(kprev);
+  if(!k)continue;
+  if(k==27)return 0;
+  if(k==8) {if(n)--n;bad=0;}
+  else if(k==13) {
+   if(n==6) {buf[6]=0;if(pw_parse(buf))return 1;bad=1;}
+   else bad=1;
+  } else if(n<6) {buf[n++]=(c8)k;bad=0;}
+  pw_draw(buf,n,bad);
+ }
+}
 /* Option lines are built from label + value; without an MSX-MUSIC chip only a notice and "back" are offered. */
 static void opt_line(c8* o,u8 i) {
  const c8* l;u8 k=0;
@@ -27,11 +91,12 @@ static void opt_line(c8* o,u8 i) {
 static void draw_items(u8 state,u8 n,u8 sel) {
  u8 i;c8 line[24];
  band_clear();
+ if(state==3) {c8 pw[8],lb[16];u8 k=0;const c8* l=tr(TXT_PW_LABEL);pw_make(pw,side,mission_n);while(*l && k<8)lb[k++]=*l++;lb[k++]=' ';for(i=0;i<6;++i)lb[k++]=pw[i];lb[k]=0;video_text(72,168,lb);}
  for(i=0;i<n;++i) {
   video_text(72,ITEM_Y+i*8,i==sel?"*":" ");
   if(state==3) {opt_line(line,i);video_text(88,ITEM_Y+i*8,line);}
   else if(state==4)video_text(88,ITEM_Y+i*8,tr(i?TXT_CAMP_UNDEAD:TXT_CAMP_HUMANS));
-  else video_text(88,ITEM_Y+i*8,tr(state==1?(i==0?TXT_NEW_GAME:i==1?TXT_OPTIONS:TXT_LANGUAGE):(u8)(TXT_LANG_PT+i)));
+  else video_text(88,ITEM_Y+i*8,tr(state==1?(i==0?TXT_NEW_GAME:i==1?TXT_MENU_CONTINUE:i==2?TXT_OPTIONS:TXT_LANGUAGE):(u8)(TXT_LANG_PT+i)));
  }
 }
 static void sound_changed(u8 what) { /* 0 music switch, 1 volume */
@@ -55,7 +120,7 @@ void menu_run(void) __banked {
   u8 k,edge,click,moved;
   if(dirty) {
    if(state==0)draw_title();
-   else if(state==1)draw_items(1,3,sel);
+   else if(state==1)draw_items(1,4,sel);
    else if(state==3)draw_items(3,4,sel);
    else if(state==4)draw_items(4,2,sel);
    else draw_items(2,LANGS,sel);
@@ -73,7 +138,7 @@ void menu_run(void) __banked {
    if((edge&4)||click){state=1;sel=0;dirty=1;}
    continue;
   }
-  n=(state==1)?3:(state==3)?4:(state==4)?2:LANGS;
+  n=(state==1)?4:(state==3)?4:(state==4)?2:LANGS;
   if(edge&1){sel=sel?sel-1:n-1;dirty=1;}
   if(edge&2){sel=(sel+1>=n)?0:sel+1;dirty=1;}
   if(moved && mouse_y>=ITEM_Y && mouse_y<ITEM_Y+n*8) {u8 h=(u8)((mouse_y-ITEM_Y)>>3);if(h!=sel){sel=h;dirty=1;}}
@@ -81,7 +146,8 @@ void menu_run(void) __banked {
   if((edge&4)||(click && mouse_y>=ITEM_Y && mouse_y<ITEM_Y+n*8)) {
    if(state==1) {
     if(sel==0){state=4;sel=side;}
-    else if(sel==1){state=3;sel=0;}
+    else if(sel==1) {if(pw_enter())return;sel=1;}
+    else if(sel==2){state=3;sel=0;}
     else {state=2;sel=lang;}
     dirty=1;
    } else if(state==4) {side=sel;return;
@@ -89,9 +155,9 @@ void menu_run(void) __banked {
     if(sel==3){state=1;sel=1;}
     else opt_change(sel,0);
     dirty=1;
-   } else {lang=sel;state=1;sel=2;dirty=1;}
+   } else {lang=sel;state=1;sel=3;dirty=1;}
   }
-  if((edge&8) && state>=2){sel=(state==4)?0:(state==3)?1:2;state=1;dirty=1;}
+  if((edge&8) && state>=2){sel=(state==4)?0:(state==3)?2:3;state=1;dirty=1;}
  }
 }
 /* Victory / defeat screen: the picture of the side being played (side 0 humans, 1 the Unburied), a headline and the next step.
@@ -105,6 +171,12 @@ u8 end_screen(void) __banked {
  end_show(id);
  video_text(128-(u8)(slen(tr(code==1?TXT_END_VICTORY:TXT_END_DEFEAT))*4),176,tr(code==1?TXT_END_VICTORY:TXT_END_DEFEAT));
  video_text(128-(u8)(slen(tr(hint))*4),192,tr(hint));
+ if(!(code==1 && last)) { /* password of the mission that starts next (retry: the same one) */
+  c8 pw[8],lb[16];u8 k=0,i;const c8* l=tr(TXT_PW_LABEL);
+  pw_make(pw,side,code==1?mission_n+1:mission_n);
+  while(*l && k<8)lb[k++]=*l++;lb[k++]=' ';for(i=0;i<6;++i)lb[k++]=pw[i];lb[k]=0;
+  video_text(128-(u8)(k*4),184,lb);
+ }
  for(;;) {
   u8 k;
   t=video_clock();while(video_clock()==t){}

@@ -7,7 +7,7 @@ proc om_case {} {
  ck defaults {[b opt_music]==1 && [b opt_sfx]==1 && [b opt_vol]==4}
  tapkey 7 128               ;# titulo -> menu principal
  shot opt-main
- keymatrixdown 8 64;delay 0.12;keymatrixup 8 64;delay 0.5   ;# baixo: Opcoes
+ keymatrixdown 8 64;delay 0.12;keymatrixup 8 64;delay 0.5;keymatrixdown 8 64;delay 0.12;keymatrixup 8 64;delay 0.5   ;# baixo x2: Opcoes
  tapkey 7 128               ;# entra em Opcoes
  shot opt-menu
  # item 0: musica desliga
