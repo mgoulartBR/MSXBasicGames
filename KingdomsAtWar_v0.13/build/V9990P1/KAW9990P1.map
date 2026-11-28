@@ -150,33 +150,33 @@ Area                                    Addr        Size        Decimal Bytes (A
      00000046  b_mm_click                         art_s70_b3
      00000046  b_mm_hit                           art_s70_b3
      00000046  b_ui_keys                          art_s70_b3
-     0000009F  l__SEG67                        
-     000000DB  l__SEG66                        
+     0000009F  l__SEG78                        
+     000000A4  l__SEG84                        
+     000000DB  l__SEG77                        
+     000000E0  l__SEG83                        
      00000112  l__SEG25                        
-     00000199  l__SEG69                        
+     00000199  l__SEG86                        
      00000462  l__SEG24                        
      00000496  l__SEG53                        
-     000004D1  l__SEG68                        
+     000004C4  l__SEG85                        
+     000004D1  l__SEG79                        
      000004DA  l__SEG52                        
      000004DD  l__SEG72                        
      000004F3  l__SEG71                        
      000004F9  l__SEG28                        
      000005AE  l__SEG21                        
-     00000701  l__SEG64                        
+     000006CB  l__SEG81                        
+     00000701  l__SEG75                        
      00000718  l__SEG11                        
+     0000077D  l__SEG80                        
      000007F0  l__SEG12                        
      00000822  l__SEG55                        
      000008C8  l__SEG50                        
      000008DE  l__SEG13                        
-     0000097B  l__SEG63                        
+     0000097B  l__SEG74                        
      00000C72  l__SEG70                        
-     00000C7C  l__SEG65                        
-     00000DA8  l__SEG34                        
-     00000E79  l__SEG62                        
-     00000E7A  l__SEG54                        
-     00000E9A  l__SEG41                        
-     0000105D  l__SEG9                         
-     0000109B  l__SEG23                        
+     00000C7C  l__SEG76                        
+     00000CAA  l__SEG82                        
 ASxxxx Linker V05.50.4-SDLD,  page 4.
 Hexadecimal  [32-Bits]
 
@@ -186,6 +186,12 @@ Area                                    Addr        Size        Decimal Bytes (A
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
+     00000DA8  l__SEG34                        
+     00000E79  l__SEG62                        
+     00000E7A  l__SEG54                        
+     00000E9A  l__SEG41                        
+     0000105D  l__SEG9                         
+     0000109B  l__SEG23                        
      00001146  l__SEG36                        
      000012A7  l__SEG51                        
      0000136B  l__SEG37                        
@@ -226,17 +232,11 @@ Area                                    Addr        Size        Decimal Bytes (A
      00001FD5  l__SEG17                        
      00001FE8  l__SEG16                        
      00001FF4  l__SEG31                        
-     00002A38  l__DATA                         
+     00002A39  l__DATA                         
      00004000  s__CODE                         
-     00005E67  l__CODE                         
-     00009E67  s__HOME                         
-     00009E67  s__INITIALIZER                  
-     00009E67  s__RODATA                       
-     00009E71  s__GSFINAL                      
-     00009E71  s__GSINIT                       
-     0000C000  s__DATA                         
-     0000EA38  s__INITIALIZED                  
-     0000EA42  s__BSEG                         
+     00005E9B  l__CODE                         
+     00009E9B  s__HOME                         
+     00009E9B  s__INITIALIZER                  
 ASxxxx Linker V05.50.4-SDLD,  page 5.
 Hexadecimal  [32-Bits]
 
@@ -246,8 +246,14 @@ Area                                    Addr        Size        Decimal Bytes (A
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     0000EA42  s__BSS                          
-     0000EA42  s__HEAP                         
+     00009E9B  s__RODATA                       
+     00009EA5  s__GSFINAL                      
+     00009EA5  s__GSINIT                       
+     0000C000  s__DATA                         
+     0000EA39  s__INITIALIZED                  
+     0000EA43  s__BSEG                         
+     0000EA43  s__BSS                          
+     0000EA43  s__HEAP                         
      0000F30F  _g_KANJTABLE                       bios
      0000F323  _g_DISKVE                          bios
      0000F325  _g_BREAKV                          bios
@@ -291,12 +297,6 @@ Area                                    Addr        Size        Decimal Bytes (A
      0000F3DD  _g_CSRX                            system
      0000F3DE  _g_CNSDFG                          system
      0000F3DF  _g_RG0SAV                          system
-     0000F3E0  _g_RG1SAV                          system
-     0000F3E1  _g_RG2SAV                          system
-     0000F3E2  _g_RG3SAV                          system
-     0000F3E3  _g_RG4SAV                          system
-     0000F3E4  _g_RG5SAV                          system
-     0000F3E5  _g_RG6SAV                          system
 ASxxxx Linker V05.50.4-SDLD,  page 6.
 Hexadecimal  [32-Bits]
 
@@ -306,6 +306,12 @@ Area                                    Addr        Size        Decimal Bytes (A
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
+     0000F3E0  _g_RG1SAV                          system
+     0000F3E1  _g_RG2SAV                          system
+     0000F3E2  _g_RG3SAV                          system
+     0000F3E3  _g_RG4SAV                          system
+     0000F3E4  _g_RG5SAV                          system
+     0000F3E5  _g_RG6SAV                          system
      0000F3E6  _g_RG7SAV                          system
      0000F3E7  _g_STATFL                          system
      0000F3E8  _g_TRGFLG                          system
@@ -351,12 +357,6 @@ Area                                    Addr        Size        Decimal Bytes (A
      0000FB03  _g_RSTMP                           system
      0000FB03  _g_TOCNT                           system
      0000FB04  _g_RSFCB                           system
-     0000FB06  _g_RSIQLN                          system
-     0000FB07  _g_MEXBIh                          system
-     0000FB0C  _g_OLDINT                          system
-     0000FB0C  _g_OLDSTT                          system
-     0000FB16  _g_DEVNUM                          system
-     0000FB17  _g_DATCNT                          system
 ASxxxx Linker V05.50.4-SDLD,  page 7.
 Hexadecimal  [32-Bits]
 
@@ -366,6 +366,12 @@ Area                                    Addr        Size        Decimal Bytes (A
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
+     0000FB06  _g_RSIQLN                          system
+     0000FB07  _g_MEXBIh                          system
+     0000FB0C  _g_OLDINT                          system
+     0000FB0C  _g_OLDSTT                          system
+     0000FB16  _g_DEVNUM                          system
+     0000FB17  _g_DATCNT                          system
      0000FB1A  _g_ERRORS                          system
      0000FB1B  _g_FLAGS                           system
      0000FB1C  _g_ESTBLS                          system
@@ -411,12 +417,6 @@ Area                                    Addr        Size        Decimal Bytes (A
      0000FCA4  _g_LOWLIM                          system
      0000FCA5  _g_WINWID                          system
      0000FCA6  _g_GRPHED                          system
-     0000FCA7  _g_ESCCNT                          system
-     0000FCA8  _g_INSFLG                          system
-     0000FCA9  _g_CSRSW                           system
-     0000FCAA  _g_CSTYLE                          system
-     0000FCAB  _g_CAPST                           system
-     0000FCAC  _g_KANAST                          system
 ASxxxx Linker V05.50.4-SDLD,  page 8.
 Hexadecimal  [32-Bits]
 
@@ -426,6 +426,12 @@ Area                                    Addr        Size        Decimal Bytes (A
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
+     0000FCA7  _g_ESCCNT                          system
+     0000FCA8  _g_INSFLG                          system
+     0000FCA9  _g_CSRSW                           system
+     0000FCAA  _g_CSTYLE                          system
+     0000FCAB  _g_CAPST                           system
+     0000FCAC  _g_KANAST                          system
      0000FCAD  _g_KANAMD                          system
      0000FCAE  _g_FLBMEM                          system
      0000FCAF  _g_SCRMOD                          system
@@ -471,12 +477,6 @@ Area                                    Addr        Size        Decimal Bytes (A
      0004A000  s__SEG4                         
      0005A000  s__SEG5                         
      0006A000  s__SEG6                         
-     0007A000  s__SEG7                         
-     0008A000  s__SEG8                         
-     0009A000  s__SEG9                         
-     000AA000  s__SEG10                        
-     000BA000  s__SEG11                        
-     000CA000  s__SEG12                        
 ASxxxx Linker V05.50.4-SDLD,  page 9.
 Hexadecimal  [32-Bits]
 
@@ -486,6 +486,12 @@ Area                                    Addr        Size        Decimal Bytes (A
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
+     0007A000  s__SEG7                         
+     0008A000  s__SEG8                         
+     0009A000  s__SEG9                         
+     000AA000  s__SEG10                        
+     000BA000  s__SEG11                        
+     000CA000  s__SEG12                        
      000DA000  s__SEG13                        
      000FA000  s__SEG15                        
      0010A000  s__SEG16                        
@@ -531,12 +537,6 @@ Area                                    Addr        Size        Decimal Bytes (A
      0038A000  s__SEG56                        
      0039A000  s__SEG57                        
      003AA000  s__SEG58                        
-     003BA000  s__SEG59                        
-     003CA000  s__SEG60                        
-     003DA000  s__SEG61                        
-     003EA000  s__SEG62                        
-     003FA000  s__SEG63                        
-     0040A000  s__SEG64                        
 ASxxxx Linker V05.50.4-SDLD,  page 10.
 Hexadecimal  [32-Bits]
 
@@ -546,22 +546,34 @@ Area                                    Addr        Size        Decimal Bytes (A
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     0041A000  s__SEG65                        
-     0042A000  s__SEG66                        
-     0043A000  s__SEG67                        
-     0044A000  s__SEG68                        
-     0045A000  s__SEG69                        
+     003BA000  s__SEG59                        
+     003CA000  s__SEG60                        
+     003DA000  s__SEG61                        
+     003EA000  s__SEG62                        
      0046A000  s__SEG70                        
      0047A000  s__SEG71                        
      0048A000  s__SEG72                        
      0049A000  s__SEG73                        
+     004AA000  s__SEG74                        
+     004BA000  s__SEG75                        
+     004CA000  s__SEG76                        
+     004DA000  s__SEG77                        
+     004EA000  s__SEG78                        
+     004FA000  s__SEG79                        
+     0050A000  s__SEG80                        
+     0051A000  s__SEG81                        
+     0052A000  s__SEG82                        
+     0053A000  s__SEG83                        
+     0054A000  s__SEG84                        
+     0055A000  s__SEG85                        
+     0056A000  s__SEG86                        
 
 ASxxxx Linker V05.50.4-SDLD,  page 11.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    00005E67 =       24167. bytes (REL,CON)
+_CODE                               00004000    00005E9B =       24219. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -603,265 +615,265 @@ _CODE                               00004000    00005E67 =       24167. bytes (R
      00004C60  _icons_asset                       main
      00004C63  _icons_undead_asset                main
      00004D1B  _asset_read                        main
-     00004F15  _music_isr                         main
-     00004F48  _music_play                        main
-     00004F96  _music_stop                        main
-     00004FC2  _sfx_play                          main
-     00005014  _poll_input                        main
-     0000528B  _bank_support                      main
-     0000528B  set_bank                           main
-     00005292  get_bank                           main
-     00005296  _building_size                     main
-     0000529F  _skin_h                            main
-     000052A6  _unit_max_hp                       main
-     000052AD  _fog_at                            main
+     00004F2D  _music_isr                         main
+     00004F60  _music_play                        main
+     00004FCA  _music_stop                        main
+     00004FF6  _sfx_play                          main
+     00005048  _poll_input                        main
+     000052BF  _bank_support                      main
+     000052BF  set_bank                           main
+     000052C6  get_bank                           main
+     000052CA  _building_size                     main
+     000052D3  _skin_h                            main
+     000052DA  _unit_max_hp                       main
+     000052E1  _fog_at                            main
 ASxxxx Linker V05.50.4-SDLD,  page 12.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    00005E67 =       24167. bytes (REL,CON)
+_CODE                               00004000    00005E9B =       24219. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     00005355  _unit_range                        main
-     0000535C  _unit_damage                       main
-     00005363  _unit_cooldown                     main
-     0000536A  _fog_bit_table                     main
-     000053B9  _render_bit                        main
-     00005426  _video_clock                       main
-     0000542D  _video_hud_swap                    main
-     0000544B  _video_wait                        main
-     0000546B  _video_hud_begin                   main
-     0000546C  _video_hud_end                     main
-     0000546D  _video_hud_flush                   main
-     00005470  _video_camera                      main
-     00005478  _video_camera_ready                main
-     0000547B  _video_stream                      main
-     00005667  _p1_cell                           main
-     000057D6  _video_world_tile                  main
-     000057D9  _video_known_tile                  main
-     000057E4  _video_tile                        main
-     00005811  _hud_name                          main
-     00005869  _video_icon                        main
-     000058CA  _video_char                        main
-     000058FD  _video_text                        main
-     0000592F  _video_fill                        main
-     000059F9  _video_cells                       main
-     00005CA4  _pose_pos                          main
-     00006015  _video_irq_install                 main
-     00006035  _video_cursor                      main
-     000065C5  _ae_up                             main
-     000066D4  _ae_occ                            main
-     00006B3A  _bar_calc                          main
-     00006C74  _ae_ring                           main
-     00006F50  _video_sprites                     main
-     00007B6B  _screen_show                       main
-     00007BFF  _tr                                main
-     00007C78  _bname_f                           main
-     00007C84  _rname_f                           main
-     00007C96  _bname                             main
-     00007C9D  _rname                             main
-     00007CA4  _video_menu_enable                 main
-     00007CAD  _screen_clear                      main
-     00007CBC  _end_show                          main
-     00007D2F  _end_hide                          main
-     00007D49  _reset_caches                      main
-     00007E0F  _video_game_reset                  main
-     00007E8E  _video_hud_band                    main
-     00007F12  _video_enable                      main
-     00007F65  _tile                              main
-     00007FAF  _tile_set                          main
-     0000807E  _art_tile                          main
-     000080C8  _art_set                           main
-     00008119  _stock_get                         main
+     00005389  _unit_range                        main
+     00005390  _unit_damage                       main
+     00005397  _unit_cooldown                     main
+     0000539E  _fog_bit_table                     main
+     000053ED  _render_bit                        main
+     0000545A  _video_clock                       main
+     00005461  _video_hud_swap                    main
+     0000547F  _video_wait                        main
+     0000549F  _video_hud_begin                   main
+     000054A0  _video_hud_end                     main
+     000054A1  _video_hud_flush                   main
+     000054A4  _video_camera                      main
+     000054AC  _video_camera_ready                main
+     000054AF  _video_stream                      main
+     0000569B  _p1_cell                           main
+     0000580A  _video_world_tile                  main
+     0000580D  _video_known_tile                  main
+     00005818  _video_tile                        main
+     00005845  _hud_name                          main
+     0000589D  _video_icon                        main
+     000058FE  _video_char                        main
+     00005931  _video_text                        main
+     00005963  _video_fill                        main
+     00005A2D  _video_cells                       main
+     00005CD8  _pose_pos                          main
+     00006049  _video_irq_install                 main
+     00006069  _video_cursor                      main
+     000065F9  _ae_up                             main
+     00006708  _ae_occ                            main
+     00006B6E  _bar_calc                          main
+     00006CA8  _ae_ring                           main
+     00006F84  _video_sprites                     main
+     00007B9F  _screen_show                       main
+     00007C33  _tr                                main
+     00007CAC  _bname_f                           main
+     00007CB8  _rname_f                           main
+     00007CCA  _bname                             main
+     00007CD1  _rname                             main
+     00007CD8  _video_menu_enable                 main
+     00007CE1  _screen_clear                      main
+     00007CF0  _end_show                          main
+     00007D63  _end_hide                          main
+     00007D7D  _reset_caches                      main
+     00007E43  _video_game_reset                  main
+     00007EC2  _video_hud_band                    main
+     00007F46  _video_enable                      main
+     00007F99  _tile                              main
+     00007FE3  _tile_set                          main
+     000080B2  _art_tile                          main
+     000080FC  _art_set                           main
+     0000814D  _stock_get                         main
 ASxxxx Linker V05.50.4-SDLD,  page 13.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    00005E67 =       24167. bytes (REL,CON)
+_CODE                               00004000    00005E9B =       24219. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     00008163  _stock_set                         main
-     000081B4  _fmem_get                          main
-     000081FE  _fmem_set                          main
-     0000824F  _fogx_get                          main
-     00008299  _fogx_set                          main
-     00008309  _map_clear_fog                     main
-     00008329  _video_scroll_update               main
-     0000844C  _map_row_put                       main
-     000084A1  _map_window_load                   main
-     00008526  _fog_art                           main
-     00008539  _passable                          main
-     0000855C  _combat_alive                      main
-     000085DC  _free_at                           main
-     0000860F  _order_one                         main
-     00008732  _main                              main
-     00008B91  _V9_SetPort                        v9990
-     00008B95  _V9_GetPort                        v9990
-     00008B99  _V9_SetRegister                    v9990
-     00008BA1  _V9_SetRegister16                  v9990
-     00008BAD  _V9_GetRegister                    v9990
-     00008BB4  _V9_Detect                         v9990
-     00008BCA  _V9_SetScreenMode                  v9990
-     00008BFB  _g_V9_ModeConfig                   v9990
-     00008C19  _g_V9_ColorConfig                  v9990
-     00008C2B  _V9_SetColorMode                   v9990
-     00008C4D  _V9_SetScrollingY                  v9990
-     00008C66  _V9_SetScrollingX                  v9990
-     00008C84  _V9_SetScrollingBY                 v9990
-     00008C9D  _V9_SetScrollingBX                 v9990
-     00008CBB  _V9_ClearVRAM                      v9990
-     00008CDF  _V9_SetWriteAddress                v9990
-     00008CEC  _V9_SetReadAddress                 v9990
-     00008CFA  _V9_Peek_CurrentAddr               v9990
-     00008CFE  _V9_Peek16_CurrentAddr             v9990
-     00008D06  _V9_Poke_CurrentAddr               v9990
-     00008D0A  _V9_Poke16_CurrentAddr             v9990
-     00008D12  _V9_FillVRAM_CurrentAddr           v9990
-     00008D1F  _V9_FillVRAM16_CurrentAddr         v9990
-     00008D30  _V9_WriteVRAM_CurrentAddr          v9990
-     00008D3D  _V9_ReadVRAM_CurrentAddr           v9990
-     00008D4A  _V9_SetPaletteEntry                v9990
-     00008D64  _V9_SetCursorAttribute             v9990
-     00008DE6  _V9_SetCursorDisplay               v9990
-     00008E11  __divuchar                         divunsigned
-     00008E13  __divu8                            divunsigned
-     00008E16  __divu16                           divunsigned
-     00008E16  __divuint                          divunsigned
-     00008E45  _Input_Detect                      input
-     00008E62  _Joystick_Read                     input
-     00008E73  _Mouse_Read                        input
-     00008EDA  _Keyboard_Read                     input
+     00008197  _stock_set                         main
+     000081E8  _fmem_get                          main
+     00008232  _fmem_set                          main
+     00008283  _fogx_get                          main
+     000082CD  _fogx_set                          main
+     0000833D  _map_clear_fog                     main
+     0000835D  _video_scroll_update               main
+     00008480  _map_row_put                       main
+     000084D5  _map_window_load                   main
+     0000855A  _fog_art                           main
+     0000856D  _passable                          main
+     00008590  _combat_alive                      main
+     00008610  _free_at                           main
+     00008643  _order_one                         main
+     00008766  _main                              main
+     00008BC5  _V9_SetPort                        v9990
+     00008BC9  _V9_GetPort                        v9990
+     00008BCD  _V9_SetRegister                    v9990
+     00008BD5  _V9_SetRegister16                  v9990
+     00008BE1  _V9_GetRegister                    v9990
+     00008BE8  _V9_Detect                         v9990
+     00008BFE  _V9_SetScreenMode                  v9990
+     00008C2F  _g_V9_ModeConfig                   v9990
+     00008C4D  _g_V9_ColorConfig                  v9990
+     00008C5F  _V9_SetColorMode                   v9990
+     00008C81  _V9_SetScrollingY                  v9990
+     00008C9A  _V9_SetScrollingX                  v9990
+     00008CB8  _V9_SetScrollingBY                 v9990
+     00008CD1  _V9_SetScrollingBX                 v9990
+     00008CEF  _V9_ClearVRAM                      v9990
+     00008D13  _V9_SetWriteAddress                v9990
+     00008D20  _V9_SetReadAddress                 v9990
+     00008D2E  _V9_Peek_CurrentAddr               v9990
+     00008D32  _V9_Peek16_CurrentAddr             v9990
+     00008D3A  _V9_Poke_CurrentAddr               v9990
+     00008D3E  _V9_Poke16_CurrentAddr             v9990
+     00008D46  _V9_FillVRAM_CurrentAddr           v9990
+     00008D53  _V9_FillVRAM16_CurrentAddr         v9990
+     00008D64  _V9_WriteVRAM_CurrentAddr          v9990
+     00008D71  _V9_ReadVRAM_CurrentAddr           v9990
+     00008D7E  _V9_SetPaletteEntry                v9990
+     00008D98  _V9_SetCursorAttribute             v9990
+     00008E1A  _V9_SetCursorDisplay               v9990
+     00008E45  __divuchar                         divunsigned
+     00008E47  __divu8                            divunsigned
+     00008E4A  __divu16                           divunsigned
+     00008E4A  __divuint                          divunsigned
+     00008E79  _Input_Detect                      input
+     00008E96  _Joystick_Read                     input
+     00008EA7  _Mouse_Read                        input
+     00008F0E  _Keyboard_Read                     input
 ASxxxx Linker V05.50.4-SDLD,  page 14.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    00005E67 =       24167. bytes (REL,CON)
+_CODE                               00004000    00005E9B =       24219. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     00008EE5  _BIOS_Exit                         bios
-     00008EED  _BIOS_SetHookCallback              bios
-     00008F0A  _BIOS_InterSlotRead                bios
-     00008F10  _BIOS_InterSlotWrite               bios
-     00008F30  _BIOS_InterSlotCall                bios
-     00008F42  _BIOS_SwitchSlot                   bios
-     00008F4E  _BIOS_WriteVDP                     bios
-     00008F54  _BIOS_WriteVRAM                    bios
-     00008F59  _BIOS_FillVRAM                     bios
-     00008F74  _BIOS_CopyFromVRAM                 bios
-     00008F90  _BIOS_CopyToVRAM                   bios
-     00008FAC  _BIOS_InitScreen3Ex                bios
-     00008FFF  _BIOS_GetSpritePatternAddress      bios
-     00009004  _BIOS_GetSpriteAttributeAddress    bios
-     00009009  _BIOS_WritePSG                     bios
-     0000900E  _BIOS_PlayPSG                      bios
-     0000902B  _BIOS_HasCharacter                 bios
-     00009035  _BIOS_ClearScreen                  bios
-     0000903A  _BIOS_TextSetCursor                bios
-     0000903F  __moduchar                         modunsigned
-     00009046  __moduint                          modunsigned
-     0000904B  __mulint                           mul
-     0000904D  __mul16                            mul
-     00009062  _VDP_SetModeFlag                   vdp
-     0000908B  _VDP_SetModeText1                  vdp
-     000090A1  _VDP_SetModeMultiColor             vdp
-     000090C9  _VDP_SetModeGraphic1               vdp
-     000090F9  _VDP_SetModeGraphic2               vdp
-     0000912A  _VDP_ClearVRAM                     vdp
-     00009166  _VDP_WriteVRAM_16K                 vdp
-     000091A7  _VDP_FillVRAM_16K                  vdp
-     000091CC  _VDP_ReadVRAM_16K                  vdp
-     0000920C  _VDP_Peek_16K                      vdp
-     00009221  _VDP_Poke_16K                      vdp
-     00009239  _VDP_SetModeText2                  vdp
-     00009258  _VDP_SetModeGraphic3               vdp
-     00009289  _VDP_SetModeGraphic4               vdp
-     000092A8  _VDP_SetModeGraphic5               vdp
-     000092C7  _VDP_SetModeGraphic6               vdp
-     000092E6  _VDP_SetModeGraphic7               vdp
-     00009305  _VDP_ReadStatus                    vdp
-     00009319  _VDP_SetAdjustOffset               vdp
-     00009322  _VDP_SetPalette                    vdp
-     00009333  _VDP_SetPaletteEntry               vdp
-     00009342  _VDP_WriteVRAM_128K                vdp
-     0000938F  _VDP_FillVRAM_128K                 vdp
-     000093D4  _VDP_ReadVRAM_128K                 vdp
-     00009426  _VDP_Poke_128K                     vdp
-     0000945B  _VDP_Peek_128K                     vdp
-     0000947E  _VDP_CommandWait                   vdp
-     00009497  _VDP_CommandSetupR32               vdp
+     00008F19  _BIOS_Exit                         bios
+     00008F21  _BIOS_SetHookCallback              bios
+     00008F3E  _BIOS_InterSlotRead                bios
+     00008F44  _BIOS_InterSlotWrite               bios
+     00008F64  _BIOS_InterSlotCall                bios
+     00008F76  _BIOS_SwitchSlot                   bios
+     00008F82  _BIOS_WriteVDP                     bios
+     00008F88  _BIOS_WriteVRAM                    bios
+     00008F8D  _BIOS_FillVRAM                     bios
+     00008FA8  _BIOS_CopyFromVRAM                 bios
+     00008FC4  _BIOS_CopyToVRAM                   bios
+     00008FE0  _BIOS_InitScreen3Ex                bios
+     00009033  _BIOS_GetSpritePatternAddress      bios
+     00009038  _BIOS_GetSpriteAttributeAddress    bios
+     0000903D  _BIOS_WritePSG                     bios
+     00009042  _BIOS_PlayPSG                      bios
+     0000905F  _BIOS_HasCharacter                 bios
+     00009069  _BIOS_ClearScreen                  bios
+     0000906E  _BIOS_TextSetCursor                bios
+     00009073  __moduchar                         modunsigned
+     0000907A  __moduint                          modunsigned
+     0000907F  __mulint                           mul
+     00009081  __mul16                            mul
+     00009096  _VDP_SetModeFlag                   vdp
+     000090BF  _VDP_SetModeText1                  vdp
+     000090D5  _VDP_SetModeMultiColor             vdp
+     000090FD  _VDP_SetModeGraphic1               vdp
+     0000912D  _VDP_SetModeGraphic2               vdp
+     0000915E  _VDP_ClearVRAM                     vdp
+     0000919A  _VDP_WriteVRAM_16K                 vdp
+     000091DB  _VDP_FillVRAM_16K                  vdp
+     00009200  _VDP_ReadVRAM_16K                  vdp
+     00009240  _VDP_Peek_16K                      vdp
+     00009255  _VDP_Poke_16K                      vdp
+     0000926D  _VDP_SetModeText2                  vdp
+     0000928C  _VDP_SetModeGraphic3               vdp
+     000092BD  _VDP_SetModeGraphic4               vdp
+     000092DC  _VDP_SetModeGraphic5               vdp
+     000092FB  _VDP_SetModeGraphic6               vdp
+     0000931A  _VDP_SetModeGraphic7               vdp
+     00009339  _VDP_ReadStatus                    vdp
+     0000934D  _VDP_SetAdjustOffset               vdp
+     00009356  _VDP_SetPalette                    vdp
+     00009367  _VDP_SetPaletteEntry               vdp
+     00009376  _VDP_WriteVRAM_128K                vdp
+     000093C3  _VDP_FillVRAM_128K                 vdp
+     00009408  _VDP_ReadVRAM_128K                 vdp
+     0000945A  _VDP_Poke_128K                     vdp
+     0000948F  _VDP_Peek_128K                     vdp
+     000094B2  _VDP_CommandWait                   vdp
+     000094CB  _VDP_CommandSetupR32               vdp
 ASxxxx Linker V05.50.4-SDLD,  page 15.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    00005E67 =       24167. bytes (REL,CON)
+_CODE                               00004000    00005E9B =       24219. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     000094CA  _VDP_CommandSetupR36               vdp
-     000094F5  _VDP_CommandWriteLoop              vdp
-     0000951D  _VDP_Initialize                    vdp
-     00009539  _VDP_SetMode                       vdp
-     00009624  _VDP_GetVersion                    vdp
-     00009673  _VDP_RegWrite                      vdp
-     0000967F  _VDP_RegWriteBak                   vdp
-     00009692  _VDP_RegWriteBakMask               vdp
-     000096B1  _VDP_ReadDefaultStatus             vdp
-     000096B4  _VDP_SetPage                       vdp
-     000096C1  _VDP_SetLayoutTable                vdp
-     00009729  _VDP_SetColorTable                 vdp
-     000097B2  _VDP_SetPatternTable               vdp
-     00009817  _VDP_SetSpriteAttributeTable       vdp
-     000098A5  _VDP_SetSpritePatternTable         vdp
-     000098BE  _VDP_LoadSpritePattern             vdp
-     000098EF  _VDP_SetSpriteSM1                  vdp
-     0000992C  _VDP_SetSprite                     vdp
-     00009966  _VDP_SetSpriteExMultiColor         vdp
-     000099CB  _VDP_SetSpriteExUniColor           vdp
-     00009A2D  _VDP_SetSpritePosition             vdp
-     00009A5F  _VDP_SetSpritePositionX            vdp
-     00009A77  _VDP_SetSpritePositionY            vdp
-     00009A8E  _VDP_SetSpritePattern              vdp
-     00009AA6  _VDP_SetSpriteColorSM1             vdp
-     00009AC0  _VDP_SetSpriteUniColor             vdp
-     00009ADD  _VDP_SetSpriteMultiColor           vdp
-     00009AFB  _VDP_SetSpriteData                 vdp
-     00009B17  _VDP_DisableSpritesFrom            vdp
-     00009B28  _VDP_SetBlinkTile                  vdp
-     00009B72  _g_VDPBitValue                     vdp
-     00009B7A  _VDP_LoadPattern_GM2               vdp
-     00009BEE  _VDP_LoadColor_GM2                 vdp
-     00009C62  _VDP_WriteLayout_GM2               vdp
-     00009CBD  _VDP_FillLayout_GM2                vdp
-     00009D05  ___sdcc_bcall                      
-     00009D0E  ___sdcc_bcall_abc                  
-     00009D24  ___sdcc_bcall_ehl                  
-     00009D3A  __modschar                         modsigned
-     00009D42  __modsint                          modsigned
-     00009D48  _Sys_GetPageSlot                   system
-     00009D96  _Sys_SetPageSlot                   system
-     00009D97  _Sys_SetPage0Slot                  system
-     00009DDC  _Sys_CheckSlot                     system
-     00009E2C  __divschar                         divsigned
-     00009E2E  __div8                             divsigned
-     00009E32  __div_signexte                     divsigned
-     00009E36  __div16                            divsigned
-     00009E36  __divsint                          divsigned
-     00009E5C  __get_remainder                    divsigned
-     00009E66  ___sdcc_call_hl                    
+     000094FE  _VDP_CommandSetupR36               vdp
+     00009529  _VDP_CommandWriteLoop              vdp
+     00009551  _VDP_Initialize                    vdp
+     0000956D  _VDP_SetMode                       vdp
+     00009658  _VDP_GetVersion                    vdp
+     000096A7  _VDP_RegWrite                      vdp
+     000096B3  _VDP_RegWriteBak                   vdp
+     000096C6  _VDP_RegWriteBakMask               vdp
+     000096E5  _VDP_ReadDefaultStatus             vdp
+     000096E8  _VDP_SetPage                       vdp
+     000096F5  _VDP_SetLayoutTable                vdp
+     0000975D  _VDP_SetColorTable                 vdp
+     000097E6  _VDP_SetPatternTable               vdp
+     0000984B  _VDP_SetSpriteAttributeTable       vdp
+     000098D9  _VDP_SetSpritePatternTable         vdp
+     000098F2  _VDP_LoadSpritePattern             vdp
+     00009923  _VDP_SetSpriteSM1                  vdp
+     00009960  _VDP_SetSprite                     vdp
+     0000999A  _VDP_SetSpriteExMultiColor         vdp
+     000099FF  _VDP_SetSpriteExUniColor           vdp
+     00009A61  _VDP_SetSpritePosition             vdp
+     00009A93  _VDP_SetSpritePositionX            vdp
+     00009AAB  _VDP_SetSpritePositionY            vdp
+     00009AC2  _VDP_SetSpritePattern              vdp
+     00009ADA  _VDP_SetSpriteColorSM1             vdp
+     00009AF4  _VDP_SetSpriteUniColor             vdp
+     00009B11  _VDP_SetSpriteMultiColor           vdp
+     00009B2F  _VDP_SetSpriteData                 vdp
+     00009B4B  _VDP_DisableSpritesFrom            vdp
+     00009B5C  _VDP_SetBlinkTile                  vdp
+     00009BA6  _g_VDPBitValue                     vdp
+     00009BAE  _VDP_LoadPattern_GM2               vdp
+     00009C22  _VDP_LoadColor_GM2                 vdp
+     00009C96  _VDP_WriteLayout_GM2               vdp
+     00009CF1  _VDP_FillLayout_GM2                vdp
+     00009D39  ___sdcc_bcall                      
+     00009D42  ___sdcc_bcall_abc                  
+     00009D58  ___sdcc_bcall_ehl                  
+     00009D6E  __modschar                         modsigned
+     00009D76  __modsint                          modsigned
+     00009D7C  _Sys_GetPageSlot                   system
+     00009DCA  _Sys_SetPageSlot                   system
+     00009DCB  _Sys_SetPage0Slot                  system
+     00009E10  _Sys_CheckSlot                     system
+     00009E60  __divschar                         divsigned
+     00009E62  __div8                             divsigned
+     00009E66  __div_signexte                     divsigned
+     00009E6A  __div16                            divsigned
+     00009E6A  __divsint                          divsigned
+     00009E90  __get_remainder                    divsigned
+     00009E9A  ___sdcc_call_hl                    
 
 ASxxxx Linker V05.50.4-SDLD,  page 16.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_INITIALIZER                        00009E67    0000000A =          10. bytes (REL,CON)
+_INITIALIZER                        00009E9B    0000000A =          10. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -870,18 +882,18 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_GSFINAL                            00009E71    00000000 =           0. bytes (REL,CON)
+_GSFINAL                            00009EA5    00000000 =           0. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     00009E71  _g_LastAddr                        crt0
+     00009EA5  _g_LastAddr                        crt0
 
 ASxxxx Linker V05.50.4-SDLD,  page 18.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_DATA                               0000C000    00002A38 =       10808. bytes (REL,CON)
+_DATA                               0000C000    00002A39 =       10809. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -940,7 +952,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_DATA                               0000C000    00002A38 =       10808. bytes (REL,CON)
+_DATA                               0000C000    00002A39 =       10809. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -1000,7 +1012,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_DATA                               0000C000    00002A38 =       10808. bytes (REL,CON)
+_DATA                               0000C000    00002A39 =       10809. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -1051,216 +1063,217 @@ _DATA                               0000C000    00002A38 =       10808. bytes (R
      0000DAEE  _lz_cnt                            main
      0000DAEF  _ms                                main
      0000DAF7  _sx                                main
-     0000DAFF  _fm_ok                             main
-     0000DB00  _fm_found                          main
-     0000DB01  _music_cur                         main
-     0000DB02  _sfx_cur                           main
+     0000DAFF  _music_side                        main
+     0000DB00  _fm_ok                             main
+     0000DB01  _fm_found                          main
+     0000DB02  _music_cur                         main
 ASxxxx Linker V05.50.4-SDLD,  page 21.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_DATA                               0000C000    00002A38 =       10808. bytes (REL,CON)
+_DATA                               0000C000    00002A39 =       10809. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     0000DB03  _battle_t                          main
-     0000DB04  _opt_music                         main
-     0000DB05  _opt_sfx                           main
-     0000DB06  _opt_vol                           main
-     0000DB07  _ui_note_id                        main
-     0000DB08  _ui_note_t                         main
-     0000DB09  _drag_down                         main
-     0000DB0A  _drag_moved                        main
-     0000DB0B  _drag_add                          main
-     0000DB0C  _drag_prior                        main
-     0000DB0D  _lang                              main
-     0000DB0E  _menu_auto                         main
-     0000DB0F  _side                              main
-     0000DB10  _mission_n                         main
-     0000DB11  _mission_total                     main
-     0000DB12  _end_t0                            main
-     0000DB14  _mis                               main
-     0000DB24  _enemy_kills                       main
-     0000DB26  _drag_anchor_x                     main
-     0000DB28  _drag_anchor_y                     main
-     0000DB2A  _drag_l                            main
-     0000DB2C  _drag_t                            main
-     0000DB2E  _drag_r                            main
-     0000DB30  _drag_b                            main
-     0000DB32  _unit_hp                           main
-     0000DB3E  _combat_target                     main
-     0000DB4A  _attack_cooldown                   main
-     0000DB56  _attack_flash                      main
-     0000DB62  _hurt_flash                        main
-     0000DB6E  _stance                            main
-     0000DB76  _building_hp                       main
-     0000DB82  _building_owner                    main
-     0000DB8E  _enemy_selected                    main
-     0000DB8F  _command_last                      main
-     0000DB90  _combat_active                     main
-     0000DB91  _combat_hits                       main
-     0000DB93  _combat_kills                      main
-     0000DB95  _combat_buildings                  main
-     0000DB97  _auto_hx                           main
-     0000DB9F  _auto_hy                           main
-     0000DBA7  _auto_try                          main
-     0000DBAF  _game_over                         main
-     0000DBB0  _end_enabled                       main
-     0000DBB1  _ai_wood                           main
-     0000DBB3  _ai_gold                           main
-     0000DBB5  _ai_launch                         main
-     0000DBB7  _auto_defend                       main
-     0000DBB8  _ai_enabled                        main
-     0000DBB9  _ai_step                           main
-     0000DBBA  _ai_wave                           main
-     0000DBBB  _ai_site                           main
+     0000DB03  _sfx_cur                           main
+     0000DB04  _battle_t                          main
+     0000DB05  _opt_music                         main
+     0000DB06  _opt_sfx                           main
+     0000DB07  _opt_vol                           main
+     0000DB08  _ui_note_id                        main
+     0000DB09  _ui_note_t                         main
+     0000DB0A  _drag_down                         main
+     0000DB0B  _drag_moved                        main
+     0000DB0C  _drag_add                          main
+     0000DB0D  _drag_prior                        main
+     0000DB0E  _lang                              main
+     0000DB0F  _menu_auto                         main
+     0000DB10  _side                              main
+     0000DB11  _mission_n                         main
+     0000DB12  _mission_total                     main
+     0000DB13  _end_t0                            main
+     0000DB15  _mis                               main
+     0000DB25  _enemy_kills                       main
+     0000DB27  _drag_anchor_x                     main
+     0000DB29  _drag_anchor_y                     main
+     0000DB2B  _drag_l                            main
+     0000DB2D  _drag_t                            main
+     0000DB2F  _drag_r                            main
+     0000DB31  _drag_b                            main
+     0000DB33  _unit_hp                           main
+     0000DB3F  _combat_target                     main
+     0000DB4B  _attack_cooldown                   main
+     0000DB57  _attack_flash                      main
+     0000DB63  _hurt_flash                        main
+     0000DB6F  _stance                            main
+     0000DB77  _building_hp                       main
+     0000DB83  _building_owner                    main
+     0000DB8F  _enemy_selected                    main
+     0000DB90  _command_last                      main
+     0000DB91  _combat_active                     main
+     0000DB92  _combat_hits                       main
+     0000DB94  _combat_kills                      main
+     0000DB96  _combat_buildings                  main
+     0000DB98  _auto_hx                           main
+     0000DBA0  _auto_hy                           main
+     0000DBA8  _auto_try                          main
+     0000DBB0  _game_over                         main
+     0000DBB1  _end_enabled                       main
+     0000DBB2  _ai_wood                           main
+     0000DBB4  _ai_gold                           main
+     0000DBB6  _ai_launch                         main
+     0000DBB8  _auto_defend                       main
+     0000DBB9  _ai_enabled                        main
+     0000DBBA  _ai_step                           main
+     0000DBBB  _ai_wave                           main
 ASxxxx Linker V05.50.4-SDLD,  page 22.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_DATA                               0000C000    00002A38 =       10808. bytes (REL,CON)
+_DATA                               0000C000    00002A39 =       10809. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     0000DBBC  _ai_left                           main
-     0000DBBD  _ai_state                          main
-     0000DBC1  _ai_timer                          main
-     0000DBC5  _ai_stuck                          main
-     0000DBC9  _ai_dir                            main
-     0000DBCD  _ai_kind                           main
-     0000DBD1  _unit_facing                       main
-     0000DBDD  _unit_frame                        main
-     0000DBE9  _unit_walk_dist                    main
-     0000DBF5  _unit_walk_phase                   main
-     0000DC01  _goal_x                            main
-     0000DC09  _goal_y                            main
-     0000DC11  _nav_partial                       main
-     0000DC19  _pb_x                              main
-     0000DC1A  _pb_y                              main
-     0000DC1B  _eb_x                              main
-     0000DC1C  _eb_y                              main
-     0000DC1D  _ai_route_n                        main
-     0000DC1E  _ai_rx                             main
-     0000DC9E  _ai_ry                             main
-     0000DD1E  _ai_wpi                            main
-     0000DD22  _map_custom                        main
-     0000DD23  _fog_refresh                       main
-     0000DD24  _fog_build_dirty                   main
-     0000DD25  _fog_epoch                         main
-     0000DD27  _map_w                             main
-     0000DD28  _map_h                             main
-     0000DD29  _nav_x0                            main
-     0000DD2A  _nav_y0                            main
-     0000DD2B  _repair_target                     main
-     0000DD33  _repair_timer                      main
-     0000DD3B  _repair_active                     main
-     0000DD3C  _repair_pending                    main
-     0000DD3D  _tower_cooldown                    main
-     0000DD49  _tower_shots                       main
-     0000DD4B  _repair_spent                      main
-     0000DD4D  _repair_healed                     main
-     0000DD4F  _fog_updates                       main
-     0000DD51  _shot_x                            main
-     0000DD71  _shot_y                            main
-     0000DD91  _shot_active                       main
-     0000DD93  _combat_shots                      main
-     0000DD95  _shot_dx                           main
-     0000DDA5  _shot_dy                           main
-     0000DDB5  _shot_time                         main
-     0000DDC5  _shot_target                       main
-     0000DDD5  _shot_damage                       main
-     0000DDE5  _shot_owner                        main
-     0000DDF5  _vs_n                              main
-     0000DDF6  _vs_x                              main
-     0000DE0A  _vs_y                              main
+     0000DBBC  _ai_site                           main
+     0000DBBD  _ai_left                           main
+     0000DBBE  _ai_state                          main
+     0000DBC2  _ai_timer                          main
+     0000DBC6  _ai_stuck                          main
+     0000DBCA  _ai_dir                            main
+     0000DBCE  _ai_kind                           main
+     0000DBD2  _unit_facing                       main
+     0000DBDE  _unit_frame                        main
+     0000DBEA  _unit_walk_dist                    main
+     0000DBF6  _unit_walk_phase                   main
+     0000DC02  _goal_x                            main
+     0000DC0A  _goal_y                            main
+     0000DC12  _nav_partial                       main
+     0000DC1A  _pb_x                              main
+     0000DC1B  _pb_y                              main
+     0000DC1C  _eb_x                              main
+     0000DC1D  _eb_y                              main
+     0000DC1E  _ai_route_n                        main
+     0000DC1F  _ai_rx                             main
+     0000DC9F  _ai_ry                             main
+     0000DD1F  _ai_wpi                            main
+     0000DD23  _map_custom                        main
+     0000DD24  _fog_refresh                       main
+     0000DD25  _fog_build_dirty                   main
+     0000DD26  _fog_epoch                         main
+     0000DD28  _map_w                             main
+     0000DD29  _map_h                             main
+     0000DD2A  _nav_x0                            main
+     0000DD2B  _nav_y0                            main
+     0000DD2C  _repair_target                     main
+     0000DD34  _repair_timer                      main
+     0000DD3C  _repair_active                     main
+     0000DD3D  _repair_pending                    main
+     0000DD3E  _tower_cooldown                    main
+     0000DD4A  _tower_shots                       main
+     0000DD4C  _repair_spent                      main
+     0000DD4E  _repair_healed                     main
+     0000DD50  _fog_updates                       main
+     0000DD52  _shot_x                            main
+     0000DD72  _shot_y                            main
+     0000DD92  _shot_active                       main
+     0000DD94  _combat_shots                      main
+     0000DD96  _shot_dx                           main
+     0000DDA6  _shot_dy                           main
+     0000DDB6  _shot_time                         main
+     0000DDC6  _shot_target                       main
+     0000DDD6  _shot_damage                       main
+     0000DDE6  _shot_owner                        main
+     0000DDF6  _vs_n                              main
+     0000DDF7  _vs_x                              main
 ASxxxx Linker V05.50.4-SDLD,  page 23.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_DATA                               0000C000    00002A38 =       10808. bytes (REL,CON)
+_DATA                               0000C000    00002A39 =       10809. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     0000DE1E  _vs_r                              main
-     0000DE32  _tile_buffer                       main
-     0000DEB2  _boot_poses                        main
-     0000DEB3  _cache_tick                        main
-     0000DEB4  _frame_uploads                     main
-     0000DEB6  _rendered_frames                   main
-     0000DEB8  _actor_x                           main
-     0000DED0  _actor_y                           main
-     0000DEE8  _actor_visible                     main
-     0000DEF4  _actor_key                         main
-     0000DF00  _actor_crop                        main
-     0000DF0C  _v9c                               main
-     0000DF1A  _rf_cx                             main
-     0000DF1B  _rf_cy                             main
-     0000DF1C  _wv_x0                             main
-     0000DF1D  _wv_y0                             main
-     0000DF1E  _wv_x1                             main
-     0000DF1F  _wv_y1                             main
-     0000DF20  _sused                             main
-     0000DF5D  _p1_ready                          main
-     0000DF64  _rw_n                              main
-     0000DF65  _rw_lock                           main
-     0000DF66  _rw_dirty                          main
-     0000DFCB  _rc_n                              main
-     0000E043  _sc_cull                           main
-     0000E1B2  _ord_n                             main
-     0000E1C5  _draw_opt                          main
-     0000E1CF  _rp_bank                           main
-     0000E1D0  _rp_ptr                            main
-     0000E1D2  _tr_buf                            main
-     0000E1FA  _mm_dirty                          main
-     0000E20A  _fa_x                              main
-     0000E20B  _fa_y                              main
-     0000E20C  _fa_who                            main
-     0000E307  _unit_prep_f                       art_s27_b3
-     0000E371  _mm_cint                           art_s70_b3
-     0000E372  _mm_bint                           art_s70_b3
-     0000E9F2  _g_Mouse_OffsetX                   input
-     0000E9F3  _g_Mouse_OffsetY                   input
-     0000E9F4  _g_Mouse_Buttons                   input
-     0000E9F5  _g_VDP_REGSAV                      vdp
-     0000EA11  _g_VDP_Data                        vdp
-     0000EA13  _g_VDP_Command                     vdp
-     0000EA22  _g_VDP_Sprite                      vdp
-     0000EA26  _g_ScreenLayoutLow                 vdp
-     0000EA28  _g_ScreenColorLow                  vdp
-     0000EA2A  _g_ScreenPatternLow                vdp
-     0000EA2C  _g_SpriteAttributeLow              vdp
-     0000EA2E  _g_SpritePatternLow                vdp
-     0000EA30  _g_SpriteColorLow                  vdp
-     0000EA32  _g_ScreenLayoutHigh                vdp
+     0000DE0B  _vs_y                              main
+     0000DE1F  _vs_r                              main
+     0000DE33  _tile_buffer                       main
+     0000DEB3  _boot_poses                        main
+     0000DEB4  _cache_tick                        main
+     0000DEB5  _frame_uploads                     main
+     0000DEB7  _rendered_frames                   main
+     0000DEB9  _actor_x                           main
+     0000DED1  _actor_y                           main
+     0000DEE9  _actor_visible                     main
+     0000DEF5  _actor_key                         main
+     0000DF01  _actor_crop                        main
+     0000DF0D  _v9c                               main
+     0000DF1B  _rf_cx                             main
+     0000DF1C  _rf_cy                             main
+     0000DF1D  _wv_x0                             main
+     0000DF1E  _wv_y0                             main
+     0000DF1F  _wv_x1                             main
+     0000DF20  _wv_y1                             main
+     0000DF21  _sused                             main
+     0000DF5E  _p1_ready                          main
+     0000DF65  _rw_n                              main
+     0000DF66  _rw_lock                           main
+     0000DF67  _rw_dirty                          main
+     0000DFCC  _rc_n                              main
+     0000E044  _sc_cull                           main
+     0000E1B3  _ord_n                             main
+     0000E1C6  _draw_opt                          main
+     0000E1D0  _rp_bank                           main
+     0000E1D1  _rp_ptr                            main
+     0000E1D3  _tr_buf                            main
+     0000E1FB  _mm_dirty                          main
+     0000E20B  _fa_x                              main
+     0000E20C  _fa_y                              main
+     0000E20D  _fa_who                            main
+     0000E308  _unit_prep_f                       art_s27_b3
+     0000E372  _mm_cint                           art_s70_b3
+     0000E373  _mm_bint                           art_s70_b3
+     0000E9F3  _g_Mouse_OffsetX                   input
+     0000E9F4  _g_Mouse_OffsetY                   input
+     0000E9F5  _g_Mouse_Buttons                   input
+     0000E9F6  _g_VDP_REGSAV                      vdp
+     0000EA12  _g_VDP_Data                        vdp
+     0000EA14  _g_VDP_Command                     vdp
+     0000EA23  _g_VDP_Sprite                      vdp
+     0000EA27  _g_ScreenLayoutLow                 vdp
+     0000EA29  _g_ScreenColorLow                  vdp
+     0000EA2B  _g_ScreenPatternLow                vdp
+     0000EA2D  _g_SpriteAttributeLow              vdp
+     0000EA2F  _g_SpritePatternLow                vdp
+     0000EA31  _g_SpriteColorLow                  vdp
 ASxxxx Linker V05.50.4-SDLD,  page 24.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_DATA                               0000C000    00002A38 =       10808. bytes (REL,CON)
+_DATA                               0000C000    00002A39 =       10809. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     0000EA33  _g_ScreenColorHigh                 vdp
-     0000EA34  _g_ScreenPatternHigh               vdp
-     0000EA35  _g_SpriteAttributeHigh             vdp
-     0000EA36  _g_SpritePatternHigh               vdp
-     0000EA37  _g_SpriteColorHigh                 vdp
+     0000EA33  _g_ScreenLayoutHigh                vdp
+     0000EA34  _g_ScreenColorHigh                 vdp
+     0000EA35  _g_ScreenPatternHigh               vdp
+     0000EA36  _g_SpriteAttributeHigh             vdp
+     0000EA37  _g_SpritePatternHigh               vdp
+     0000EA38  _g_SpriteColorHigh                 vdp
 
 ASxxxx Linker V05.50.4-SDLD,  page 25.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_INITIALIZED                        0000EA38    0000000A =          10. bytes (REL,CON)
+_INITIALIZED                        0000EA39    0000000A =          10. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     0000EA38  _kbrow                             main
-     0000EA41  _g_VDPInitilized                   vdp
+     0000EA39  _kbrow                             main
+     0000EA42  _g_VDPInitilized                   vdp
 
 ASxxxx Linker V05.50.4-SDLD,  page 26.
 Hexadecimal  [32-Bits]
@@ -1979,83 +1992,6 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG63                              003FA000    0000097B =        2427. bytes (REL,CON)
-
-         Value  Global                             Global Defined In Module
-         -----  --------------------------------   ------------------------
-     003FA000  _artbank_63                        art_s63_b3
-
-ASxxxx Linker V05.50.4-SDLD,  page 85.
-Hexadecimal  [32-Bits]
-
-Area                                    Addr        Size        Decimal Bytes (Attributes)
---------------------------------        ----        ----        ------- ----- ------------
-_SEG64                              0040A000    00000701 =        1793. bytes (REL,CON)
-
-         Value  Global                             Global Defined In Module
-         -----  --------------------------------   ------------------------
-     0040A000  _artbank_64                        art_s64_b3
-
-ASxxxx Linker V05.50.4-SDLD,  page 86.
-Hexadecimal  [32-Bits]
-
-Area                                    Addr        Size        Decimal Bytes (Attributes)
---------------------------------        ----        ----        ------- ----- ------------
-_SEG65                              0041A000    00000C7C =        3196. bytes (REL,CON)
-
-         Value  Global                             Global Defined In Module
-         -----  --------------------------------   ------------------------
-     0041A000  _artbank_65                        art_s65_b3
-
-ASxxxx Linker V05.50.4-SDLD,  page 87.
-Hexadecimal  [32-Bits]
-
-Area                                    Addr        Size        Decimal Bytes (Attributes)
---------------------------------        ----        ----        ------- ----- ------------
-_SEG66                              0042A000    000000DB =         219. bytes (REL,CON)
-
-         Value  Global                             Global Defined In Module
-         -----  --------------------------------   ------------------------
-     0042A000  _artbank_66                        art_s66_b3
-
-ASxxxx Linker V05.50.4-SDLD,  page 88.
-Hexadecimal  [32-Bits]
-
-Area                                    Addr        Size        Decimal Bytes (Attributes)
---------------------------------        ----        ----        ------- ----- ------------
-_SEG67                              0043A000    0000009F =         159. bytes (REL,CON)
-
-         Value  Global                             Global Defined In Module
-         -----  --------------------------------   ------------------------
-     0043A000  _artbank_67                        art_s67_b3
-
-ASxxxx Linker V05.50.4-SDLD,  page 89.
-Hexadecimal  [32-Bits]
-
-Area                                    Addr        Size        Decimal Bytes (Attributes)
---------------------------------        ----        ----        ------- ----- ------------
-_SEG68                              0044A000    000004D1 =        1233. bytes (REL,CON)
-
-         Value  Global                             Global Defined In Module
-         -----  --------------------------------   ------------------------
-     0044A000  _artbank_68                        art_s68_b3
-
-ASxxxx Linker V05.50.4-SDLD,  page 90.
-Hexadecimal  [32-Bits]
-
-Area                                    Addr        Size        Decimal Bytes (Attributes)
---------------------------------        ----        ----        ------- ----- ------------
-_SEG69                              0045A000    00000199 =         409. bytes (REL,CON)
-
-         Value  Global                             Global Defined In Module
-         -----  --------------------------------   ------------------------
-     0045A000  _artbank_69                        art_s69_b3
-
-ASxxxx Linker V05.50.4-SDLD,  page 91.
-Hexadecimal  [32-Bits]
-
-Area                                    Addr        Size        Decimal Bytes (Attributes)
---------------------------------        ----        ----        ------- ----- ------------
 _SEG70                              0046A000    00000C72 =        3186. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
@@ -2066,7 +2002,7 @@ _SEG70                              0046A000    00000C72 =        3186. bytes (R
      0046AA53  _mm_click                          art_s70_b3
      0046AAD5  _ui_keys                           art_s70_b3
 
-ASxxxx Linker V05.50.4-SDLD,  page 92.
+ASxxxx Linker V05.50.4-SDLD,  page 85.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -2077,7 +2013,7 @@ _SEG71                              0047A000    000004F3 =        1267. bytes (R
          -----  --------------------------------   ------------------------
      0047A000  _artbank_71                        art_s71_b3
 
-ASxxxx Linker V05.50.4-SDLD,  page 93.
+ASxxxx Linker V05.50.4-SDLD,  page 86.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -2088,7 +2024,7 @@ _SEG72                              0048A000    000004DD =        1245. bytes (R
          -----  --------------------------------   ------------------------
      0048A000  _artbank_72                        art_s72_b3
 
-ASxxxx Linker V05.50.4-SDLD,  page 94.
+ASxxxx Linker V05.50.4-SDLD,  page 87.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -2099,7 +2035,150 @@ _SEG73                              0049A000    00001EE4 =        7908. bytes (R
          -----  --------------------------------   ------------------------
      0049A000  _artbank_73                        art_s73_b3
 
+ASxxxx Linker V05.50.4-SDLD,  page 88.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG74                              004AA000    0000097B =        2427. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     004AA000  _artbank_74                        art_s74_b3
+
+ASxxxx Linker V05.50.4-SDLD,  page 89.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG75                              004BA000    00000701 =        1793. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     004BA000  _artbank_75                        art_s75_b3
+
+ASxxxx Linker V05.50.4-SDLD,  page 90.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG76                              004CA000    00000C7C =        3196. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     004CA000  _artbank_76                        art_s76_b3
+
+ASxxxx Linker V05.50.4-SDLD,  page 91.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG77                              004DA000    000000DB =         219. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     004DA000  _artbank_77                        art_s77_b3
+
+ASxxxx Linker V05.50.4-SDLD,  page 92.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG78                              004EA000    0000009F =         159. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     004EA000  _artbank_78                        art_s78_b3
+
+ASxxxx Linker V05.50.4-SDLD,  page 93.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG79                              004FA000    000004D1 =        1233. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     004FA000  _artbank_79                        art_s79_b3
+
+ASxxxx Linker V05.50.4-SDLD,  page 94.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG80                              0050A000    0000077D =        1917. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     0050A000  _artbank_80                        art_s80_b3
+
 ASxxxx Linker V05.50.4-SDLD,  page 95.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG81                              0051A000    000006CB =        1739. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     0051A000  _artbank_81                        art_s81_b3
+
+ASxxxx Linker V05.50.4-SDLD,  page 96.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG82                              0052A000    00000CAA =        3242. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     0052A000  _artbank_82                        art_s82_b3
+
+ASxxxx Linker V05.50.4-SDLD,  page 97.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG83                              0053A000    000000E0 =         224. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     0053A000  _artbank_83                        art_s83_b3
+
+ASxxxx Linker V05.50.4-SDLD,  page 98.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG84                              0054A000    000000A4 =         164. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     0054A000  _artbank_84                        art_s84_b3
+
+ASxxxx Linker V05.50.4-SDLD,  page 99.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG85                              0055A000    000004C4 =        1220. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     0055A000  _artbank_85                        art_s85_b3
+
+ASxxxx Linker V05.50.4-SDLD,  page 100.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG86                              0056A000    00000199 =         409. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     0056A000  _artbank_86                        art_s86_b3
+
+ASxxxx Linker V05.50.4-SDLD,  page 101.
 
 Files Linked                              [ module(s) ]
 
@@ -2223,20 +2302,6 @@ Files Linked                              [ module(s) ]
                                           [ art_s61_b3 ]
 /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s62_b3.rel
                                           [ art_s62_b3 ]
-/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s63_b3.rel
-                                          [ art_s63_b3 ]
-/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s64_b3.rel
-                                          [ art_s64_b3 ]
-/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s65_b3.rel
-                                          [ art_s65_b3 ]
-/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s66_b3.rel
-                                          [ art_s66_b3 ]
-/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s67_b3.rel
-                                          [ art_s67_b3 ]
-/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s68_b3.rel
-                                          [ art_s68_b3 ]
-/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s69_b3.rel
-                                          [ art_s69_b3 ]
 /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s70_b3.rel
                                           [ art_s70_b3 ]
 /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s71_b3.rel
@@ -2245,6 +2310,32 @@ Files Linked                              [ module(s) ]
                                           [ art_s72_b3 ]
 /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s73_b3.rel
                                           [ art_s73_b3 ]
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s74_b3.rel
+                                          [ art_s74_b3 ]
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s75_b3.rel
+                                          [ art_s75_b3 ]
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s76_b3.rel
+                                          [ art_s76_b3 ]
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s77_b3.rel
+                                          [ art_s77_b3 ]
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s78_b3.rel
+                                          [ art_s78_b3 ]
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s79_b3.rel
+                                          [ art_s79_b3 ]
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s80_b3.rel
+                                          [ art_s80_b3 ]
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s81_b3.rel
+                                          [ art_s81_b3 ]
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s82_b3.rel
+                                          [ art_s82_b3 ]
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s83_b3.rel
+                                          [ art_s83_b3 ]
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s84_b3.rel
+                                          [ art_s84_b3 ]
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s85_b3.rel
+                                          [ art_s85_b3 ]
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/art_s86_b3.rel
+                                          [ art_s86_b3 ]
 
 
 Libraries Linked                          [ object file ]
@@ -2274,7 +2365,7 @@ Libraries Linked                          [ object file ]
 /home/user/aoineko-fr/msxgl/tools/sdcc/lib/z80/z80.lib
                                           [ __sdcc_call_hl.rel ]
 
-ASxxxx Linker V05.50.4-SDLD,  page 96.
+ASxxxx Linker V05.50.4-SDLD,  page 102.
 
 User Base Address Definitions
 
@@ -2338,16 +2429,22 @@ _SEG59=0x003BA000
 _SEG60=0x003CA000
 _SEG61=0x003DA000
 _SEG62=0x003EA000
-_SEG63=0x003FA000
-_SEG64=0x0040A000
-_SEG65=0x0041A000
-_SEG66=0x0042A000
-_SEG67=0x0043A000
-_SEG68=0x0044A000
-_SEG69=0x0045A000
 _SEG70=0x0046A000
 _SEG71=0x0047A000
 _SEG72=0x0048A000
 _SEG73=0x0049A000
+_SEG74=0x004AA000
+_SEG75=0x004BA000
+_SEG76=0x004CA000
+_SEG77=0x004DA000
+_SEG78=0x004EA000
+_SEG79=0x004FA000
+_SEG80=0x0050A000
+_SEG81=0x0051A000
+_SEG82=0x0052A000
+_SEG83=0x0053A000
+_SEG84=0x0054A000
+_SEG85=0x0055A000
+_SEG86=0x0056A000
 
 

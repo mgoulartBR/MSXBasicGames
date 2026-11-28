@@ -322,3 +322,7 @@ FREE mostra 0/4 porque os quatro lugares disponíveis no motor atual estão ocup
 - Textos das missoes (humanos e mortos) foram para um segundo banco (73): `tr()` le a tabela de ponteiros no banco 51 e a string no 51 ou 73 (`TXT_SPLIT`).
 - Testes: `undead_campaign.tcl` (lado, parametros da missao 1, arte dos mortos, castelo e onda humanos), `allmaps.tcl` com `KAW_SIDE=1` (as 8 missoes dos mortos), testes antigos ajustados ao menu de escolha do lado.
 - Limites: sem unidades/predios exclusivos nem regras assimetricas; musica igual para os dois lados; telas de briefing iguais; o rotulo "inimigo" do castelo continua generico.
+
+## v0.21 - musica dos Insepultos
+- 6 musicas novas em `tools/music.py` (ids 6..11, `SONG_SIDE_STEP`): titulo/briefing (la menor harmonica, 66 bpm, oboe, vibrafone e tons), calma (mi menor, 60 bpm, flauta e violao), batalha (144 bpm, tons e caixa pesados, trompete e oboe), vitoria, derrota e fim da campanha. `music_play(id)` soma `SONG_SIDE_STEP` quando `side==1`; `music_cur`/`music_side` evitam reiniciar a mesma faixa e trocam de faixa ao escolher o lado.
+- Bancos das musicas movidos para 74..86 (70..73 sao codigo, icones e textos). `music.tcl`, `music_render.tcl` e `undead_campaign.tcl` leem os bancos de `music_data.h`; o ultimo confere calma e batalha dos mortos. Trilha de referencia: `entrega/trilha_FM_insepultos_v0.21.mp3`.

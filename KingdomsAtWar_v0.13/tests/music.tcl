@@ -12,7 +12,7 @@ proc mus_case {} {
  # reinicia a musica do titulo pelo fluxo (ms: on,delay,bank,lbank,ptr) para medir desde o compasso 1
  proc ms_restart {} {
   set a $::S(ms)
-  debug write memory $a 0;debug write memory [expr {$a+1}] 0;debug write memory [expr {$a+2}] 63
+  debug write memory $a 0;debug write memory [expr {$a+1}] 0;debug write memory [expr {$a+2}] [lindex [split [lindex [regexp -inline {song_bank\[\]=\{([0-9,]+)\}} [exec cat ../src/music_data.h]] 1] ,] 0]
   debug write memory [expr {$a+4}] 0;debug write memory [expr {$a+5}] 0xA0;debug write memory $a 1
  }
  ms_restart

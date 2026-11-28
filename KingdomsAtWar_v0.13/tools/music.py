@@ -12,7 +12,7 @@ Gera src/music_data.h e os bancos src/banks/art_s<N>_b3.c a partir de FIRST_BANK
 import math,re,sys
 from pathlib import Path
 r=Path(__file__).resolve().parents[1]
-FIRST_BANK=63
+FIRST_BANK=74       # 70..73 sao bancos de codigo/icones/textos
 BANK_SIZE=8192
 UNITS=192            # unidades por semibreve
 def fnum_block(midi):
@@ -251,7 +251,64 @@ def song_ending():
     s.mml(1,9,8,' '.join(['r1']*4+['o4 b2 a2','o4 b2 g2','o4 g2 e2','o4 f+1']),0.95)
     s.drum('B8 r8 h8 r8 S8 r8 h8 r8 '*7+'B2 c2',(6,10,7,8,12))
     s.total=0;return s
-SONG_BUILDERS=[('title',song_title),('calm',song_calm),('battle',song_battle),('victory',song_victory),('defeat',song_defeat),('ending',song_ending)]
+
+# ======================= Insepultos: escala menor harmonica / frigia (La), timbres secos, bateria de tons =======================
+def song_utitle():
+    s=Song('utitle',66)
+    ch=['Am','Am','F','E','Am','Am','Dm','E','Am','F','Dm','E','Am','E','Am','Am']
+    total=accompaniment(s,ch,2,3,4,pattern='slow',bass_inst=14,arp_inst=12,arp_vol=7,pad_inst=5,pad_vol=6,bass_vol=12)
+    mel=['o5 a2. e4','o5 f4 g+4 a2','o5 c2 f4 a4','o5 g+2 b4 g+4','o5 a2 c4 e4','o6 c2. o5 b4','o5 a2 f4 d4','o5 e2 g+4 b4',
+         'o6 c2 e4 c4','o6 c2 o5 a4 f4','o5 d2 f4 a4','o5 g+2 f4 e4','o5 a2 g+4 a4','o5 b2 g+4 e4','o5 a2 c4 a4','o5 a1']
+    s.mml(0,6,12,melody(mel),0.92)
+    s.mml(1,8,6,' '.join(['r1']*8+['o4 a1','o4 f1','o4 d1','o4 e1','o4 a1','o4 e1','o4 a1','o4 a1']),0.98)
+    s.drum(' '.join('t4 r4 r4 t8 t8' if b%2==0 else 'b4 r4 r4 r4' for b in range(16)),(6,8,8,9,10))
+    s.total=total;return s
+def song_ucalm():
+    s=Song('ucalm',60)
+    ch=['Em','Em','C','D','Em','Em','Am','B','Em','C','Am','B','Em','D','C','Em']
+    chord_b={'B':None}
+    total=accompaniment(s,[c if c!='B' else 'B' for c in ch],2,3,4,pattern='slow',bass_inst=14,arp_inst=2,arp_vol=6,pad_inst=8,pad_vol=4,bass_vol=10,arp_oct=3)
+    mel=['o5 e2 g4 f+4','o5 e2. r4','o5 g2 e4 c4','o5 f+2 a4 d4','o5 e2 b4 g4','o5 e2 d+4 e4','o5 c2 e4 a4','o5 g+2 f+4 d+4',
+         'o5 e4 g4 b4 g4','o5 e4 c4 e4 g4','o5 a2 e4 c4','o5 d+4 f+4 b2','o5 g2 e4 g4','o5 f+2 d4 f+4','o5 e2 c4 e4','o5 e1']
+    s.mml(0,4,10,melody(mel),0.92)
+    s.drum(' '.join('b4 r4 r4 r4' if b%4==0 else 'r1' for b in range(16)),(5,8,6,6,6))
+    s.total=total;return s
+def song_ubattle():
+    s=Song('ubattle',144)
+    ch=['Em','Em','F','Em','Em','Dm','F','E','Am','Am','F','E','Am','Dm','E','E']
+    total=accompaniment(s,ch,2,3,4,pattern='drive',arp_inst=15,arp_vol=7,bass_vol=12,pad_inst=9,pad_vol=7)
+    mel=['o5 e4 e8 e8 f4 e4','o5 e4 b4 e2','o5 f4 f8 f8 a4 g4','o5 e4 d4 b2',
+         'o5 e4 g4 b4 e4','o5 d4 f4 a4 f4','o5 f4 a4 c4 a4','o5 g+4 b4 e2',
+         'o5 a4 a8 a8 c4 e4','o6 c4 b4 a2','o5 f4 f8 a8 o6 c2','o5 g+4 b4 e4 g+4',
+         'o5 a4 e4 c4 e4','o5 f4 d4 a4 f4','o5 g+4 b4 e4 g+4','o5 e2 b2']
+    s.mml(0,6,13,melody(mel),0.85)
+    s.mml(1,7,8,' '.join(['r1']*4+['o4 e2 g2','o4 f2 a2','o4 f2 a2','o4 e2 g+2','o4 a2 c2','o4 a2 c2','o4 f2 a2','o4 e2 g+2']+['r1']*4),0.95)
+    s.drum(' '.join('B8 t8 S8 t8 B8 B8 S8 t8' if b%2==0 else 'B8 h8 S8 t8 t8 t8 S8 c8' for b in range(16)),(4,9,5,5,10))
+    s.total=total;return s
+def song_uvictory():
+    s=Song('uvictory',108,loop=False)
+    s.mml(0,6,13,'o4 e8 e8 e8 e4. g+8 b2 o5 e2.. r8',0.9)
+    s.mml(1,8,9,'o4 b8 b8 b8 b4. b8 g+2 b2.. r8',0.9)
+    s.mml(2,14,12,'o3 a4 a4 e4 a4 a2 a2..',0.9)
+    s.drum('t8 t8 S8 r8 B8 S8 t8 t8 B2 c2',(6,10,7,8,12))
+    s.total=0;return s
+def song_udefeat():
+    s=Song('udefeat',52,loop=False)
+    s.mml(0,5,12,'o4 e2 d4 c4 b2 a2 g+1',0.97)
+    s.mml(1,8,8,'o4 c2 b4 a4 g+2 f2 e1',0.97)
+    s.mml(2,14,11,'o2 a1 g1 f1 e1',0.97)
+    s.drum('t4 r4 r4 r4 r1 t4 r4 r4 r4 r1',(8,10,7,8,12))
+    s.total=0;return s
+def song_uending():
+    s=Song('uending',92,loop=False)
+    ch=['Am','F','Am','E','Dm','F','E','A']
+    accompaniment(s,ch,2,3,4,pattern='march',arp_inst=12,arp_vol=8,bass_vol=11,pad_inst=8,pad_vol=6)
+    mel=['o5 a2. c4','o5 f2 a4 f4','o5 e2. c4','o5 g+2 b4 g+4','o5 d4 f4 a4 d4','o5 c4 f4 a2','o5 g+4 e4 b4 g+4','o5 a1']
+    s.mml(0,6,13,melody(mel),0.92)
+    s.mml(1,9,8,' '.join(['r1']*4+['o4 a2 f2','o4 a2 f2','o4 e2 g+2','o4 c+1']),0.95)
+    s.drum('t8 r8 h8 r8 S8 r8 h8 r8 '*7+'B2 c2',(6,10,7,8,12))
+    s.total=0;return s
+SONG_BUILDERS=[('title',song_title),('calm',song_calm),('battle',song_battle),('victory',song_victory),('defeat',song_defeat),('ending',song_ending),('utitle',song_utitle),('ucalm',song_ucalm),('ubattle',song_ubattle),('uvictory',song_uvictory),('udefeat',song_udefeat),('uending',song_uending)]
 
 # ---------------------------------------------------------------- efeitos sonoros (canal 5)
 # ('n',midi,ticks) nota; ('s',m0,m1,ticks) deslizamento; ('r',ticks) pausa
@@ -316,7 +373,7 @@ def main():
     banks_all.append(bytes(sfx_blob))
     for i,b in enumerate(banks_all):
         (r/'src/banks'/f'art_s{FIRST_BANK+i}_b3.c').write_text('#include "msxgl.h"\nconst u8 artbank_%d[] = {\n'%(FIRST_BANK+i)+'\n'.join(','.join(map(str,b[j:j+32]))+',' for j in range(0,len(b),32))+'\n};\n')
-    ids='/* gerado por tools/music.py */\n#define SONG_COUNT %d\n#define SFX_COUNT %d\n'%(len(song_info),len(SFX))
+    ids='/* gerado por tools/music.py */\n#define SONG_SIDE_STEP 6   /* musicas dos Insepultos = id + 6 */\n#define SONG_COUNT %d\n#define SFX_COUNT %d\n'%(len(song_info),len(SFX))
     for k,(name,*_) in enumerate(song_info):ids+='#define SONG_%s %d\n'%(name.upper(),k)
     for k,(name,_) in enumerate(SFX):ids+='#define SFX_%s %d\n'%(name.upper(),k)
     (r/'src/music_ids.h').write_text(ids)

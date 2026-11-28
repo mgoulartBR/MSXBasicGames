@@ -1,5 +1,6 @@
 /* gerado por tools/music.py */
-#define SONG_COUNT 6
+#define SONG_SIDE_STEP 6   /* musicas dos Insepultos = id + 6 */
+#define SONG_COUNT 12
 #define SFX_COUNT 12
 #define SONG_TITLE 0
 #define SONG_CALM 1
@@ -7,6 +8,12 @@
 #define SONG_VICTORY 3
 #define SONG_DEFEAT 4
 #define SONG_ENDING 5
+#define SONG_UTITLE 6
+#define SONG_UCALM 7
+#define SONG_UBATTLE 8
+#define SONG_UVICTORY 9
+#define SONG_UDEFEAT 10
+#define SONG_UENDING 11
 #define SFX_CLICK 0
 #define SFX_CONFIRM 1
 #define SFX_HIT 2

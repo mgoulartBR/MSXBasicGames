@@ -13,7 +13,11 @@ proc rec {name secs} {
 }
 proc mr_case {} {
  delay 36
- set songs [list [list titulo 63 50] [list calma 64 50] [list batalha 65 26] [list vitoria 66 6] [list derrota 67 17] [list fim_da_campanha 68 20]]
+ set banks [split [lindex [regexp -inline {song_bank\[\]=\{([0-9,]+)\}} [exec cat ../src/music_data.h]] 1] ,]
+ set names {titulo calma batalha vitoria derrota fim_da_campanha insep_titulo insep_calma insep_batalha insep_vitoria insep_derrota insep_fim}
+ set secs {50 50 26 6 17 20 59 65 27 6 19 21}
+ set songs [list]
+ for {set k 0} {$k<12} {incr k} {lappend songs [list [lindex $names $k] [lindex $banks $k] [lindex $secs $k]]}
  foreach s $songs {
   lassign $s name bank secs
   # silencia, reinicia
@@ -38,4 +42,4 @@ proc mr_case {} {
  puts stderr "RESULT failures=0";exit
 }
 coroutine mr_run guard mr_case
-after realtime 1100 {puts stderr "FAIL render watchdog";exit}
+after realtime 1900 {puts stderr "FAIL render watchdog";exit}

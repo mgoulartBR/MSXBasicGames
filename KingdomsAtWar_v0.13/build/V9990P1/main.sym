@@ -22,86 +22,86 @@ Symbol Table
     ___sdcc_bcall_ehl                                               ******** GX
     __divuint                                                       ******** GX
   7 __xinit__kbrow                                                  00000000 R
-  1 _ab_i                                                           000021C3 R
-  1 _ab_w                                                           000021C4 R
-  1 _ab_x                                                           000021C6 R
-  1 _ab_y                                                           000021C5 R
+  1 _ab_i                                                           000021C4 R
+  1 _ab_w                                                           000021C5 R
+  1 _ab_x                                                           000021C7 R
+  1 _ab_y                                                           000021C6 R
   1 _accumulator                                                    00001680 GR
-  1 _act_blk                                                        00001F32 R
-  1 _actor_crop                                                     00001EF9 GR
-  1 _actor_key                                                      00001EED GR
-  1 _actor_visible                                                  00001EE1 GR
-  1 _actor_x                                                        00001EB1 GR
-  1 _actor_y                                                        00001EC9 GR
-  0 _ae_bar                                                         00002B46 R
-  1 _ae_i                                                           000021C1 R
-  1 _ae_j                                                           000021C0 R
-  1 _ae_nb                                                          000021BF R
-  0 _ae_occ                                                         00002666 GR
-  0 _ae_ring                                                        00002C06 GR
-  0 _ae_run                                                         00002C76 R
-  1 _ae_sz                                                          000021C2 R
-  0 _ae_up                                                          00002557 GR
-  1 _ai_dir                                                         00001BC2 GR
-  1 _ai_enabled                                                     00001BB1 GR
-  1 _ai_gold                                                        00001BAC GR
-  1 _ai_kind                                                        00001BC6 GR
-  1 _ai_launch                                                      00001BAE GR
-  1 _ai_left                                                        00001BB5 GR
-  1 _ai_route_n                                                     00001C16 GR
-  1 _ai_rx                                                          00001C17 GR
-  1 _ai_ry                                                          00001C97 GR
-  1 _ai_site                                                        00001BB4 GR
-  1 _ai_state                                                       00001BB6 GR
-  1 _ai_step                                                        00001BB2 GR
-  1 _ai_stuck                                                       00001BBE GR
-  1 _ai_timer                                                       00001BBA GR
-  1 _ai_wave                                                        00001BB3 GR
-  1 _ai_wood                                                        00001BAA GR
+  1 _act_blk                                                        00001F33 R
+  1 _actor_crop                                                     00001EFA GR
+  1 _actor_key                                                      00001EEE GR
+  1 _actor_visible                                                  00001EE2 GR
+  1 _actor_x                                                        00001EB2 GR
+  1 _actor_y                                                        00001ECA GR
+  0 _ae_bar                                                         00002B7A R
+  1 _ae_i                                                           000021C2 R
+  1 _ae_j                                                           000021C1 R
+  1 _ae_nb                                                          000021C0 R
+  0 _ae_occ                                                         0000269A GR
+  0 _ae_ring                                                        00002C3A GR
+  0 _ae_run                                                         00002CAA R
+  1 _ae_sz                                                          000021C3 R
+  0 _ae_up                                                          0000258B GR
+  1 _ai_dir                                                         00001BC3 GR
+  1 _ai_enabled                                                     00001BB2 GR
+  1 _ai_gold                                                        00001BAD GR
+  1 _ai_kind                                                        00001BC7 GR
+  1 _ai_launch                                                      00001BAF GR
+  1 _ai_left                                                        00001BB6 GR
+  1 _ai_route_n                                                     00001C17 GR
+  1 _ai_rx                                                          00001C18 GR
+  1 _ai_ry                                                          00001C98 GR
+  1 _ai_site                                                        00001BB5 GR
+  1 _ai_state                                                       00001BB7 GR
+  1 _ai_step                                                        00001BB3 GR
+  1 _ai_stuck                                                       00001BBF GR
+  1 _ai_timer                                                       00001BBB GR
+  1 _ai_wave                                                        00001BB4 GR
+  1 _ai_wood                                                        00001BAB GR
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 2
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  1 _ai_wpi                                                         00001D17 GR
+  1 _ai_wpi                                                         00001D18 GR
   1 _alternate_approaches                                           00000A62 GR
-  0 _art_set                                                        0000405A GR
-  0 _art_tile                                                       00004010 GR
+  0 _art_set                                                        0000408E GR
+  0 _art_tile                                                       00004044 GR
   1 _asset_bank                                                     000017E7 GR
   0 _asset_begin                                                    00000000 GR
   0 _asset_read                                                     00000CAD GR
-  1 _attack_cooldown                                                00001B43 GR
-  1 _attack_flash                                                   00001B4F GR
-  1 _auto_defend                                                    00001BB0 GR
-  1 _auto_hx                                                        00001B90 GR
-  1 _auto_hy                                                        00001B98 GR
-  1 _auto_try                                                       00001BA0 GR
-  0 _bank_support                                                   0000121D GR
-  0 _bar_calc                                                       00002ACC GR
-  1 _bar_sig                                                        0000217B R
-  1 _bar_w                                                          00002193 R
-  1 _battle_t                                                       00001AFC GR
-  1 _bb_off                                                         00002039 R
+  1 _attack_cooldown                                                00001B44 GR
+  1 _attack_flash                                                   00001B50 GR
+  1 _auto_defend                                                    00001BB1 GR
+  1 _auto_hx                                                        00001B91 GR
+  1 _auto_hy                                                        00001B99 GR
+  1 _auto_try                                                       00001BA1 GR
+  0 _bank_support                                                   00001251 GR
+  0 _bar_calc                                                       00002B00 GR
+  1 _bar_sig                                                        0000217C R
+  1 _bar_w                                                          00002194 R
+  1 _battle_t                                                       00001AFD GR
+  1 _bb_off                                                         0000203A R
   1 _bios_slot                                                      000017E6 GR
-  1 _bl_bc                                                          00002172 R
-  1 _bl_c                                                           0000215A R
-  1 _bl_cx                                                          00002173 R
-  1 _bl_cy                                                          00002175 R
-  1 _bl_do                                                          00002171 R
-  1 _bl_ep                                                          00002177 R
-  1 _bl_h                                                           00002146 R
-  1 _bl_hs                                                          00002179 R
-  1 _bl_n                                                           0000216E R
-  1 _bl_ok                                                          0000216F R
-  1 _bl_r0                                                          00002170 R
-  1 _bl_w                                                           00002132 R
-  1 _bl_x                                                           0000210A R
-  1 _bl_y                                                           0000211E R
-  0 _bld_visible                                                    000022FA R
+  1 _bl_bc                                                          00002173 R
+  1 _bl_c                                                           0000215B R
+  1 _bl_cx                                                          00002174 R
+  1 _bl_cy                                                          00002176 R
+  1 _bl_do                                                          00002172 R
+  1 _bl_ep                                                          00002178 R
+  1 _bl_h                                                           00002147 R
+  1 _bl_hs                                                          0000217A R
+  1 _bl_n                                                           0000216F R
+  1 _bl_ok                                                          00002170 R
+  1 _bl_r0                                                          00002171 R
+  1 _bl_w                                                           00002133 R
+  1 _bl_x                                                           0000210B R
+  1 _bl_y                                                           0000211F R
+  0 _bld_visible                                                    0000232E R
   1 _blit_ticks                                                     00001691 GR
-  0 _bname                                                          00003C28 GR
-  0 _bname_f                                                        00003C0A GR
-  1 _boot_poses                                                     00001EAB GR
+  0 _bname                                                          00003C5C GR
+  0 _bname_f                                                        00003C3E GR
+  1 _boot_poses                                                     00001EAC GR
     _briefing                                                       ******** GX
   0 _build_base                                                     000002DE GR
   0 _build_gold                                                     0000002E GR
@@ -110,24 +110,24 @@ Symbol Table
   0 _build_wood                                                     00000026 GR
   1 _builder_working                                                0000173E GR
   1 _building_count                                                 00001736 GR
-  1 _building_hp                                                    00001B6F GR
-  1 _building_owner                                                 00001B7B GR
+  1 _building_hp                                                    00001B70 GR
+  1 _building_owner                                                 00001B7C GR
   1 _building_selected                                              00001737 GR
-  0 _building_size                                                  00001228 GR
+  0 _building_size                                                  0000125C GR
   1 _buildings                                                      000016A6 GR
-  1 _bv_epoch                                                       000020C0 R
-  1 _bv_state                                                       000020C2 R
-  1 _bv_x                                                           000020CE R
+  1 _bv_epoch                                                       000020C1 R
+  1 _bv_state                                                       000020C3 R
+  1 _bv_x                                                           000020CF R
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 3
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  1 _bv_y                                                           000020DA R
-  1 _bw_hp                                                          000020E6 R
-  1 _bw_mx                                                          000020FE R
-  1 _bw_w                                                           000020F2 R
-  1 _cache_tick                                                     00001EAC GR
+  1 _bv_y                                                           000020DB R
+  1 _bw_hp                                                          000020E7 R
+  1 _bw_mx                                                          000020FF R
+  1 _bw_w                                                           000020F3 R
+  1 _cache_tick                                                     00001EAD GR
   1 _cam_keys                                                       00001675 GR
   1 _cam_x                                                          0000166C GR
   1 _cam_y                                                          0000166E GR
@@ -136,96 +136,96 @@ Symbol Table
     _camera_update                                                  ******** GX
   1 _cargo                                                          0000003D GR
   1 _cargo_kind                                                     00000045 GR
-  0 _cba                                                            00002C74 R
-  0 _cbe                                                            00002C75 R
-  0 _cbw                                                            00002C72 R
-  0 _ccross                                                         00002C73 R
-  0 _cell_ring_v                                                    00002665 R
-  0 _cell_tab                                                       00001CDC R
-  1 _combat_active                                                  00001B89 GR
-  0 _combat_alive                                                   000044EE GR
-  1 _combat_buildings                                               00001B8E GR
-  1 _combat_hits                                                    00001B8A GR
-  1 _combat_kills                                                   00001B8C GR
-  1 _combat_shots                                                   00001D8C GR
-  1 _combat_target                                                  00001B37 GR
-  1 _command_last                                                   00001B88 GR
+  0 _cba                                                            00002CA8 R
+  0 _cbe                                                            00002CA9 R
+  0 _cbw                                                            00002CA6 R
+  0 _ccross                                                         00002CA7 R
+  0 _cell_ring_v                                                    00002699 R
+  0 _cell_tab                                                       00001D10 R
+  1 _combat_active                                                  00001B8A GR
+  0 _combat_alive                                                   00004522 GR
+  1 _combat_buildings                                               00001B8F GR
+  1 _combat_hits                                                    00001B8B GR
+  1 _combat_kills                                                   00001B8D GR
+  1 _combat_shots                                                   00001D8D GR
+  1 _combat_target                                                  00001B38 GR
+  1 _command_last                                                   00001B89 GR
   0 _cursor                                                         00000042 GR
   1 _deposit_id                                                     00000015 GR
   1 _deposits                                                       00000077 GR
-  1 _disp_crop                                                      00001F3E R
-  1 _disp_key                                                       00001F1A R
-  1 _drag_add                                                       00001B04 GR
-  1 _drag_anchor_x                                                  00001B1F GR
-  1 _drag_anchor_y                                                  00001B21 GR
-  1 _drag_b                                                         00001B29 GR
-  1 _drag_down                                                      00001B02 GR
-  1 _drag_l                                                         00001B23 GR
-  1 _drag_moved                                                     00001B03 GR
-  1 _drag_prior                                                     00001B05 GR
-  1 _drag_r                                                         00001B27 GR
-  1 _drag_t                                                         00001B25 GR
-  1 _draw_opt                                                       000021BE GR
-  1 _e_bc                                                           00002036 R
-  1 _e_bx                                                           0000202F R
-  1 _e_by                                                           00002031 R
-  1 _e_c                                                            00002038 R
-  1 _e_cell                                                         00002033 R
-  1 _e_n                                                            00002034 R
-  1 _e_o                                                            00002029 R
-  1 _e_r                                                            00002037 R
-  1 _e_rows                                                         00002035 R
-  1 _e_x                                                            0000202B R
-  1 _e_y                                                            0000202D R
-  1 _eb_x                                                           00001C14 GR
+  1 _disp_crop                                                      00001F3F R
+  1 _disp_key                                                       00001F1B R
+  1 _drag_add                                                       00001B05 GR
+  1 _drag_anchor_x                                                  00001B20 GR
+  1 _drag_anchor_y                                                  00001B22 GR
+  1 _drag_b                                                         00001B2A GR
+  1 _drag_down                                                      00001B03 GR
+  1 _drag_l                                                         00001B24 GR
+  1 _drag_moved                                                     00001B04 GR
+  1 _drag_prior                                                     00001B06 GR
+  1 _drag_r                                                         00001B28 GR
+  1 _drag_t                                                         00001B26 GR
+  1 _draw_opt                                                       000021BF GR
+  1 _e_bc                                                           00002037 R
+  1 _e_bx                                                           00002030 R
+  1 _e_by                                                           00002032 R
+  1 _e_c                                                            00002039 R
+  1 _e_cell                                                         00002034 R
+  1 _e_n                                                            00002035 R
+  1 _e_o                                                            0000202A R
+  1 _e_r                                                            00002038 R
+  1 _e_rows                                                         00002036 R
+  1 _e_x                                                            0000202C R
+  1 _e_y                                                            0000202E R
+  1 _eb_x                                                           00001C15 GR
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 4
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  1 _eb_y                                                           00001C15 GR
+  1 _eb_y                                                           00001C16 GR
   1 _economy_retries                                                00000A60 GR
   1 _edge_hold                                                      0000169E GR
   1 _edge_keys                                                      0000169D GR
   1 _edge_ticks                                                     00001693 GR
-  0 _emit_block                                                     00001FC8 R
-  1 _end_enabled                                                    00001BA9 GR
-  0 _end_hide                                                       00003CC1 GR
+  0 _emit_block                                                     00001FFC R
+  1 _end_enabled                                                    00001BAA GR
+  0 _end_hide                                                       00003CF5 GR
     _end_screen                                                     ******** GX
-  0 _end_show                                                       00003C4E GR
-  1 _end_t0                                                         00001B0B GR
-  1 _enemy_kills                                                    00001B1D GR
+  0 _end_show                                                       00003C82 GR
+  1 _end_t0                                                         00001B0C GR
+  1 _enemy_kills                                                    00001B1E GR
   0 _enemy_palette                                                  000008DA GR
-  1 _enemy_selected                                                 00001B87 GR
+  1 _enemy_selected                                                 00001B88 GR
   0 _enemy_tile_map                                                 00000ACF GR
-  0 _enemy_tile_of                                                  00001504 R
+  0 _enemy_tile_of                                                  00001538 R
   0 _enemy_tiles_asset                                              00000AC9 GR
   0 _enemy_tiles_asset2                                             00000ACC GR
-  1 _fa_who                                                         00002205 GR
-  1 _fa_x                                                           00002203 GR
-  1 _fa_y                                                           00002204 GR
-  1 _fm_found                                                       00001AF9 GR
-  1 _fm_ok                                                          00001AF8 GR
-  0 _fmem_get                                                       00004146 GR
-  0 _fmem_set                                                       00004190 GR
+  1 _fa_who                                                         00002206 GR
+  1 _fa_x                                                           00002204 GR
+  1 _fa_y                                                           00002205 GR
+  1 _fm_found                                                       00001AFA GR
+  1 _fm_ok                                                          00001AF9 GR
+  0 _fmem_get                                                       0000417A GR
+  0 _fmem_set                                                       000041C4 GR
     _fog_apply                                                      ******** GX
-  0 _fog_art                                                        000044B8 GR
-  0 _fog_at                                                         0000123F GR
-  0 _fog_bit_table                                                  000012FC GR
-  1 _fog_build_dirty                                                00001D1D GR
-  1 _fog_epoch                                                      00001D1E GR
+  0 _fog_art                                                        000044EC GR
+  0 _fog_at                                                         00001273 GR
+  0 _fog_bit_table                                                  00001330 GR
+  1 _fog_build_dirty                                                00001D1E GR
+  1 _fog_epoch                                                      00001D1F GR
     _fog_init                                                       ******** GX
   1 _fog_last                                                       00001682 GR
   1 _fog_pending                                                    00001684 GR
-  1 _fog_refresh                                                    00001D1C GR
+  1 _fog_refresh                                                    00001D1D GR
     _fog_update                                                     ******** GX
-  1 _fog_updates                                                    00001D48 GR
-  0 _fogx_get                                                       000041E1 GR
-  0 _fogx_set                                                       0000422B GR
+  1 _fog_updates                                                    00001D49 GR
+  0 _fogx_get                                                       00004215 GR
+  0 _fogx_set                                                       0000425F GR
   0 _font_asset                                                     0000006B GR
   0 _font_ext_asset                                                 00000BEF GR
-  1 _frame_uploads                                                  00001EAD GR
-  0 _free_at                                                        0000456E GR
+  1 _frame_uploads                                                  00001EAE GR
+  0 _free_at                                                        000045A2 GR
   1 _full_redraws                                                   00001689 GR
     _g_ACPAGE                                                   =   0000FAF6 G
     _g_ASPCT1                                                   =   0000F40B G
@@ -504,13 +504,13 @@ Symbol Table
     _g_WRPRIM                                                   =   0000F385 G
     _g_XSAVE                                                    =   0000FAFE G
     _g_YSAVE                                                    =   0000FB00 G
-  1 _game_over                                                      00001BA8 GR
+  1 _game_over                                                      00001BA9 GR
     _game_reset                                                     ******** GX
   1 _game_seconds                                                   00000079 GR
-  1 _goal_x                                                         00001BFA GR
-  1 _goal_y                                                         00001C02 GR
+  1 _goal_x                                                         00001BFB GR
+  1 _goal_y                                                         00001C03 GR
   1 _gold                                                           00000073 GR
-  0 _gpu_wait                                                       00001325 R
+  0 _gpu_wait                                                       00001359 R
   1 _graphics_slot                                                  000017E5 GR
   1 _group_orders                                                   000009DA GR
   1 _hover_slot                                                     000017D4 GR
@@ -528,7 +528,7 @@ Symbol Table
   1 _hud_live                                                       0000007C GR
   1 _hud_markers                                                    000017B8 GR
   1 _hud_mode                                                       00001676 GR
-  0 _hud_name                                                       000017A3 GR
+  0 _hud_name                                                       000017D7 GR
   1 _hud_pending                                                    0000007E GR
   1 _hud_progress                                                   000017BC GR
   1 _hud_ready                                                      0000007D GR
@@ -536,7 +536,7 @@ Symbol Table
   1 _hud_state                                                      00001678 GR
   1 _hud_swaps                                                      000000D5 GR
   1 _hud_values                                                     000000C1 GR
-  1 _hurt_flash                                                     00001B5B GR
+  1 _hurt_flash                                                     00001B5C GR
   0 _icons_asset                                                    00000BF2 GR
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 10
 Hexadecimal [32-Bits]
@@ -546,21 +546,21 @@ Symbol Table
   0 _icons_undead_asset                                             00000BF5 GR
     _init_world                                                     ******** GX
     _input                                                          ******** GX
-  0 _io_cpu_rect                                                    00001A48 R
+  0 _io_cpu_rect                                                    00001A7C R
     _io_int                                                     =   00000066 
     _io_reg                                                     =   00000063 
-  0 _io_rw                                                          000014AF R
+  0 _io_rw                                                          000014E3 R
     _io_sel                                                     =   00000064 
     _io_stat                                                    =   00000065 
     _io_vram                                                    =   00000060 
-  0 _io_vset                                                        000014A1 R
-  0 _irq_p1                                                         00001D0E R
+  0 _io_vset                                                        000014D5 R
+  0 _irq_p1                                                         00001D42 R
   1 _job_goal                                                       00001669 GR
   1 _job_unit                                                       0000166B GR
   2 _kbrow                                                          00000000 GR
   0 _key_slot                                                       0000090A GR
   0 _kind_sizes                                                     000002EE GR
-  1 _lang                                                           00001B06 GR
+  1 _lang                                                           00001B07 GR
   1 _last_keys                                                      00001674 GR
   1 _last_time                                                      0000167E GR
   1 _left_edges                                                     000000D8 GR
@@ -574,26 +574,26 @@ Symbol Table
   0 _lz_decode                                                      00000BF8 R
   1 _lz_dst                                                         00001AE3 GR
   1 _lz_win                                                         00001AE5 GR
-  0 _main                                                           000046C4 GR
-  0 _map_clear_fog                                                  0000429B GR
-  1 _map_custom                                                     00001D1B GR
-  1 _map_h                                                          00001D21 GR
-  0 _map_row_put                                                    000043DE GR
-  1 _map_w                                                          00001D20 GR
-  0 _map_window_load                                                00004433 GR
+  0 _main                                                           000046F8 GR
+  0 _map_clear_fog                                                  000042CF GR
+  1 _map_custom                                                     00001D1C GR
+  1 _map_h                                                          00001D22 GR
+  0 _map_row_put                                                    00004412 GR
+  1 _map_w                                                          00001D21 GR
+  0 _map_window_load                                                00004467 GR
   1 _max_camera_step                                                00001695 GR
-  1 _menu_auto                                                      00001B07 GR
+  1 _menu_auto                                                      00001B08 GR
     _menu_run                                                       ******** GX
   1 _mine_phase                                                     0000005D GR
   1 _mine_step                                                      00000065 GR
   1 _mine_turn                                                      00000A5F GR
     _minimap_init                                                   ******** GX
     _minimap_tick                                                   ******** GX
-  1 _mis                                                            00001B0D GR
+  1 _mis                                                            00001B0E GR
     _mission_load                                                   ******** GX
-  1 _mission_n                                                      00001B09 GR
-  1 _mission_total                                                  00001B0A GR
-  1 _mm_dirty                                                       000021F3 GR
+  1 _mission_n                                                      00001B0A GR
+  1 _mission_total                                                  00001B0B GR
+  1 _mm_dirty                                                       000021F4 GR
   1 _mode                                                           00001672 GR
   1 _mouse                                                          00001696 GR
   1 _mouse_active                                                   0000169C GR
@@ -612,59 +612,60 @@ Symbol Table
   1 _mouse_x                                                        00001670 GR
   1 _mouse_y                                                        00001671 GR
   1 _ms                                                             00001AE8 GR
-  1 _music_cur                                                      00001AFA GR
+  1 _music_cur                                                      00001AFB GR
     _music_detect                                                   ******** GX
-  0 _music_isr                                                      00000EA7 GR
-  0 _music_play                                                     00000EDA GR
-  0 _music_stop                                                     00000F28 GR
-  0 _names_put                                                      000014B5 R
+  0 _music_isr                                                      00000EBF GR
+  0 _music_play                                                     00000EF2 GR
+  1 _music_side                                                     00001AF8 GR
+  0 _music_stop                                                     00000F5C GR
+  0 _names_put                                                      000014E9 R
   1 _nav_base_dirty                                                 00000E64 GR
   1 _nav_cursor                                                     000009D9 GR
   1 _nav_expansions                                                 0000168B GR
-  1 _nav_partial                                                    00001C0A GR
+  1 _nav_partial                                                    00001C0B GR
   1 _nav_targets                                                    000009DE GR
   1 _nav_work_mode                                                  00000A5E GR
-  1 _nav_x0                                                         00001D22 GR
-  1 _nav_y0                                                         00001D23 GR
+  1 _nav_x0                                                         00001D23 GR
+  1 _nav_y0                                                         00001D24 GR
   1 _node_x                                                         00000025 GR
   1 _node_y                                                         0000002D GR
-  1 _ob_b                                                           000020A8 R
-  1 _ob_l                                                           00002078 R
-  1 _ob_r                                                           00002098 R
-  1 _ob_t                                                           00002088 R
-  0 _occ_cell                                                       00001CF4 R
-  0 _occ_get                                                        00002164 R
-  1 _occ_key                                                        00002040 R
-  1 _occ_pend                                                       0000206A R
-  0 _occ_scan                                                       0000450E R
-  1 _occ_stamp                                                      0000205C R
+  1 _ob_b                                                           000020A9 R
+  1 _ob_l                                                           00002079 R
+  1 _ob_r                                                           00002099 R
+  1 _ob_t                                                           00002089 R
+  0 _occ_cell                                                       00001D28 R
+  0 _occ_get                                                        00002198 R
+  1 _occ_key                                                        00002041 R
+  1 _occ_pend                                                       0000206B R
+  0 _occ_scan                                                       00004542 R
+  1 _occ_stamp                                                      0000205D R
   0 _opll_w                                                         00000CF1 R
-  1 _opt_music                                                      00001AFD GR
-  1 _opt_sfx                                                        00001AFE GR
-  1 _opt_vol                                                        00001AFF GR
-  1 _ord_cur                                                        000021AC R
-  1 _ord_n                                                          000021AB GR
-  1 _ord_prev                                                       0000219F R
-  0 _ord_sort                                                       0000240C R
-  0 _order_one                                                      000045A1 GR
-  1 _os_cnt                                                         000021B8 R
-  1 _os_i                                                           000021BA R
-  1 _os_j                                                           000021B9 R
-  1 _os_ko                                                          000021BB R
-  1 _os_kv                                                          000021BC R
-  0 _otir_vram                                                      00001D02 R
-  1 _p1_bx                                                          00001F57 R
-  1 _p1_by                                                          00001F59 R
-  0 _p1_cell                                                        000015F9 GR
-  0 _p1_copy                                                        00001363 R
-  0 _p1_fill0                                                       00001AC4 R
+  1 _opt_music                                                      00001AFE GR
+  1 _opt_sfx                                                        00001AFF GR
+  1 _opt_vol                                                        00001B00 GR
+  1 _ord_cur                                                        000021AD R
+  1 _ord_n                                                          000021AC GR
+  1 _ord_prev                                                       000021A0 R
+  0 _ord_sort                                                       00002440 R
+  0 _order_one                                                      000045D5 GR
+  1 _os_cnt                                                         000021B9 R
+  1 _os_i                                                           000021BB R
+  1 _os_j                                                           000021BA R
+  1 _os_ko                                                          000021BC R
+  1 _os_kv                                                          000021BD R
+  0 _otir_vram                                                      00001D36 R
+  1 _p1_bx                                                          00001F58 R
+  1 _p1_by                                                          00001F5A R
+  0 _p1_cell                                                        0000162D GR
+  0 _p1_copy                                                        00001397 R
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 12
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  1 _p1_n                                                           00001F5B R
-  1 _p1_ready                                                       00001F56 GR
+  0 _p1_fill0                                                       00001AF8 R
+  1 _p1_n                                                           00001F5C R
+  1 _p1_ready                                                       00001F57 GR
   1 _p1_shared                                                      000017EA GR
   1 _packed_bits                                                    00001AE0 GR
   1 _packed_copy                                                    00001AE1 GR
@@ -672,32 +673,32 @@ Symbol Table
   1 _packed_left                                                    00001AE2 GR
   1 _packed_src                                                     000017E8 GR
   1 _packed_write                                                   00001ADE GR
-  1 _pal_o                                                          0000203A R
+  1 _pal_o                                                          0000203B R
   0 _palette68                                                      000009F9 GR
   0 _palette9                                                       00000A19 GR
   1 _parent                                                         00000A64 GR
-  0 _passable                                                       000044CB GR
-  1 _pb_x                                                           00001C12 GR
-  1 _pb_y                                                           00001C13 GR
-  1 _pend_crop                                                      00001F4A R
-  1 _pend_key                                                       00001F26 R
+  0 _passable                                                       000044FF GR
+  1 _pb_x                                                           00001C13 GR
+  1 _pb_y                                                           00001C14 GR
+  1 _pend_crop                                                      00001F4B R
+  1 _pend_key                                                       00001F27 R
   1 _pickups                                                        00000075 GR
   1 _place_valid                                                    0000173D GR
   1 _place_worker                                                   0000173A GR
   1 _place_x                                                        0000173B GR
   1 _place_y                                                        0000173C GR
   1 _placement_mode                                                 00001739 GR
-  0 _poll_input                                                     00000FA6 GR
+  0 _poll_input                                                     00000FDA GR
   0 _pose_base                                                      000009DA GR
   0 _pose_bounds                                                    000003FA GR
   0 _pose_cells                                                     0000073A GR
   0 _pose_count                                                     000009E6 GR
-  0 _pose_pos                                                       00001C36 GR
+  0 _pose_pos                                                       00001C6A GR
   0 _poses                                                          0000006E GR
   1 _qhead                                                          00001665 GR
   1 _qtail                                                          00001667 GR
   1 _queue                                                          00000E65 GR
-  1 _r22                                                            00001F5C R
+  1 _r22                                                            00001F5D R
   1 _raw_command_down                                               000000F5 GR
   1 _raw_command_latched                                            000000F6 GR
   1 _raw_down                                                       000000F7 GR
@@ -705,215 +706,215 @@ Symbol Table
   1 _raw_dy                                                         000000FD GR
   1 _raw_latched                                                    000000F8 GR
   1 _raw_tick                                                       000000F9 GR
-  1 _rc_c                                                           00002015 R
-  1 _rc_h                                                           00002001 R
-  1 _rc_n                                                           00001FC4 GR
-  1 _rc_w                                                           00001FED R
-  1 _rc_x                                                           00001FC5 R
-  1 _rc_y                                                           00001FD9 R
+  1 _rc_c                                                           00002016 R
+  1 _rc_h                                                           00002002 R
+  1 _rc_n                                                           00001FC5 GR
+  1 _rc_w                                                           00001FEE R
+  1 _rc_x                                                           00001FC6 R
+  1 _rc_y                                                           00001FDA R
   0 _recruit_gold                                                   0000003C GR
   0 _recruit_wood                                                   00000036 GR
-  0 _render_bit                                                     0000134B GR
-  1 _rendered_frames                                                00001EAF GR
-  1 _repair_active                                                  00001D34 GR
-  1 _repair_healed                                                  00001D46 GR
-  1 _repair_pending                                                 00001D35 GR
+  0 _render_bit                                                     0000137F GR
+  1 _rendered_frames                                                00001EB0 GR
+  1 _repair_active                                                  00001D35 GR
+  1 _repair_healed                                                  00001D47 GR
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 13
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  1 _repair_spent                                                   00001D44 GR
-  1 _repair_target                                                  00001D24 GR
-  1 _repair_timer                                                   00001D2C GR
+  1 _repair_pending                                                 00001D36 GR
+  1 _repair_spent                                                   00001D45 GR
+  1 _repair_target                                                  00001D25 GR
+  1 _repair_timer                                                   00001D2D GR
   1 _replans                                                        000009DC GR
   1 _requested                                                      000009BF GR
   1 _research_level                                                 0000173F GR
-  0 _reset_caches                                                   00003CDB GR
+  0 _reset_caches                                                   00003D0F GR
   1 _retry_left                                                     000009CF GR
   1 _retry_wait                                                     000009C7 GR
-  1 _rf_cx                                                          00001F13 GR
-  1 _rf_cy                                                          00001F14 GR
+  1 _rf_cx                                                          00001F14 GR
+  1 _rf_cy                                                          00001F15 GR
   0 _ring_pixels                                                    00000A49 GR
-  0 _rl_add                                                         00001B24 R
-  0 _rname                                                          00003C2F GR
-  0 _rname_f                                                        00003C16 GR
-  0 _rom_peek                                                       00003B7B R
+  0 _rl_add                                                         00001B58 R
+  0 _rname                                                          00003C63 GR
+  0 _rname_f                                                        00003C4A GR
+  0 _rom_peek                                                       00003BAF R
   1 _routes                                                         000005BF GR
-  1 _rp_bank                                                        000021C8 GR
-  1 _rp_ptr                                                         000021C9 GR
-  1 _rw_c                                                           00001FB0 R
-  1 _rw_dirty                                                       00001F5F GR
-  1 _rw_h                                                           00001F9C R
-  1 _rw_lock                                                        00001F5E GR
-  1 _rw_n                                                           00001F5D GR
-  1 _rw_w                                                           00001F88 R
-  1 _rw_x                                                           00001F60 R
-  1 _rw_y                                                           00001F74 R
-  1 _sc_bitw                                                        0000203E R
-  1 _sc_cull                                                        0000203C GR
+  1 _rp_bank                                                        000021C9 GR
+  1 _rp_ptr                                                         000021CA GR
+  1 _rw_c                                                           00001FB1 R
+  1 _rw_dirty                                                       00001F60 GR
+  1 _rw_h                                                           00001F9D R
+  1 _rw_lock                                                        00001F5F GR
+  1 _rw_n                                                           00001F5E GR
+  1 _rw_w                                                           00001F89 R
+  1 _rw_x                                                           00001F61 R
+  1 _rw_y                                                           00001F75 R
+  1 _sc_bitw                                                        0000203F R
+  1 _sc_cull                                                        0000203D GR
   0 _screen_chunks                                                  00000B8F GR
-  0 _screen_clear                                                   00003C3F GR
-  0 _screen_show                                                    00003AFD GR
+  0 _screen_clear                                                   00003C73 GR
+  0 _screen_show                                                    00003B31 GR
   1 _scroll_copies                                                  00001687 GR
   1 _second_phase                                                   0000007B GR
   1 _selected                                                       00001673 GR
   1 _selection_count                                                000009D8 GR
   1 _selection_mask                                                 000009D7 GR
-  1 _sfx_cur                                                        00001AFB GR
-  0 _sfx_play                                                       00000F54 GR
-  0 _sfx_prio                                                       00000E83 R
-  0 _sfx_ptr                                                        00000E8F R
-  1 _shot_active                                                    00001D8A GR
-  1 _shot_damage                                                    00001DCE GR
-  1 _shot_dx                                                        00001D8E GR
-  1 _shot_dy                                                        00001D9E GR
-  1 _shot_owner                                                     00001DDE GR
-  1 _shot_target                                                    00001DBE GR
-  1 _shot_time                                                      00001DAE GR
-  1 _shot_x                                                         00001D4A GR
-  1 _shot_y                                                         00001D6A GR
-  1 _side                                                           00001B08 GR
+  1 _sfx_cur                                                        00001AFC GR
+  0 _sfx_play                                                       00000F88 GR
+  0 _sfx_prio                                                       00000E9B R
+  0 _sfx_ptr                                                        00000EA7 R
+  1 _shot_active                                                    00001D8B GR
+  1 _shot_damage                                                    00001DCF GR
+  1 _shot_dx                                                        00001D8F GR
+  1 _shot_dy                                                        00001D9F GR
+  1 _shot_owner                                                     00001DDF GR
+  1 _shot_target                                                    00001DBF GR
+  1 _shot_time                                                      00001DAF GR
+  1 _shot_x                                                         00001D4B GR
+  1 _shot_y                                                         00001D6B GR
+  1 _side                                                           00001B09 GR
   1 _sim_ticks                                                      0000167A GR
     _simulate                                                       ******** GX
   0 _site_tiles                                                     00000022 GR
-  0 _skin_h                                                         00001231 GR
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 14
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+  0 _skin_h                                                         00001265 GR
   0 _skin_map                                                       000009F2 GR
   0 _song_bank                                                      00000E6B R
-  0 _song_loop_bank                                                 00000E71 R
-  0 _song_loop_ptr                                                  00000E77 R
-  0 _sp_cull                                                        0000202A R
+  0 _song_loop_bank                                                 00000E77 R
+  0 _song_loop_ptr                                                  00000E83 R
+  0 _sp_cull                                                        0000205E R
   1 _sprite_colors                                                  000017D5 GR
   1 _sprites_dirty                                                  00001679 GR
-  1 _stance                                                         00001B67 GR
+  1 _stance                                                         00001B68 GR
   0 _static_assets                                                  00000062 GR
-  0 _stock_get                                                      000040AB GR
-  0 _stock_set                                                      000040F5 GR
+  0 _stock_get                                                      000040DF GR
+  0 _stock_set                                                      00004129 GR
   0 _stream_run                                                     00000D00 R
-  1 _sused                                                          00001F19 GR
+  1 _sused                                                          00001F1A GR
   1 _sx                                                             00001AF0 GR
   1 _terrain                                                        000001BF GR
   1 _terrain_copies                                                 00001685 GR
-  0 _tile                                                           00003EF7 GR
-  1 _tile_buffer                                                    00001E2B GR
-  0 _tile_set                                                       00003F41 GR
+  0 _tile                                                           00003F2B GR
+  1 _tile_buffer                                                    00001E2C GR
+  0 _tile_set                                                       00003F75 GR
   0 _tile_source                                                    000002FA GR
-  1 _tower_cooldown                                                 00001D36 GR
-  1 _tower_shots                                                    00001D42 GR
-  0 _tr                                                             00003B91 GR
-  1 _tr_buf                                                         000021CB GR
-  1 _ub_b                                                           000020BE R
-  1 _ub_l                                                           000020B8 R
-  1 _ub_r                                                           000020BC R
-  1 _ub_t                                                           000020BA R
-  1 _ui_note_id                                                     00001B00 GR
-  1 _ui_note_t                                                      00001B01 GR
+  1 _tower_cooldown                                                 00001D37 GR
+  1 _tower_shots                                                    00001D43 GR
+  0 _tr                                                             00003BC5 GR
+  1 _tr_buf                                                         000021CC GR
+  1 _ub_b                                                           000020BF R
+  1 _ub_l                                                           000020B9 R
+  1 _ub_r                                                           000020BD R
+  1 _ub_t                                                           000020BB R
+  1 _ui_note_id                                                     00001B01 GR
+  1 _ui_note_t                                                      00001B02 GR
   1 _unit_build                                                     0000000D GR
-  0 _unit_cooldown                                                  000012F5 GR
+  0 _unit_cooldown                                                  00001329 GR
   1 _unit_count                                                     00000000 GR
-  0 _unit_damage                                                    000012EE GR
+  0 _unit_damage                                                    00001322 GR
   1 _unit_draw_x                                                    0000006D GR
   1 _unit_draw_y                                                    0000006F GR
-  1 _unit_facing                                                    00001BCA GR
-  1 _unit_frame                                                     00001BD6 GR
-  1 _unit_hp                                                        00001B2B GR
+  1 _unit_facing                                                    00001BCB GR
+  1 _unit_frame                                                     00001BD7 GR
+  1 _unit_hp                                                        00001B2C GR
   1 _unit_kind                                                      00000001 GR
-  0 _unit_max_hp                                                    00001238 GR
-  0 _unit_range                                                     000012E7 GR
-  1 _unit_walk_dist                                                 00001BE2 GR
-  1 _unit_walk_phase                                                00001BEE GR
+  0 _unit_max_hp                                                    0000126C GR
+  0 _unit_range                                                     0000131B GR
+  1 _unit_walk_dist                                                 00001BE3 GR
+  1 _unit_walk_phase                                                00001BEF GR
   1 _units                                                          000000FF GR
     _units_prep                                                     ******** GX
     _units_prep_reset                                               ******** GX
-  0 _v9990_check                                                    00004660 R
-  0 _v9_busy                                                        00001304 R
-  0 _v9_lmmm                                                        00001309 R
-  1 _v9c                                                            00001F05 GR
+  0 _v9990_check                                                    00004694 R
+  0 _v9_busy                                                        00001338 R
+  0 _v9_lmmm                                                        0000133D R
+  1 _v9c                                                            00001F06 GR
     _video_boot                                                     ******** GX
-  0 _video_camera                                                   00001402 GR
-  0 _video_camera_ready                                             0000140A GR
-  0 _video_cells                                                    0000198B GR
+  0 _video_camera                                                   00001436 GR
+  0 _video_camera_ready                                             0000143E GR
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 15
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  0 _video_char                                                     0000185C GR
-  0 _video_clock                                                    000013B8 GR
-  0 _video_cursor                                                   00001FC7 GR
-  0 _video_enable                                                   00003EA4 GR
+  0 _video_cells                                                    000019BF GR
+  0 _video_char                                                     00001890 GR
+  0 _video_clock                                                    000013EC GR
+  0 _video_cursor                                                   00001FFB GR
+  0 _video_enable                                                   00003ED8 GR
   1 _video_enabled                                                  000000D7 GR
-  0 _video_fill                                                     000018C1 GR
-  0 _video_game_reset                                               00003DA1 GR
-  0 _video_hud_band                                                 00003E20 GR
-  0 _video_hud_begin                                                000013FD GR
-  0 _video_hud_end                                                  000013FE GR
-  0 _video_hud_flush                                                000013FF GR
-  0 _video_hud_swap                                                 000013BF GR
-  0 _video_icon                                                     000017FB GR
+  0 _video_fill                                                     000018F5 GR
+  0 _video_game_reset                                               00003DD5 GR
+  0 _video_hud_band                                                 00003E54 GR
+  0 _video_hud_begin                                                00001431 GR
+  0 _video_hud_end                                                  00001432 GR
+  0 _video_hud_flush                                                00001433 GR
+  0 _video_hud_swap                                                 000013F3 GR
+  0 _video_icon                                                     0000182F GR
     _video_init                                                     ******** GX
-  0 _video_irq_install                                              00001FA7 GR
-  0 _video_known_tile                                               0000176B GR
-  0 _video_menu_enable                                              00003C36 GR
-  0 _video_scroll_update                                            000042BB GR
-  0 _video_sprites                                                  00002EE2 GR
-  0 _video_stream                                                   0000140D GR
-  0 _video_text                                                     0000188F GR
-  0 _video_tile                                                     00001776 GR
-  0 _video_wait                                                     000013DD GR
-  0 _video_world_tile                                               00001768 GR
-  0 _vline_spr                                                      000020B3 R
-  0 _vm_get                                                         00003ECC R
-  0 _vm_put                                                         00003EE0 R
-  1 _vs_n                                                           00001DEE GR
-  1 _vs_r                                                           00001E17 GR
-  1 _vs_x                                                           00001DEF GR
-  1 _vs_y                                                           00001E03 GR
+  0 _video_irq_install                                              00001FDB GR
+  0 _video_known_tile                                               0000179F GR
+  0 _video_menu_enable                                              00003C6A GR
+  0 _video_scroll_update                                            000042EF GR
+  0 _video_sprites                                                  00002F16 GR
+  0 _video_stream                                                   00001441 GR
+  0 _video_text                                                     000018C3 GR
+  0 _video_tile                                                     000017AA GR
+  0 _video_wait                                                     00001411 GR
+  0 _video_world_tile                                               0000179C GR
+  0 _vline_spr                                                      000020E7 R
+  0 _vm_get                                                         00003F00 R
+  0 _vm_put                                                         00003F14 R
+  1 _vs_n                                                           00001DEF GR
+  1 _vs_r                                                           00001E18 GR
+  1 _vs_x                                                           00001DF0 GR
+  1 _vs_y                                                           00001E04 GR
   1 _wood                                                           00000071 GR
   1 _work_timer                                                     0000004D GR
   1 _work_tries                                                     00000055 GR
   1 _worker_kind                                                    00000035 GR
   1 _worker_task                                                    0000001D GR
-  1 _wv_x0                                                          00001F15 GR
-  1 _wv_x1                                                          00001F17 GR
-  1 _wv_y0                                                          00001F16 GR
-  1 _wv_y1                                                          00001F18 GR
-  0 ab_norm                                                         00002BCC R
-  0 ab_ok                                                           00002B79 R
-  0 ab_pa                                                           00002BE5 R
-  0 ab_put                                                          00002BE9 R
-  0 ab_re                                                           00002B73 R
-  0 ae_bs                                                           00002D96 R
-  0 ae_bsd                                                          00002D9E R
-  0 ae_c0                                                           00002D13 R
-  0 ae_dobar                                                        00002DBE R
-  0 ae_dopal                                                        00002E4F R
-  0 ae_emit                                                         00002E39 R
-  0 ae_emit1                                                        00002E74 R
-  0 ae_end                                                          00002EE1 R
-  0 ae_hpchk                                                        00002DA5 R
-  0 ae_lp                                                           00002C7A R
+  1 _wv_x0                                                          00001F16 GR
+  1 _wv_x1                                                          00001F18 GR
+  1 _wv_y0                                                          00001F17 GR
+  1 _wv_y1                                                          00001F19 GR
+  0 ab_norm                                                         00002C00 R
+  0 ab_ok                                                           00002BAD R
+  0 ab_pa                                                           00002C19 R
+  0 ab_put                                                          00002C1D R
+  0 ab_re                                                           00002BA7 R
+  0 ae_bs                                                           00002DCA R
+  0 ae_bsd                                                          00002DD2 R
+  0 ae_c0                                                           00002D47 R
+  0 ae_dobar                                                        00002DF2 R
+  0 ae_dopal                                                        00002E83 R
+  0 ae_emit                                                         00002E6D R
+  0 ae_emit1                                                        00002EA8 R
+  0 ae_end                                                          00002F15 R
+  0 ae_hpchk                                                        00002DD9 R
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 16
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  0 ae_lt8                                                          00002E4B R
-  0 ae_mul                                                          00002E21 R
-  0 ae_next                                                         00002EDA R
-  0 ae_nobar                                                        00002DC4 R
-  0 ae_noocc                                                        00002D7B R
-  0 ae_noup                                                         00002CCA R
-  0 ae_pal                                                          00002E62 R
-  0 ae_ring                                                         00002E77 R
-  0 ae_sh                                                           00002E8B R
-  0 ae_shd                                                          00002E93 R
-  0 ae_upk                                                          00002CBB R
+  0 ae_lp                                                           00002CAE R
+  0 ae_lt8                                                          00002E7F R
+  0 ae_mul                                                          00002E55 R
+  0 ae_next                                                         00002F0E R
+  0 ae_nobar                                                        00002DF8 R
+  0 ae_noocc                                                        00002DAF R
+  0 ae_noup                                                         00002CFE R
+  0 ae_pal                                                          00002E96 R
+  0 ae_ring                                                         00002EAB R
+  0 ae_sh                                                           00002EBF R
+  0 ae_shd                                                          00002EC7 R
+  0 ae_upk                                                          00002CEF R
     b_briefing                                                      ******** GX
     b_camera_update                                                 ******** GX
     b_end_screen                                                    ******** GX
@@ -935,15 +936,15 @@ Symbol Table
     b_units_prep_reset                                              ******** GX
     b_video_boot                                                    ******** GX
     b_video_init                                                    ******** GX
-  0 cl_alive                                                        00002056 R
-  0 cl_cull                                                         0000208D R
-  0 cl_loop                                                         0000203C R
-  0 cl_next                                                         0000209D R
-  0 eb_cd                                                           00002013 R
-  0 eb_col                                                          00001FF7 R
-  0 eb_nc                                                           0000200C R
-  0 eb_row                                                          00001FEE R
-  0 get_bank                                                        00001224 GR
+  0 cl_alive                                                        0000208A R
+  0 cl_cull                                                         000020C1 R
+  0 cl_loop                                                         00002070 R
+  0 cl_next                                                         000020D1 R
+  0 eb_cd                                                           00002047 R
+  0 eb_col                                                          0000202B R
+  0 eb_nc                                                           00002040 R
+  0 eb_row                                                          00002022 R
+  0 get_bank                                                        00001258 GR
   0 lz_done                                                         00000C9E R
   0 lz_flag                                                         00000C4A R
   0 lz_have                                                         00000C5D R
@@ -952,48 +953,49 @@ Symbol Table
   0 lz_run                                                          00000C36 R
   0 lz_run_ok                                                       00000C20 R
   0 lz_shift                                                        00000C8C R
-  0 oc_alive                                                        00004532 R
-  0 oc_hit                                                          00004569 R
-  0 oc_loop                                                         0000451C R
-  0 oc_next                                                         00004558 R
-  0 oc_prog                                                         00004542 R
-  0 os_append                                                       00002460 R
+  0 oc_alive                                                        00004566 R
+  0 oc_hit                                                          0000459D R
+  0 oc_loop                                                         00004550 R
+  0 oc_next                                                         0000458C R
+  0 oc_prog                                                         00004576 R
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 17
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  0 os_ck                                                           00002496 R
-  0 os_done                                                         0000252E R
-  0 os_fix                                                          00002543 R
-  0 os_fl                                                           00002548 R
-  0 os_fn                                                           00002550 R
-  0 os_full                                                         000024C1 R
-  0 os_l1                                                           00002413 R
-  0 os_l2                                                           0000243F R
-  0 os_n1                                                           00002434 R
-  0 os_n2                                                           00002459 R
-  0 os_p2                                                           0000243B R
-  0 os_place                                                        00002519 R
-  0 os_py                                                           00002470 R
-  0 os_si                                                           000024C6 R
-  0 os_sj                                                           000024E7 R
-  0 os_sort                                                         00002480 R
-  0 otv_loop                                                        00001D07 R
-  0 set_bank                                                        0000121D GR
-  0 v9w_loop                                                        0000130A R
-  0 vm_end                                                          00004679 R
-  0 vm_halt                                                         0000467A R
-  0 vm_lp                                                           0000466B R
-  0 vm_text                                                         0000467D R
+  0 os_append                                                       00002494 R
+  0 os_ck                                                           000024CA R
+  0 os_done                                                         00002562 R
+  0 os_fix                                                          00002577 R
+  0 os_fl                                                           0000257C R
+  0 os_fn                                                           00002584 R
+  0 os_full                                                         000024F5 R
+  0 os_l1                                                           00002447 R
+  0 os_l2                                                           00002473 R
+  0 os_n1                                                           00002468 R
+  0 os_n2                                                           0000248D R
+  0 os_p2                                                           0000246F R
+  0 os_place                                                        0000254D R
+  0 os_py                                                           000024A4 R
+  0 os_si                                                           000024FA R
+  0 os_sj                                                           0000251B R
+  0 os_sort                                                         000024B4 R
+  0 otv_loop                                                        00001D3B R
+  0 set_bank                                                        00001251 GR
+  0 v9w_loop                                                        0000133E R
+  0 vm_end                                                          000046AD R
+  0 vm_halt                                                         000046AE R
+  0 vm_lp                                                           0000469F R
+  0 vm_text                                                         000046B1 R
+
 
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 18
 Hexadecimal [32-Bits]
 
 Area Table
 
-   0 _CODE                                      size     4B23   flags    0
-   1 _DATA                                      size     2206   flags    0
+   0 _CODE                                      size     4B57   flags    0
+   1 _DATA                                      size     2207   flags    0
    2 _INITIALIZED                               size        9   flags    0
    3 _DABS                                      size        0   flags    8
    4 _HOME                                      size        0   flags    0

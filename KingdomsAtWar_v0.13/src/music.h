@@ -8,7 +8,8 @@
 #include "music_data.h"
 typedef struct {u8 on,delay,bank,lbank;u16 ptr,lptr;} MStream;
 MStream ms,sx;
-u8 fm_ok,fm_found,music_cur,sfx_cur,battle_t,opt_music,opt_sfx,opt_vol; /* options: music on/off, effects on/off, music volume 1..4 */
+extern u8 side;
+u8 music_side,fm_ok,fm_found,music_cur,sfx_cur,battle_t,opt_music,opt_sfx,opt_vol; /* options: music on/off, effects on/off, music volume 1..4 */
 extern u8 g_Bank3Segment;
 static void opll_w(u16 rv) __z88dk_fastcall __naked { /* L = register, H = value */
  (void)rv;
@@ -53,9 +54,11 @@ void music_isr(void) {
  *(volatile u8*)0x7800=g_Bank3Segment;
 }
 void music_play(u8 id) {
- if(!fm_ok || !opt_music || id==music_cur)return;
+ u8 r;
+ if(!fm_ok || !opt_music || (id==music_cur && side==music_side))return;
+ r=(u8)(id+(side?SONG_SIDE_STEP:0)); /* the Unburied campaign has its own set of songs */
  __asm di __endasm;
- music_cur=id;ms.on=0;ms.delay=0;ms.bank=song_bank[id];ms.ptr=0xA000;ms.lbank=song_loop_bank[id];ms.lptr=song_loop_ptr[id];ms.on=1;
+ music_cur=id;music_side=side;ms.on=0;ms.delay=0;ms.bank=song_bank[r];ms.ptr=0xA000;ms.lbank=song_loop_bank[r];ms.lptr=song_loop_ptr[r];ms.on=1;
  __asm ei __endasm;
 }
 void music_stop(void) {
