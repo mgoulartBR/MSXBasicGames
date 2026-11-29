@@ -233,8 +233,8 @@ Area                                    Addr        Size        Decimal Bytes (A
      00001EF7  l__SEG7                         
      00001F44  l__SEG59                        
      00001F46  l__SEG5                         
-     00001F55  l__SEG73                        
      00001F5F  l__SEG8                         
+     00001F65  l__SEG73                        
      00001F77  l__SEG57                        
      00001FA8  l__SEG110                       
 ASxxxx Linker V05.50.4-SDLD,  page 5.
@@ -1813,7 +1813,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG73                              0049A000    00001F55 =        8021. bytes (REL,CON)
+_SEG73                              0049A000    00001F65 =        8037. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------

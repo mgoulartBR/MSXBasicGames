@@ -384,3 +384,10 @@ FREE mostra 0/4 porque os quatro lugares disponíveis no motor atual estão ocup
 - Missoes: Humanos 3 "Retomar o posto" (captura) e 7 "O mensageiro" (escolta); Insepultos 2 "O marco de almas" (captura) e 7 "O arauto" (escolta). Textos nos 4 idiomas.
 - **Codigo fixo liberado:** o modulo `vdp` do MSXgl (~3,3 KB de funcoes nao usadas) saiu; `video_boot` escreve R#0/R#1/R#9 direto na porta 99h (modo, vblank, 60 Hz). Codigo fixo termina em 93D1 (antes 9F05).
 - Testes: `objectives.tcl` (captura, escolta, escolta com mensageiro morto, lado dos mortos). `box011` (arrasto rapido) passou a espacar os eventos em 60 ms: com 40 ms o resultado dependia do tempo exato do codigo (condicao de corrida do proprio teste).
+
+## v0.30b - objetivos novos ajustados pelo jogador automatico
+- `tests/balance_obj.tcl`: jogador automatico para captura e escolta (exercitos A e C, os dois lados, escolta com mensageiro atrasado 40 s). Primeira matriz (ondas aos 90-100 s): 12 vitorias em 55-115 s sem combate; facil demais.
+- Captura: segurar a bandeira **300 s** (era 50), primeira onda aos 60 s e a cada 25 s com reforcos leves. Resultado do bot (6 soldados, sem reforco): perde aos 250-270 s com 5-10 baixas inimigas, ou segura ate o fim no melhor caso; um jogador que construa e reforce deve vencer.
+- Escolta: primeira onda aos 60 s, intervalo 30 s. O bot (que marcha sem lutar) perde o mensageiro aos 80-145 s, a 91% do trajeto; o jogador deve escoltar de perto.
+- Textos de briefing/meta atualizados (300 segundos) nos 4 idiomas. Testes `objectives.tcl` passam.
+- Os tempos do bot sao um piso: um jogador real leva mais (ver conversa sobre ritmo do Warcraft 2).
