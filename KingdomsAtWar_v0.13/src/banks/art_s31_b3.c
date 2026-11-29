@@ -1,6 +1,6 @@
 #include "../shared.h"
 /* the messenger (unit 1 in an escort mission) walks slowly so the escort lasts */
-#define ESC_RATE(i,kind) (((i)==1 && mis.obj==OBJ_ESCORT)?3:(kind)==4?10:(kind)==5?4:8)
+static u8 ESC_RATE(u8 i,u8 kind){return (i==1 && mis.obj==OBJ_ESCORT)?3:kind==4?10:kind==5?4:8;}
 /* End of a route: a partial route (goal beyond the 32x32 window) is followed by a new plan toward the goal. */
 static void nav_arrive(u8 i) {
  Unit* u=&units[i];
