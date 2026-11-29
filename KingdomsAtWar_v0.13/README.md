@@ -154,7 +154,7 @@ Em NOVO JOGO escolha **Humanos** ou **Insepultos**: cada lado tem 8 missões nos
 
 ## Salvar progresso e opções (senha)
 
-O jogo roda em cartucho ROM sem memória de salvamento, então o progresso e as opções ficam numa **senha de 6 caracteres**. Ela aparece nas telas de vitória (a senha da próxima missão) e de derrota (a da missão atual) e também no topo do menu de opções. Para retomar: título → **CONTINUAR** → digite a senha (letras, exceto I e O, e dígitos 2 a 9; Backspace apaga, Enter confirma, Esc volta). A senha guarda o lado (Humanos ou Insepultos), a missão, música, efeitos e volume. O gerador/verificador é `tools/password.py`.
+Se o cartucho tiver **SRAM** (mapper ASCII8 com SRAM), o jogo grava sozinho as opções, o idioma e o progresso de cada campanha, e CONTINUAR abre as campanhas salvas (Humanos n/8, Insepultos n/8). Sem SRAM, o progresso e as opções ficam numa **senha de 6 caracteres**. Ela aparece nas telas de vitória (a senha da próxima missão) e de derrota (a da missão atual) e também no topo do menu de opções. Para retomar: título → **CONTINUAR** → digite a senha (letras, exceto I e O, e dígitos 2 a 9; Backspace apaga, Enter confirma, Esc volta). A senha guarda o lado (Humanos ou Insepultos), a missão, música, efeitos e volume. O gerador/verificador é `tools/password.py`.
 
 ## Controles
 

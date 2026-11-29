@@ -11,7 +11,7 @@ for variant in (sys.argv[1:] or ['V9990','PREVIEW']):
  args=['openmsx','-machine',os.environ.get('KAW_MACHINE','C-BIOS_MSX2' if variant in ('V9990','V9990P1') else 'C-BIOS_MSX2+')]
  if variant in ('V9990','V9990P1'):args+=['-ext','gfx9000']
  script=os.environ.get('KAW_TEST_SCRIPT','boot07.tcl')
- args+=['-cart','../'+name+'.ROM','-romtype','ASCII8','-script',script]
+ args+=['-cart','../'+name+'.ROM','-romtype',os.environ.get('KAW_ROMTYPE','ASCII8'),'-script',script]
  rom_hash=hashlib.sha256((root/(name+'.ROM')).read_bytes()).hexdigest()
  import threading
  parts=[]

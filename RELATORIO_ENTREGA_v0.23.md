@@ -4,9 +4,9 @@ Branch `claude/trusting-dirac-x9z16y` (repositório `mgoulartBR/MSXBasicGames`).
 
 | Item | Valor |
 |---|---|
-| SHA-256 da ROM | `6f9fc07654c6b2f47389cc0a3e7b1f8f5aa7641b57cb2f3599952ea5f46ad414` |
+| SHA-256 da ROM | `049190644811110dda97446c9608e23894d94e00f48b71510ad5c958eb37c50e` |
 | Tamanho | 1 048 576 B (128 segmentos de 8 KB; usados até o 107) |
-| Código fixo | termina em 9ED5 (limite A000: sobram ~300 B) |
+| Código fixo | termina em 9F7F contando a biblioteca e os valores iniciais (limite A000: sobram ~130 B) |
 | RAM | termina em EA44 (limite F380: sobram ~2,3 KB) |
 | Carga inicial | ~33,5 s no openMSX; ~5 s para carregar uma missão |
 | Tag pendente | `git tag v0.13-final 3b6414d && git push origin v0.13-final` (precisa ser feito por você) |
@@ -69,7 +69,7 @@ Detalhes por versão: `KingdomsAtWar_v0.13/CHANGELOG.md`. Roteiro: `PLANO_v1.md`
 
 ## 3. Como foi verificado
 
-- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa, com o ROM final v0.25 (SHA acima): código de saída 0, 73 blocos de resultado; a única falha no log é a do `box011` (teste instável, absorvido pelas repetições).
+- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa, com o ROM final v0.26 (SHA acima): código de saída 0, 76 blocos de resultado, nenhuma falha.
 - Os testes de música usam a máquina `C-BIOS_MSX2+` (traz MSX-Music); os demais, `C-BIOS_MSX2` com `gfx9000`.
 - Gravações de referência do áudio (feitas do emulador): `entrega/trilha_FM_v0.16.mp3` (humanos e efeitos) e `entrega/trilha_FM_insepultos_v0.21.mp3`.
 - **Testes instáveis conhecidos:** `box011` (arrasto rápido do mouse) falha de vez em quando e é repetido até 3 vezes na suíte; cliques de teclado em `ui_hud` e `ui_polish` têm repetição por causa disso.
@@ -79,7 +79,7 @@ Detalhes por versão: `KingdomsAtWar_v0.13/CHANGELOG.md`. Roteiro: `PLANO_v1.md`
 - Regras dos mortos só para o jogador; a IA nunca as usa. Os valores foram calibrados por um modelo de duelo (v0.24: vida dos mortos ≈ 2/3 da humana, custos iguais exceto o escravo), mas **nunca foram jogados para equilibrar**.
 - Não há unidades novas dos mortos (dependem de arte). A IA ainda é abstrata (economia simples, 2 soldados pesados + reforços).
 - Ícones de prédios e unidades foram reduzidos da arte de referência e ficam toscos em 16×16; os ícones não ficam "apagados" quando falta recurso (o custo aparece na dica).
-- **Salvamento por senha (v0.25):** o cartucho ROM não tem memória de salvamento, então progresso e opções (música, efeitos, volume) vão numa senha de 6 caracteres, mostrada nas telas de vitória/derrota e no menu de opções e aplicada em CONTINUAR. O idioma não entra na senha. O menu de opções só existe no título. Salvar em SRAM/flash exigiria hardware e mapper específicos.
+- **Salvamento por senha (v0.25):** o cartucho ROM não tem memória de salvamento, então progresso e opções (música, efeitos, volume) vão numa senha de 6 caracteres, mostrada nas telas de vitória/derrota e no menu de opções e aplicada em CONTINUAR. O idioma não entra na senha. O menu de opções só existe no título. **Salvamento em SRAM (v0.26):** se o cartucho tiver SRAM no mapper ASCII8 (valor de banco 0x80 seleciona a SRAM de 8 KB em A000h), opções, idioma e o progresso de cada campanha são gravados sozinhos e CONTINUAR os carrega; sem SRAM vale a senha. Só foi testado no openMSX (`ASCII8SRAM8`); falta confirmar em hardware.
 - O andamento da música assume 60 quadros/s (tick = quadro da V9990).
 - Revisão dos kanas por um falante nativo continua pendente (glifos desenhados à mão).
 - O castelo da IA, quando ela é humana, ainda é chamado de "fortaleza inimiga".
@@ -110,6 +110,9 @@ Equipamento: MSX2 ou superior com GFX9000 (V9990), cartucho flash ou emulador de
 **D — Entrada**
 14. Mouse e teclado: Tab, B, P, Ctrl+1..5, 1..5 respondem; arrastar uma caixa de seleção; borda da tela rola a câmera; clique nos ícones do rodapé.
 
+**D2 — Salvamento (se o cartucho tiver SRAM)**
+- Mudar uma opção, desligar e ligar: a opção volta. Vencer a missão 1, desligar e ligar: CONTINUAR mostra HUMANOS 2/8. Sem SRAM no cartucho, CONTINUAR pede a senha (verificar também isso).
+
 **E — Jogo**
 15. Jogar a missão 1 de cada lado até o fim (vitória e derrota) e a tela final; conferir que Enter volta ao menu.
 16. Nos mortos: ouro sobe ao derrotar inimigos, soldado ressurge uma vez ("ELE RESSURGIU!"), unidades paradas se curam.
@@ -123,7 +126,7 @@ Equipamento: MSX2 ou superior com GFX9000 (V9990), cartucho flash ou emulador de
 3. **Jogar e equilibrar:** primeira onda, intervalo, ouro, vidas e custos dos mortos.
 4. **Arte:** unidades novas dos mortos, briefing próprio (se quiser substituir o derivado), ícones melhores.
 5. **Revisão por falante nativo** dos kanas e dos textos novos.
-6. **Opcionais:** salvamento em SRAM/flash (hoje só por senha); música por missão; mais objetivos (escolta, capturar ponto).
+6. **Opcionais:** música por missão; mais objetivos (escolta, capturar ponto).
 
 ## 7. Como reconstruir e testar
 

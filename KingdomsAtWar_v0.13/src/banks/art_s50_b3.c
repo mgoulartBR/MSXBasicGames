@@ -16,17 +16,19 @@ extern u8 kbrow[9];
 #define PW_K 0x1D3A5B79UL
 #define PW_KI 0x16A61EC9UL
 static const c8 pw_alpha[]="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-static u32 pw_mix(u8 w) {u32 m=(u32)w*0x9E3779B1UL+0x7F4A7C15UL;m^=m>>13;m*=0x85EBCA6BUL;m^=m>>16;return m&0x3FFFFFUL;}
+/* 32-bit product by shift-and-add: the library __mullong would sit in the fixed area (_HOME) and was pushed past A000h */
+static u32 mul32(u32 a,u32 b) {u32 r=0;while(b) {if(b&1)r+=a;a<<=1;b>>=1;}return r;}
+static u32 pw_mix(u8 w) {u32 m=mul32((u32)w,0x9E3779B1UL)+0x7F4A7C15UL;m^=m>>13;m=mul32(m,0x85EBCA6BUL);m^=m>>16;return m&0x3FFFFFUL;}
 static void pw_make(c8* o,u8 sd,u8 mis) {
  u8 w=(u8)((sd<<7)|((mis&7)<<4)|(opt_music<<3)|(opt_sfx<<2)|(opt_vol-1)),i;
- u32 p=((((u32)w<<22)|pw_mix(w))*PW_K)&0x3FFFFFFFUL;
+ u32 p=mul32(((u32)w<<22)|pw_mix(w),PW_K)&0x3FFFFFFFUL;
  for(i=0;i<6;++i) {o[5-i]=pw_alpha[p&31];p>>=5;}
  o[6]=0;
 }
 static u8 pw_parse(const c8* t) {
  u32 p=0,v;u8 i,j,w;
  for(i=0;i<6;++i) {for(j=0;j<32 && pw_alpha[j]!=t[i];++j){} if(j==32)return 0;p=(p<<5)|j;}
- v=(p*PW_KI)&0x3FFFFFFFUL;w=(u8)(v>>22);
+ v=mul32(p,PW_KI)&0x3FFFFFFFUL;w=(u8)(v>>22);
  if((v&0x3FFFFFUL)!=pw_mix(w))return 0;
  side=w>>7;mission_n=(w>>4)&7;opt_music=(w>>3)&1;opt_sfx=(w>>2)&1;opt_vol=(u8)((w&3)+1);
  return 1;
@@ -75,6 +77,39 @@ static u8 pw_enter(void) {
   pw_draw(buf,n,bad);
  }
 }
+/* 1 if a write/read test at the end of the SRAM works (and then restores the old contents). */
+u8 sram_probe(void) __banked {
+ u8 a,b,t[2],keep[2];
+ sram_io(0,0x1FF0,keep,2);
+ t[0]=0xA5;t[1]=0x5A;sram_io(1,0x1FF0,t,2);sram_io(0,0x1FF0,t,2);a=(t[0]==0xA5 && t[1]==0x5A);
+ t[0]=0x5A;t[1]=0xA5;sram_io(1,0x1FF0,t,2);sram_io(0,0x1FF0,t,2);b=(t[0]==0x5A && t[1]==0xA5);
+ if(a&&b)sram_io(1,0x1FF0,keep,2);
+ return a&&b;
+}
+/* ---- Cartridge SRAM save (when the mapper has one, see sram_probe): options and the next mission of each campaign. 8 bytes at 0 and a copy at 16:
+ * 'K','W',version,options (music, effects, volume-1, language), progress humans, progress Unburied, checksum. ---- */
+static u8 sv_chk(const u8* b) {return (u8)(b[0]+b[1]+b[2]+b[3]+b[4]+b[5]+0x5A);}
+void save_write(void) __banked {
+ u8 b[8];
+ if(!sram_ok)return;
+ b[0]='K';b[1]='W';b[2]=1;b[3]=(u8)(opt_music|(opt_sfx<<1)|((opt_vol-1)<<2)|(lang<<4));b[4]=sv_prog[0];b[5]=sv_prog[1];b[6]=sv_chk(b);b[7]=0;
+ sram_io(1,0,b,8);sram_io(1,16,b,8);sv_have=1;
+}
+void save_boot(void) __banked {
+ u8 b[8],c;
+ if(!sram_ok)return;
+ for(c=0;c<2;++c) {
+  sram_io(0,c?16:0,b,8);
+  if(b[0]=='K' && b[1]=='W' && b[2]==1 && b[6]==sv_chk(b) && b[4]<8 && b[5]<8) {
+   opt_music=b[3]&1;opt_sfx=(b[3]>>1)&1;opt_vol=(u8)(((b[3]>>2)&3)+1);lang=(b[3]>>4)&3;sv_prog[0]=b[4];sv_prog[1]=b[5];sv_have=1;return;
+  }
+ }
+}
+void save_progress(void) __banked {
+ u8 m=mission_n>7?7:mission_n;
+ if(m>sv_prog[side])sv_prog[side]=m;
+ save_write();
+}
 /* Option lines are built from label + value; without an MSX-MUSIC chip only a notice and "back" are offered. */
 static void opt_line(c8* o,u8 i) {
  const c8* l;u8 k=0;
@@ -96,6 +131,10 @@ static void draw_items(u8 state,u8 n,u8 sel) {
   video_text(72,ITEM_Y+i*8,i==sel?"*":" ");
   if(state==3) {opt_line(line,i);video_text(88,ITEM_Y+i*8,line);}
   else if(state==4)video_text(88,ITEM_Y+i*8,tr(i?TXT_CAMP_UNDEAD:TXT_CAMP_HUMANS));
+  else if(state==5) { /* saved games: each campaign with its next mission, or the password entry */
+   if(i==2)video_text(88,ITEM_Y+i*8,tr(TXT_PW_LABEL));
+   else {c8 ln[24];u8 k=0;const c8* l=tr(i?TXT_CAMP_UNDEAD:TXT_CAMP_HUMANS);while(*l && k<14)ln[k++]=*l++;ln[k++]=' ';ln[k++]=(c8)('1'+sv_prog[i]);ln[k++]='/';ln[k++]='8';ln[k]=0;video_text(88,ITEM_Y+i*8,ln);}
+  }
   else video_text(88,ITEM_Y+i*8,tr(state==1?(i==0?TXT_NEW_GAME:i==1?TXT_MENU_CONTINUE:i==2?TXT_OPTIONS:TXT_LANGUAGE):(u8)(TXT_LANG_PT+i)));
  }
 }
@@ -111,6 +150,7 @@ static void opt_change(u8 item,i8 dir) { /* dir: +1/-1 from the arrows, 0 = acti
   if(dir>=0)opt_vol=opt_vol>=4?1:opt_vol+1;else opt_vol=opt_vol<=1?4:opt_vol-1;
   sound_changed(1);sfx_play(SFX_CLICK);
  }
+ save_write();
 }
 void menu_run(void) __banked {
  u8 state=0,sel=0,prev=0,dirty=1,n;
@@ -123,6 +163,7 @@ void menu_run(void) __banked {
    else if(state==1)draw_items(1,4,sel);
    else if(state==3)draw_items(3,4,sel);
    else if(state==4)draw_items(4,2,sel);
+   else if(state==5)draw_items(5,3,sel);
    else draw_items(2,LANGS,sel);
    dirty=0;
   }
@@ -138,7 +179,7 @@ void menu_run(void) __banked {
    if((edge&4)||click){state=1;sel=0;dirty=1;}
    continue;
   }
-  n=(state==1)?4:(state==3)?4:(state==4)?2:LANGS;
+  n=(state==1)?4:(state==3)?4:(state==4)?2:(state==5)?3:LANGS;
   if(edge&1){sel=sel?sel-1:n-1;dirty=1;}
   if(edge&2){sel=(sel+1>=n)?0:sel+1;dirty=1;}
   if(moved && mouse_y>=ITEM_Y && mouse_y<ITEM_Y+n*8) {u8 h=(u8)((mouse_y-ITEM_Y)>>3);if(h!=sel){sel=h;dirty=1;}}
@@ -146,18 +187,21 @@ void menu_run(void) __banked {
   if((edge&4)||(click && mouse_y>=ITEM_Y && mouse_y<ITEM_Y+n*8)) {
    if(state==1) {
     if(sel==0){state=4;sel=side;}
-    else if(sel==1) {if(pw_enter())return;sel=1;}
+    else if(sel==1) {if(sram_ok && sv_have){state=5;sel=0;} else {if(pw_enter()){save_write();return;}sel=1;}}
     else if(sel==2){state=3;sel=0;}
     else {state=2;sel=lang;}
     dirty=1;
+   } else if(state==5) {
+    if(sel<2){side=sel;mission_n=sv_prog[sel];return;}
+    if(pw_enter()){save_write();return;}
    } else if(state==4) {side=sel;return;
    } else if(state==3) {
     if(sel==3){state=1;sel=1;}
     else opt_change(sel,0);
     dirty=1;
-   } else {lang=sel;state=1;sel=3;dirty=1;}
+   } else {lang=sel;save_write();state=1;sel=3;dirty=1;}
   }
-  if((edge&8) && state>=2){sel=(state==4)?0:(state==3)?2:3;state=1;dirty=1;}
+  if((edge&8) && state>=2){sel=(state==4)?0:(state==5)?1:(state==3)?2:3;state=1;dirty=1;}
  }
 }
 /* Victory / defeat screen: the picture of the side being played (side 0 humans, 1 the Unburied), a headline and the next step.

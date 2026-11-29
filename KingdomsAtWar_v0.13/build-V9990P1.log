@@ -25,7 +25,7 @@ Creating crt0 config file...
 [94mCompiling /home/user/aoineko-fr/msxgl/engine/src/crt0/crt0_rom_mapper.asm using SDASZ80 ASM compiler...[0m
 [92mSuccess[0m
 [94mCompiling ./main.c using SDCC C compiler...[0m
-In file included from ./main.c:237:
+In file included from ./main.c:238:
 ./video.h:274:10: warning: missing terminating ' character
   274 |  ex af,af'
       |          ^
@@ -323,7 +323,7 @@ published under GNU General Public License (GPL)
 MSXhex 1.0.0 - Convert an Intel HEX file to binary
  Start=00004000h Size=00100000h Bank=00002000h Pad=FFh
 Saving /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/KAW9990P1.rom...
- Seg[0000]: Lower=4000h Higher=9FC1h Size=24514 (Holes=0)
+ Seg[0000]: Lower=4000h Higher=9F7Eh Size=24447 (Holes=0)
  Seg[0004]: Lower=A000h Higher=BEF6h Size=7927 (Holes=0)
  Seg[0005]: Lower=A000h Higher=BF45h Size=8006 (Holes=0)
  Seg[0006]: Lower=A000h Higher=BEB3h Size=7860 (Holes=0)
@@ -351,7 +351,7 @@ Saving /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/KAW9990P1.rom...
  Seg[0029]: Lower=A000h Higher=BC61h Size=7266 (Holes=0)
  Seg[0030]: Lower=A000h Higher=B4DFh Size=5344 (Holes=0)
  Seg[0031]: Lower=A000h Higher=BFF3h Size=8180 (Holes=0)
- Seg[0050]: Lower=A000h Higher=AFCBh Size=4044 (Holes=0)
+ Seg[0050]: Lower=A000h Higher=B3ABh Size=5036 (Holes=0)
  Seg[0051]: Lower=A000h Higher=B3CFh Size=5072 (Holes=0)
  Seg[0052]: Lower=A000h Higher=A4D3h Size=1236 (Holes=0)
  Seg[0053]: Lower=A000h Higher=A49Dh Size=1182 (Holes=0)
@@ -402,7 +402,7 @@ Saving /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/KAW9990P1.rom...
  Seg[0105]: Lower=A000h Higher=AE8Ch Size=3725 (Holes=0)
  Seg[0106]: Lower=A000h Higher=B372h Size=4979 (Holes=0)
  Seg[0107]: Lower=A000h Higher=B8B2h Size=6323 (Holes=0)
- Total size: 391070
+ Total size: 391995
 [92mSuccess[0m
 
 ┌───────────────────────────────────────────────────────────────────────────┐

@@ -76,4 +76,15 @@ void sfx_play(u8 id) {
  sfx_cur=id;sx.on=0;sx.delay=0;sx.bank=SFX_BANK;sx.ptr=sfx_ptr[id];sx.on=1;
  __asm ei __endasm;
 }
+/* Cartridge SRAM (ASCII8 mapper with SRAM, e.g. ASCII8SRAM8): writing 0x80 to the bank-3 register maps the 8 KB SRAM at A000h. The code
+ * runs below A000h, so the window can be switched; the previous bank is restored (g_Bank3Segment) with interrupts off. */
+u8 sram_ok;
+void sram_io(u8 wr,u16 off,u8* buf,u8 n) {
+ u8 old=g_Bank3Segment,i;volatile u8* p=(volatile u8*)(0xA000u+off);
+ __asm di __endasm;
+ *(volatile u8*)0x7800=0x80;
+ if(wr){for(i=0;i<n;++i)p[i]=buf[i];} else {for(i=0;i<n;++i)buf[i]=p[i];}
+ *(volatile u8*)0x7800=old;
+ __asm ei __endasm;
+}
 #endif

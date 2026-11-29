@@ -91,6 +91,7 @@ u8 hud_markers[2][2],hud_progress[2][2],hud_act_mode[2],hud_icon_cache[2][9],hov
 const u8 site_tiles[]={1,4,5,8};
 const u8 hp_u[]={28,31,30,21,47,88,31}; /* the Unburied: frailer light units, heavier ram (src/factions.h) */
 const u8 recruit_wood_u[]={0,8,8,8,16,24},recruit_gold_u[]={6,8,8,12,24,16};
+u8 sv_prog[2],sv_have; /* saved progress per side (next mission), a valid save exists */
 u8 revived; /* bit i: the player's unit i already rose once */
 const u8 build_wood[]={0,16,24,24,24,32,24,40};
 const u8 build_gold[]={0,0,16,8,16,24,8,24};
@@ -395,7 +396,7 @@ void main(void) {
  __endasm;
  g_Bank3Segment=3; /* crt0 leaves the variable at 0 while segment 3 is mapped; asset_read restores it */
  v9990_check();
- ms.on=sx.on=0;music_cur=255;opt_music=opt_sfx=1;opt_vol=4;fm_found=fm_ok=music_detect();ui_note_t=0;hover_slot=255;
+ ms.on=sx.on=0;music_cur=255;opt_music=opt_sfx=1;opt_vol=4;fm_found=fm_ok=music_detect();sram_ok=sram_probe();sv_prog[0]=sv_prog[1]=sv_have=0;save_boot();ui_note_t=0;hover_slot=255;
  map_w=map_h=32;nav_x0=nav_y0=0;lang=0;menu_auto=0;side=0;end_t0=0;mission_n=0;enemy_kills=0;left_seen=0;drag_down=drag_moved=0;
  raw_command_down=raw_command_latched=0;
  raw_down=raw_latched=0;raw_tick=65535;raw_dx=raw_dy=0;
@@ -440,7 +441,7 @@ void main(void) {
    if(sprites_dirty) {video_sprites();sprites_dirty=0;}
    hud();minimap_tick();
   }
-  if(res==1)++mission_n;
+  if(res==1){++mission_n;save_progress();}
   else if(res==3){mission_n=0;end_show(SCR_TITLE);menu_run();}
  }}
 }
