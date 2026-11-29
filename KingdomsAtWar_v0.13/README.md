@@ -156,7 +156,7 @@ Em NOVO JOGO escolha **Humanos** ou **Insepultos**: cada lado tem 8 missões nos
 
 Além de destruir a fortaleza, sobreviver, derrotar inimigos, juntar ouro e construir, há dois objetivos novos, sempre sinalizados por uma **bandeira** no mapa (e um ponto amarelo no minimapa):
 
-- **Segurar a bandeira** (humanos missão 3, Insepultos missão 2): mantenha uma unidade a até 2 células da bandeira, sem inimigos a menos de 4 células, por 50 s. Se não houver ninguém seu lá, o contador recua 1 s por segundo. O progresso aparece na barra fina do rodapé.
+- **Segurar a bandeira** (humanos missão 3, Insepultos missão 2): mantenha uma unidade a até 2 células da bandeira, sem inimigos a menos de 4 células, por 300 s. Se não houver ninguém seu lá, o contador recua 1 s por segundo. O progresso aparece na barra fina do rodapé.
 - **Escolta** (missão 7 dos dois lados): o **segundo camponês/escravo** (unidade 1) tem de chegar até 1 célula da bandeira, que fica perto do portão inimigo. Se ele morrer, a missão falha.
 
 ## Salvar progresso e opções (senha)
