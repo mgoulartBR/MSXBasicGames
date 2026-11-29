@@ -38,7 +38,7 @@ proc ob_case {} {
    delay 3;puts stderr "INFO escort prog=[b obj_prog]"
    ck escort_progress {[b obj_prog]>0 && [b game_over]==0}
    place 1 [expr {[b poi_ex]-1}] [b poi_ey]
-   await {[b game_over]==1} 10
+   await {[b game_over]==1} 90
    ck escort_won {[b game_over]==1}
   }
   puts stderr "RESULT failures=$::failures";exit

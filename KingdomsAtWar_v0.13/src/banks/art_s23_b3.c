@@ -8,6 +8,7 @@ static const u8 ord_type[8]={2,3,1,6,5,7,1,6};
 static const i8 ord_dx[8]={4,-3,-3,5,4,-3,-3,5},ord_dy[8]={-3,-8,-3,-8,1,-12,1,-12};
 /* Balance knobs (see CHANGELOG): first wave, gap between launches, training times, gold income, wave table. */
 /* The mission (mis) sets the first wave, the wave gap and whether the two light reinforcements (actors 10 and 11) join. */
+#define ESC_HOLD 60
 #define AI_TRAIN_LIGHT 15
 #define AI_TRAIN_HEAVY 25
 static const u8 wave_kind[12]={2,3, 4,1, 4,3, 4,4, 5,4, 4,4};
@@ -139,8 +140,9 @@ void end_check(void) __banked {
     if(!unit_hp[1]){game_over=2;break;}
     dx=units[1].x>poi_ex?units[1].x-poi_ex:poi_ex-units[1].x;dy=units[1].y>poi_ey?units[1].y-poi_ey:poi_ey-units[1].y;d=dx+dy;
     if(!esc_d0)esc_d0=d?d:1;
-    p=d>=esc_d0?0:(u8)((u16)(esc_d0-d)*100/esc_d0);if(p!=obj_prog){obj_prog=p;hud_dirty=3;}
-    if(d<=1)game_over=1;
+    if(d<=1){if(cap_t<ESC_HOLD)++cap_t;} else if(cap_t)--cap_t; /* arrived: the messenger must hold the spot ESC_HOLD s */
+    p=cap_t?(u8)((u16)cap_t*100/ESC_HOLD):d>=esc_d0?0:(u8)((u16)(esc_d0-d)*100/esc_d0);if(p!=obj_prog){obj_prog=p;hud_dirty=3;}
+    if(cap_t>=ESC_HOLD)game_over=1;
     break; }
   }
   if(!game_over && mis.limit && mis.obj!=OBJ_SURVIVE && game_seconds>=(u16)mis.limit*60)game_over=2;
