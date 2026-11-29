@@ -391,3 +391,13 @@ FREE mostra 0/4 porque os quatro lugares disponíveis no motor atual estão ocup
 - Escolta: primeira onda aos 60 s, intervalo 30 s. O bot (que marcha sem lutar) perde o mensageiro aos 80-145 s, a 91% do trajeto; o jogador deve escoltar de perto.
 - Textos de briefing/meta atualizados (300 segundos) nos 4 idiomas. Testes `objectives.tcl` passam.
 - Os tempos do bot sao um piso: um jogador real leva mais (ver conversa sobre ritmo do Warcraft 2).
+
+## v0.31 - missoes mais longas
+- Motivo: a economia do jogo e rapida (30 passos/s; treino 3-6 s, construcao 6-8 s, coleta de 8 em ~3 s), entao varias metas fechavam em 2-5 min. Faixa-alvo: 5-10 min no minimo.
+- **Ouro:** meta 500 -> 1200 (humanos e mortos). **Construir (missao 1):** 3 quarteis/criptas em vez de 1. **Destruir base:** ondas a cada 30 s (missao 5) e 25 s (missao 8), antes 50 s e 40 s.
+- **Escolta:** destino a 90% do caminho (97% caia no ponto de nascimento inimigo e o mensageiro morria); o mensageiro (unidade 1) anda a taxa 3 contra 8 dos soldados; ao chegar precisa **segurar a bandeira 60 s** (contador recua se sair; `ESC_HOLD`). Ondas: primeira aos 60 s, depois a cada 30 s. Caminhada medida ~3 min com o bot, mais os 60 s.
+- **Captura:** segurar 300 s; ondas aos 60 s e a cada 25 s.
+- Banco 31: `ESC_RATE` virou funcao (a macro estourava o banco em 17 bytes).
+- Testes: `objectives.tcl` escolta desliga a IA durante a espera e confere o progresso durante a posse.
+- Aviso de metodo: o build leva mais de 10 min e o log de progresso fica em `build-V9990P1.log` (o `build.sh` so imprime no final). Tarefas em segundo plano morrem aos 30 min: usar `timeout` de 2 h.
+- **Nao medido:** tempos reais das missoes de ouro, construir e destruir base (so estimativa; o jogador automatico nao joga a economia). Confirmar jogando.
