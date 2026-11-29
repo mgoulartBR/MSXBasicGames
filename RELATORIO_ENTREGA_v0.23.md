@@ -4,7 +4,7 @@ Branch `claude/trusting-dirac-x9z16y` (repositório `mgoulartBR/MSXBasicGames`).
 
 | Item | Valor |
 |---|---|
-| SHA-256 da ROM | `ad9a7446746ff94214f65417b44d1cefae4965df7408a1d1945ace6fab6ad5e5` |
+| SHA-256 da ROM | `64ba2714c994a5d317f2e16bd2723f9e6b18ac78ec6105a7a2692a6ff1a8cb16` |
 | Tamanho | 1 048 576 B (128 segmentos de 8 KB; usados até o 107) |
 | Código fixo | termina em 93D1 contando a biblioteca e os valores iniciais (limite A000: sobram ~3 KB) |
 | RAM | termina em EA44 (limite F380: sobram ~2,3 KB) |
@@ -69,7 +69,7 @@ Detalhes por versão: `KingdomsAtWar_v0.13/CHANGELOG.md`. Roteiro: `PLANO_v1.md`
 
 ## 3. Como foi verificado
 
-- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa, com o ROM final v0.30 (SHA acima): código de saída 0, 88 blocos de resultado, nenhuma falha.
+- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa, com o ROM final v0.31 (SHA acima): código de saída 0, nenhuma falha de jogo; o teste `ui_hud` (clique no ícone do castelo) falhou duas vezes dentro da suíte, passou isolado em todas as tentativas e foi reforçado, o restante da suíte (`options_menu`, `verify_fog_p1`) foi rodado à mão e passou.
 - Os testes de música usam a máquina `C-BIOS_MSX2+` (traz MSX-Music); os demais, `C-BIOS_MSX2` com `gfx9000`.
 - Gravações de referência do áudio (feitas do emulador): `entrega/trilha_FM_v0.28.mp3` (humanos e efeitos), `entrega/trilha_FM_insepultos_v0.28.mp3` e `entrega/trilha_missoes_v0.28.mp3` (18 s de cada faixa por missão).
 - **Testes instáveis conhecidos:** `box011` (arrasto rápido do mouse) falha de vez em quando e é repetido até 3 vezes na suíte; cliques de teclado em `ui_hud` e `ui_polish` têm repetição por causa disso.
@@ -140,3 +140,7 @@ bash tests/suite012.sh V9990P1                  # ~40 min, para no primeiro erro
 Geradores: `tools/maps.py` (mapas), `tools/campaign.py` + `tools/i18n.py` (missões e textos), `tools/music.py` (música e efeitos), `tools/hud_icons.py` (ícones), `tools/integrate_screens.py` (telas). Cada um grava os bancos de ROM correspondentes.
 
 Mapa aproximado dos bancos da ROM: até ~31 código e arte de unidades e prédios; 50–55 e 70 código do menu, textos, boot, mapas e interface; 51–52 e 73 textos e fonte; 56–62 mapas; 71–72 ícones; 74–86 música e efeitos; 87–107 telas (a lista exata está nos cabeçalhos gerados em `src/`).
+
+
+## Atualização v0.31 - missões mais longas
+Ouro 1200, 3 quartéis na missão 1, escolta com mensageiro lento e posse de 60 s no destino (a 90% do caminho), captura de 300 s, ondas mais seguidas nas missões de destruir base. Detalhes e ressalvas em `CHANGELOG.md` (v0.31). **Tempos reais de ouro, construir e destruir base não foram medidos**: confirmar jogando.

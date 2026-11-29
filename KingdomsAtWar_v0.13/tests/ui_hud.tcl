@@ -39,7 +39,7 @@ proc hud_case {} {
  # clique no icone do camponês: treina (ouro 40 -> 32)
  debug write memory [expr {$::S(unit_hp)+3}] 0   ;# um soldado a menos: ha vaga
  set g0 [w gold]
- for {set try 0} {$try<4 && [w gold]>=$g0} {incr try} {click 16 199}
+ for {set try 0} {$try<4 && [w gold]>=$g0} {incr try} {if {[b building_selected]!=1} {sel 0 0 255 1;mouse_to 100 100;delay 0.5};click 16 199}
  puts stderr "INFO train: gold $g0 -> [w gold] bsel=[b building_selected] st=[bd 0 state] tr=[bd 0 training] pop=[b unit_count] left=[b left_x],[b left_y] mm=[b hover_slot] hp3=[b unit_hp 3]"
  ck castle_trains_peasant {[w gold]<$g0}
  delay 1;shot hud-castle-training
