@@ -19,7 +19,7 @@ proc ui_case {} {
  debug write memory $::S(mouse_y) 134
  delay 0.3
  set cx0 [w cam_x]
- for {set try 0} {$try<4 && [w cam_x]==$cx0} {incr try} {keymatrixdown 5 128;delay 0.3;keymatrixup 5 128;delay 0.8}
+ for {set try 0} {$try<4 && [w cam_x]==$cx0} {incr try} {debug write memory $::S(mouse_x) 231;debug write memory $::S(mouse_y) 134;delay 0.3;keymatrixdown 5 128;delay 0.3;keymatrixup 5 128;delay 0.8}   ;# o poke refeito a cada tentativa: input() pode sobrescrever a posicao entre a leitura e a escrita
  puts stderr "INFO cam after click [w cam_x],[w cam_y]"
  ck minimap_click_moves_camera {abs([w cam_x]-360)<=24 && abs([w cam_y]-440)<=24}
  delay 1

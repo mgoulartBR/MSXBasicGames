@@ -19,25 +19,37 @@ def chord_names(root,prog):
 def chord_pcs(name):
     r,iv=M.chord(name);return {(r+i)%12 for i in iv}
 def melody(rnd,names,root,scale,calm,rest_p):
-    pool=[];base=12*(5+1)+root-12*(1 if root>=6 else 0)     # oitava 5 (ajustada para ficar em faixa confortavel)
-    for o in (0,12,24):pool+= [base+o+s for s in scale]
-    pool.sort()
-    idx=len(scale)+2;ev=[];t=0;motifs=[rnd.choice(RHYTHMS) for _ in range(3)]
+    """Melodia em quatro frases de 4 compassos (A A' B A''): a frase A define motivo ritmico e contorno; as demais reaproveitam o contorno com pequenas
+    trocas; tempos fortes caem em notas do acorde; registro entre MIDI 62 e 84; sem repeticao de nota seguida; ultima nota = tonica."""
+    pool=[n for n in range(55,91) if (n-root)%12 in scale]
+    lo=min(i for i,n in enumerate(pool) if n>=62);hi=max(i for i,n in enumerate(pool) if n<=84)
+    idx=min(range(len(pool)),key=lambda i:abs(pool[i]-71));ev=[];t=0
+    rh_a=rnd.choice(RHYTHMS);rh_b=rnd.choice(RHYTHMS);rhythms=[rh_a,rh_a,rh_b,[2,1,1]]
+    contour={}                         # (compasso na frase, k) -> passo; reaproveitado nas frases seguintes
     for b,name in enumerate(names):
-        pcs=chord_pcs(name);phrase=b%4
-        rh=motifs[0] if phrase==0 else (motifs[0] if phrase==1 else motifs[1]) if phrase==2 else [2,1,1]
+        pcs=chord_pcs(name);ph,bar=divmod(b,4)
+        rh=rhythms[bar]
         if b==len(names)-1:rh=[4]
-        beat=0
+        beat=0.0
         for k,d in enumerate(rh):
-            tones=[i for i,n in enumerate(pool) if n%12 in pcs]
-            step=rnd.choice([-2,-1,-1,0,1,1,2]);cand=max(2,min(len(pool)-3,idx+step))
-            if k==0 or beat==int(beat) and rnd.random()<.6:
-                cand=min(tones,key=lambda i:(abs(i-cand),abs(i-idx)))
-                # no ultimo compasso, termina na tonica
-                if b==len(names)-1:cand=min([i for i,n in enumerate(pool) if n%12==root%12],key=lambda i:abs(i-idx))
+            key=(bar,k)
+            if ph==0 or key not in contour or rnd.random()<0.25:
+                bias=(1 if bar<2 else 0) if bar!=3 else -1
+                st=rnd.choice([-2,-1,-1,1,1,2]+[bias]*2 if bias else [-2,-1,-1,1,1,2])
+                contour[key]=st
+            st=contour[key]
+            cand=max(lo,min(hi,idx+st))
+            if cand==idx:cand=max(lo,min(hi,idx+rnd.choice([-1,1])))
+            strong=(k==0) or (beat==int(beat) and d>=1)
+            tones=[i for i,n in enumerate(pool) if n%12 in pcs and lo<=i<=hi]
+            if strong:
+                ex=[i for i in tones if i!=idx] or tones          # tempo forte: nota do acorde, diferente da anterior
+                cand=min(ex,key=lambda i:(abs(i-cand),abs(i-idx)))
+            if b==len(names)-1:cand=min([i for i in range(lo,hi+1) if pool[i]%12==root%12],key=lambda i:abs(i-idx))
             u=int(d*48)
-            if not(k==0) and rnd.random()<rest_p and b!=len(names)-1:t+=u
-            else:ev.append((t,u,pool[cand]));idx=cand;t+=u
+            if k>0 and rnd.random()<rest_p and b!=len(names)-1:t+=u
+            else:
+                ev.append((t,u,pool[cand]));idx=cand;t+=u
             beat+=d
     return ev
 def build(side,mission,battle,P):
@@ -46,8 +58,8 @@ def build(side,mission,battle,P):
     root=c['root'];names=chord_names(root,PROGS[c['prog']])
     s=M.Song(('u' if side else 'h')+('b' if battle else 'c')+str(mission),c['bpm'])
     patt='drive' if battle else 'slow'
-    total=M.accompaniment(s,names,2,3,4,pattern=patt,bass_inst=c.get('bass',14),arp_inst=c['arp'],arp_vol=7 if battle else 6,
-                          bass_vol=12 if battle else 10,pad_inst=c['pad'],pad_vol=7 if battle else 5)
+    total=M.accompaniment(s,names,2,3,4,pattern=patt,bass_inst=c.get('bass',14),arp_inst=c['arp'],arp_vol=7 if battle else 7,
+                          bass_vol=12 if battle else 12,pad_inst=c['pad'],pad_vol=7 if battle else 6)
     ev=melody(rnd,names,root,SCALES[c['scale']],not battle,0.04 if battle else 0.12)
     s.melodic(0,c['lead'],13 if battle else 11,ev,0.85 if battle else 0.92)
     # contramelodia em terceiras sustentadas na segunda metade

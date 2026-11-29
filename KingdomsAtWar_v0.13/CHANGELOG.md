@@ -361,3 +361,12 @@ FREE mostra 0/4 porque os quatro lugares disponíveis no motor atual estão ocup
 - `music_play` virou funcao em banco (`art_s118_b3.c`, com as tabelas `song_bank`/`song_ptr`): o codigo fixo nao comportava as tabelas maiores. A repeticao volta sempre ao inicio da musica (tabelas de loop removidas); varias musicas por banco (108..117) com continuacao `0xFD`. Tabelas de efeitos em `sfx_data.h`. Codigo fixo termina em 9F05.
 - Trocar de missao troca a faixa (`music_real`). Teste `music_missions.tcl` (lado 0 e 1, 4 missoes cada) e `undead_campaign` ajustado. Amostra de 18 s de cada faixa: `entrega/trilha_missoes_v0.27.mp3` (humanos m1..m8 calma/batalha, depois insepultos).
 - Limite: composicao automatica, nunca ouvida por uma pessoa; algumas faixas podem soar repetitivas ou dissonantes: o ajuste e por semente/parametros em `music_missions.py`.
+
+## v0.28 - ajustes das musicas (medidos)
+- Sem poder ouvir, os ajustes seguiram medidas objetivas nas 44 faixas (`tools/music.py`, `tools/music_missions.py`) e nas gravacoes do emulador:
+  - **Registro:** a melodia das faixas por missao ficava aguda demais (media ~MIDI 80..100, ate G7); agora fica entre MIDI 62 e 84 (media 74). Uma passagem da batalha dos mortos estava uma oitava alta (ate B6) e foi corrigida.
+  - **Repeticao e forma:** notas repetidas em sequencia caiam de 28..47% para no maximo 2 por faixa; a melodia passou a ser feita de quatro frases (A A' B A'') que reaproveitam o contorno, com tempos fortes em notas do acorde (diferentes da anterior), ao menos 7 notas distintas e cadencia na tonica.
+  - **Volume:** nas gravacoes, o RMS das calmas por missao ficou em 510..620 e o das batalhas em 925..1090 (diferenca entre missoes pequena); as calmas "gerais" (calma, calma dos mortos) estavam abaixo (356..420) e subiram de baixo/arpejo/pad. Sem silencios longos e sem saturacao.
+  - Dissonancia entre melodia e acompanhamento (intervalos de 2a menor, 7a maior e trítono simultaneos) ja era baixa (0..10%).
+- Amostras: `entrega/trilha_FM_v0.28.mp3`, `trilha_FM_insepultos_v0.28.mp3`, `trilha_missoes_v0.28.mp3` (substituem as anteriores).
+- Limite: continua sem avaliacao por ouvido; timbre e gosto so se ajustam com o seu retorno (qual faixa, o que incomoda).

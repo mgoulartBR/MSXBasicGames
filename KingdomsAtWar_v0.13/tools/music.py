@@ -206,7 +206,7 @@ def song_title():
 def song_calm():
     s=Song('calm',84)
     ch=['Am','F','C','G','Am','F','Dm','E','Am','F','C','G','F','C','Dm','E']
-    total=accompaniment(s,ch,2,3,4,pattern='slow',arp_inst=3,arp_vol=7,bass_vol=9,pad_inst=4,pad_vol=5,arp_oct=3)
+    total=accompaniment(s,ch,2,3,4,pattern='slow',arp_inst=3,arp_vol=8,bass_vol=11,pad_inst=4,pad_vol=6,arp_oct=3)
     mel=['o5 e2 c4 d4','o5 c2 a4 c4','o5 e2 g4 e4','o5 d2. r4','o5 c2 e4 a4','o5 a2 f4 a4','o5 f2 d4 f4','o5 g+2. r4',
          'o5 e4 a4 e4 c4','o5 c4 a4 f4 a4','o5 e4 g4 c4 e4','o5 d4 g4 b2','o5 a2 f4 c4','o5 g2 e4 c4','o5 f2 d4 e4','o5 e2. r4']
     s.mml(0,4,11,melody(mel),0.92)
@@ -267,7 +267,7 @@ def song_ucalm():
     s=Song('ucalm',60)
     ch=['Em','Em','C','D','Em','Em','Am','B','Em','C','Am','B','Em','D','C','Em']
     chord_b={'B':None}
-    total=accompaniment(s,[c if c!='B' else 'B' for c in ch],2,3,4,pattern='slow',bass_inst=14,arp_inst=2,arp_vol=6,pad_inst=8,pad_vol=4,bass_vol=10,arp_oct=3)
+    total=accompaniment(s,[c if c!='B' else 'B' for c in ch],2,3,4,pattern='slow',bass_inst=14,arp_inst=2,arp_vol=7,pad_inst=8,pad_vol=5,bass_vol=12,arp_oct=3)
     mel=['o5 e2 g4 f+4','o5 e2. r4','o5 g2 e4 c4','o5 f+2 a4 d4','o5 e2 b4 g4','o5 e2 d+4 e4','o5 c2 e4 a4','o5 g+2 f+4 d+4',
          'o5 e4 g4 b4 g4','o5 e4 c4 e4 g4','o5 a2 e4 c4','o5 d+4 f+4 b2','o5 g2 e4 g4','o5 f+2 d4 f+4','o5 e2 c4 e4','o5 e1']
     s.mml(0,4,10,melody(mel),0.92)
@@ -279,7 +279,7 @@ def song_ubattle():
     total=accompaniment(s,ch,2,3,4,pattern='drive',arp_inst=15,arp_vol=7,bass_vol=12,pad_inst=9,pad_vol=7)
     mel=['o5 e4 e8 e8 f4 e4','o5 e4 b4 e2','o5 f4 f8 f8 a4 g4','o5 e4 d4 b2',
          'o5 e4 g4 b4 e4','o5 d4 f4 a4 f4','o5 f4 a4 c4 a4','o5 g+4 b4 e2',
-         'o5 a4 a8 a8 c4 e4','o6 c4 b4 a2','o5 f4 f8 a8 o6 c2','o5 g+4 b4 e4 g+4',
+         'o5 a4 a8 a8 c4 e4','o6 c4 o5 b4 a2','o5 f4 f8 a8 o6 c2','o5 g+4 b4 e4 g+4',
          'o5 a4 e4 c4 e4','o5 f4 d4 a4 f4','o5 g+4 b4 e4 g+4','o5 e2 b2']
     s.mml(0,6,13,melody(mel),0.85)
     s.mml(1,7,8,' '.join(['r1']*4+['o4 e2 g2','o4 f2 a2','o4 f2 a2','o4 e2 g+2','o4 a2 c2','o4 a2 c2','o4 f2 a2','o4 e2 g+2']+['r1']*4),0.95)

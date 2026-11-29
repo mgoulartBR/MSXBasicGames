@@ -206,9 +206,9 @@ Area                                    Addr        Size        Decimal Bytes (A
      000014E0  l__SEG30                        
      000014E6  l__SEG97                        
      000015CE  l__SEG93                        
-     00001624  l__SEG117                       
      00001669  l__SEG87                        
      0000168C  l__SEG95                        
+     00001814  l__SEG117                       
      00001871  l__SEG27                        
      000018B3  l__SEG107                       
      0000191E  l__SEG100                       
@@ -236,7 +236,7 @@ Area                                    Addr        Size        Decimal Bytes (A
      00001F46  l__SEG5                         
      00001F5F  l__SEG8                         
      00001F77  l__SEG57                        
-     00001F7B  l__SEG110                       
+     00001FA8  l__SEG110                       
 ASxxxx Linker V05.50.4-SDLD,  page 5.
 Hexadecimal  [32-Bits]
 
@@ -251,9 +251,9 @@ Area                                    Addr        Size        Decimal Bytes (A
      00001FD2  l__SEG19                        
      00001FD5  l__SEG17                        
      00001FE8  l__SEG16                        
-     00001FF4  l__SEG109                       
      00001FF4  l__SEG31                        
      00001FFF  l__SEG108                       
+     00001FFF  l__SEG109                       
      00001FFF  l__SEG113                       
      00002000  l__SEG111                       
      00002000  l__SEG112                       
@@ -2289,7 +2289,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG109                             006DA000    00001FF4 =        8180. bytes (REL,CON)
+_SEG109                             006DA000    00001FFF =        8191. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -2300,7 +2300,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG110                             006EA000    00001F7B =        8059. bytes (REL,CON)
+_SEG110                             006EA000    00001FA8 =        8104. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -2377,7 +2377,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG117                             0075A000    00001624 =        5668. bytes (REL,CON)
+_SEG117                             0075A000    00001814 =        6164. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
