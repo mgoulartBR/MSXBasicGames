@@ -370,3 +370,7 @@ FREE mostra 0/4 porque os quatro lugares disponíveis no motor atual estão ocup
   - Dissonancia entre melodia e acompanhamento (intervalos de 2a menor, 7a maior e trítono simultaneos) ja era baixa (0..10%).
 - Amostras: `entrega/trilha_FM_v0.28.mp3`, `trilha_FM_insepultos_v0.28.mp3`, `trilha_missoes_v0.28.mp3` (substituem as anteriores).
 - Limite: continua sem avaliacao por ouvido; timbre e gosto so se ajustam com o seu retorno (qual faixa, o que incomoda).
+
+## v0.29 - equilibrio dos mortos medido por partidas automaticas
+- `tests/balance_run.tcl`: jogador automatico (exercito fixo de mesmo custo em defesa automatica contra as ondas da IA, 300 s) para comparar Humanos e Insepultos nas missoes 1, 3, 5 e 7 e em tres composicoes. Resultado e leitura em `RELATORIO_EQUILIBRIO_v0.29.md`: combates curtos empatados, combates longos favorecem os mortos pela sustentacao (ressurgimento e regeneracao), missao 1 favorece os humanos; **valores mantidos**, sem mudanca de ROM.
+- Achado de metodo: unidades injetadas por memoria precisam receber tambem `goal_x/goal_y`, `nav_partial`, `requested`, estado ARRIVED e alvo vazio, senao andam para metas antigas.
