@@ -112,14 +112,14 @@ def generate(c):
     route=path[::-1][::step]  # do portao inimigo para o castelo, um ponto a cada 2-3 celulas
     route=[p for p in route][1:]+[start]
     assert len(route)<=127,len(route)
-    # pontos de interesse da missao: captura (38% do caminho do castelo ao portao inimigo) e destino da escolta (85%), em celulas de grama do caminho
+    # pontos de interesse da missao: captura (38%) e destino da escolta (97%), em celulas de grama do caminho
     def poi(fr):
         k=int(len(path)*fr)
         for d in range(0,len(path)):
             for j in (k-d,k+d):
                 if 0<=j<len(path) and T[path[j][1]][path[j][0]]==0:return path[j]
         return path[k]
-    return T,route,poi(0.38)+poi(0.85)
+    return T,route,poi(0.38)+poi(0.97)
 def art_layer(T,w,h):
     A=[[0]*w for _ in range(h)]
     for y in range(h):
