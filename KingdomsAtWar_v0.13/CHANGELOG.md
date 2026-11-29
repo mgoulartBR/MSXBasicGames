@@ -374,3 +374,6 @@ FREE mostra 0/4 porque os quatro lugares disponíveis no motor atual estão ocup
 ## v0.29 - equilibrio dos mortos medido por partidas automaticas
 - `tests/balance_run.tcl`: jogador automatico (exercito fixo de mesmo custo em defesa automatica contra as ondas da IA, 300 s) para comparar Humanos e Insepultos nas missoes 1, 3, 5 e 7 e em tres composicoes. Resultado e leitura em `RELATORIO_EQUILIBRIO_v0.29.md`: combates curtos empatados, combates longos favorecem os mortos pela sustentacao (ressurgimento e regeneracao), missao 1 favorece os humanos; **valores mantidos**, sem mudanca de ROM.
 - Achado de metodo: unidades injetadas por memoria precisam receber tambem `goal_x/goal_y`, `nav_partial`, `requested`, estado ARRIVED e alvo vazio, senao andam para metas antigas.
+
+## v0.29b - desempenho em mapas grandes medido
+- `tests/perf_bigmap.tcl`: cadencia de quadros (parado, camera rolando, 4 unidades andando, combate) em qualquer missao/lado; `KAW_MM=0` esconde o minimapa, `KAW_MUTE=1` silencia, `KAW_PROF=1` conta chamadas e amostra o PC. Resultados em `RELATORIO_DESEMPENHO_v0.29.md`: 64x64 e 128x128 rodam igual (rolagem ~20 fps, andando ~22, combate ~23-24; p90 70-90 ms); musica custa 2-7%; sem mudanca de ROM (uma otimizacao em `p1_cell` foi testada e descartada: sem ganho).
