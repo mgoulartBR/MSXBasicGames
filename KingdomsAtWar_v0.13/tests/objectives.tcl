@@ -34,10 +34,12 @@ proc ob_case {} {
    await {[b game_over]==2} 10
    ck escort_lost_when_messenger_dies {[b game_over]==2}
   } else {
+   debug write memory $::S(ai_enabled) 0   ;# a IA nao interfere na espera
    place 1 [expr {[b poi_ex]-4}] [expr {[b poi_ey]+2}]
    delay 3;puts stderr "INFO escort prog=[b obj_prog]"
    ck escort_progress {[b obj_prog]>0 && [b game_over]==0}
    place 1 [expr {[b poi_ex]-1}] [b poi_ey]
+   delay 20;puts stderr "INFO hold prog=[b obj_prog] hp=[b unit_hp 1] over=[b game_over] gs=[w game_seconds] pos=[unit 1 x],[unit 1 y] poi=[b poi_ex],[b poi_ey]";ck escort_holding {[b game_over]==0 && [b obj_prog]>0}
    await {[b game_over]==1} 90
    ck escort_won {[b game_over]==1}
   }

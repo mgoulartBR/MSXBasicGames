@@ -21,7 +21,7 @@ Symbol Table
     _ai_kind                                                        ******** GX
     _ai_launch                                                      ******** GX
     _ai_left                                                        ******** GX
-  7 _ai_move                                                        00001325 GR
+  7 _ai_move                                                        00001376 GR
     _ai_route_n                                                     ******** GX
     _ai_rx                                                          ******** GX
     _ai_ry                                                          ******** GX
@@ -31,14 +31,14 @@ Symbol Table
     _ai_step                                                        ******** GX
     _ai_stuck                                                       ******** GX
     _ai_timer                                                       ******** GX
-  7 _ai_unit                                                        00000E77 R
+  7 _ai_unit                                                        00000EC8 R
     _ai_wave                                                        ******** GX
     _ai_wood                                                        ******** GX
     _ai_wpi                                                         ******** GX
     _attack_cooldown                                                ******** GX
     _attack_flash                                                   ******** GX
     _battle_t                                                       ******** GX
-  7 _bdist                                                          00000CDB R
+  7 _bdist                                                          00000D2C R
     _build_gold                                                     ******** GX
     _build_wood                                                     ******** GX
     _building_count                                                 ******** GX
@@ -67,7 +67,7 @@ Symbol Table
     _esc_d0                                                         ******** GX
   7 _extra_kind                                                     0000010D R
   7 _face_of                                                        00000119 R
-  7 _find_target                                                    00000D49 R
+  7 _find_target                                                    00000D9A R
     _fog_at                                                         ******** GX
     _free_at                                                        ******** GX
     _g_ACPAGE                                                   =   0000FAF6 G
@@ -415,7 +415,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG23                                     size     1346   flags    0
+   7 _SEG23                                     size     1397   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 
