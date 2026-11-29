@@ -165,8 +165,8 @@ Area                                    Addr        Size        Decimal Bytes (A
      00000462  l__SEG24                        
      0000049E  l__SEG53                        
      000004C4  l__SEG85                        
-     000004CF  l__SEG52                        
      000004D1  l__SEG79                        
+     000004D8  l__SEG52                        
      000004DD  l__SEG72                        
      000004F3  l__SEG71                        
      000004F9  l__SEG28                        
@@ -234,8 +234,8 @@ Area                                    Addr        Size        Decimal Bytes (A
      00001F44  l__SEG59                        
      00001F46  l__SEG5                         
      00001F5F  l__SEG8                         
-     00001F65  l__SEG73                        
      00001F77  l__SEG57                        
+     00001F83  l__SEG73                        
      00001FA8  l__SEG110                       
 ASxxxx Linker V05.50.4-SDLD,  page 5.
 Hexadecimal  [32-Bits]
@@ -1653,7 +1653,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG52                              0034A000    000004CF =        1231. bytes (REL,CON)
+_SEG52                              0034A000    000004D8 =        1240. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -1813,7 +1813,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG73                              0049A000    00001F65 =        8037. bytes (REL,CON)
+_SEG73                              0049A000    00001F83 =        8067. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------

@@ -1,4 +1,6 @@
 #include "../shared.h"
+/* the messenger (unit 1 in an escort mission) walks slowly so the escort lasts */
+#define ESC_RATE(i,kind) (((i)==1 && mis.obj==OBJ_ESCORT)?3:(kind)==4?10:(kind)==5?4:8)
 /* End of a route: a partial route (goal beyond the 32x32 window) is followed by a new plan toward the goal. */
 static void nav_arrive(u8 i) {
  Unit* u=&units[i];
@@ -826,10 +828,10 @@ void simulate(void) __banked {
    if(mine_phase[i])continue;
   }
   if(retry_wait[i])--retry_wait[i];
-  if(u->progress) {sf_i=i;sf_rate=kind==4?10:kind==5?4:8;if(sim_fast())continue;}
+  if(u->progress) {sf_i=i;sf_rate=ESC_RATE(i,kind);if(sim_fast())continue;}
   }
   if(!u->progress && (requested[i] || u->state!=MOVING)) continue;
-  u->phase+=kind==4?10:kind==5?4:8; speed=move_speed[u->phase]; u->phase=move_remainder[u->phase]; /* 80 px/s at 30 Hz */
+  u->phase+=ESC_RATE(i,kind); speed=move_speed[u->phase]; u->phase=move_remainder[u->phase]; /* 80 px/s at 30 Hz */
   while(speed) {
    u8 step;
    if(!u->progress) {
