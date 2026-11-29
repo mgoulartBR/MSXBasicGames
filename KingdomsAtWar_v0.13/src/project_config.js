@@ -1,7 +1,7 @@
 // Kingdoms at War v0.13: V9990 in P1 mode (tiles and sprites). The bitmap-mode and V9968 builds are frozen at v0.13-final.
 ProjName = "KAW9990P1";
 ProjModules = ["main"];
-LibModules = ["system", "bios", "vdp", "input", "memory", "v9990"];
+LibModules = ["system", "bios", "input", "memory", "v9990"];
 CompileOpt = "--reserve-regs-iy"; // keep IY out of allocation across ROM-bound expressions and BIOS callbacks
 Machine = "2"; Target = "ROM_ASCII8"; ROMSize = 1024; ROMMainSegments = 4; BankedCall = false;
 ProjSegments = "banks/art"; DoRun = false; DoDeploy = false;

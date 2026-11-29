@@ -1163,6 +1163,10 @@ void video_sprites(void) {
   }
   if(building_owner[k]){rl_add(bx+17,by+1,1,10,11);rl_add(bx+18,by+1,7,4,9);}
  }
+ if(mis.obj==OBJ_CAPTURE || mis.obj==OBJ_ESCORT) { /* the flag of the mission objective */
+  u8 fx=mis.obj==OBJ_CAPTURE?poi_cx:poi_ex,fy=mis.obj==OBJ_CAPTURE?poi_cy:poi_ey;i16 px=(i16)fx*16-(i16)cam_x,py=(i16)fy*16-(i16)cam_y;
+  rl_add(px+6,py-4,1,16,11);rl_add(px+7,py-4,8,5,10);rl_add(px+7,py-3,6,3,9);
+ }
  bl_n=rw_n-rn0;__builtin_memcpy(bl_x,rw_x+rn0,bl_n);__builtin_memcpy(bl_y,rw_y+rn0,bl_n);__builtin_memcpy(bl_w,rw_w+rn0,bl_n);__builtin_memcpy(bl_h,rw_h+rn0,bl_n);__builtin_memcpy(bl_c,rw_c+rn0,bl_n);
  bl_cx=cam_x;bl_cy=cam_y;bl_ep=fog_epoch;bl_hs=hs;bl_bc=building_count;bl_r0=rn0;bl_do=draw_opt&4;bl_ok=1;
  }

@@ -122,6 +122,26 @@ void end_check(void) __banked {
    case OBJ_KILLS:if(enemy_kills>=mis.obj_param)game_over=1;break;
    case OBJ_GOLD:if(gold>=mis.obj_param)game_over=1;break;
    case OBJ_BUILD:if(built_count((u8)mis.obj_param)>=(u8)(mis.obj_param>>8))game_over=1;break;
+   case OBJ_CAPTURE: { /* one of our units within 2 cells of the flag and no enemy within 4: +1 s; nobody of ours there: -1 s */
+    u8 here=0,foe=0,p;
+    for(i=0;i<RN;++i) {
+     u8 dx,dy;
+     if(!unit_hp[i] || (i<N && i>=unit_count))continue;
+     dx=units[i].x>poi_cx?units[i].x-poi_cx:poi_cx-units[i].x;dy=units[i].y>poi_cy?units[i].y-poi_cy:poi_cy-units[i].y;
+     if(i<N){if(dx<=2 && dy<=2)here=1;} else if(dx<=4 && dy<=4)foe=1;
+    }
+    if(here && !foe){if(cap_t<mis.obj_param)++cap_t;} else if(!here && cap_t)--cap_t;
+    p=(u8)((u32)cap_t*100/(mis.obj_param?mis.obj_param:1));if(p!=obj_prog){obj_prog=p;hud_dirty=3;}
+    if(cap_t>=mis.obj_param)game_over=1;
+    break; }
+   case OBJ_ESCORT: {
+    u8 dx,dy,d,p;
+    if(!unit_hp[1]){game_over=2;break;}
+    dx=units[1].x>poi_ex?units[1].x-poi_ex:poi_ex-units[1].x;dy=units[1].y>poi_ey?units[1].y-poi_ey:poi_ey-units[1].y;d=dx+dy;
+    if(!esc_d0)esc_d0=d?d:1;
+    p=d>=esc_d0?0:(u8)((u16)(esc_d0-d)*100/esc_d0);if(p!=obj_prog){obj_prog=p;hud_dirty=3;}
+    if(d<=1)game_over=1;
+    break; }
   }
   if(!game_over && mis.limit && mis.obj!=OBJ_SURVIVE && game_seconds>=(u16)mis.limit*60)game_over=2;
  }

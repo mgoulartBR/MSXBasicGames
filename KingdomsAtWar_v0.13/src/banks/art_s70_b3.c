@@ -95,6 +95,10 @@ static void mm_dots(void) {
   if(i>=N && fog_at(units[i].x,units[i].y)!=2)continue;
   mm_dx[mm_dn]=(u8)((u16)units[i].x*MM_N/map_w);mm_dy[mm_dn]=(u8)((u16)units[i].y*MM_N/map_h);mm_dc[mm_dn]=i>=N?9:15;++mm_dn;
  }
+ if(mis.obj==OBJ_CAPTURE || mis.obj==OBJ_ESCORT) { /* the objective flag, in yellow */
+  u8 fx=mis.obj==OBJ_CAPTURE?poi_cx:poi_ex,fy=mis.obj==OBJ_CAPTURE?poi_cy:poi_ey;
+  mm_dx[mm_dn]=(u8)((u16)fx*MM_N/map_w);mm_dy[mm_dn]=(u8)((u16)fy*MM_N/map_h);mm_dc[mm_dn]=11;++mm_dn;
+ }
 }
 /* Rewrite only the rows whose picture changed: rebuilt rows, rows that carried an overlay, rows that carry one now. */
 static void mm_compose(void) {

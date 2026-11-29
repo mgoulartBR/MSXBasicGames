@@ -223,6 +223,7 @@ void hud_actions(void) __banked {
   if(code<100 && !build_unlocked(code)) {t[k++]=' ';t[k++]='L';}
   t[k]=0;hud_context_text(t);
  }
+ if(!show && obj_prog && (mis.obj==OBJ_CAPTURE || mis.obj==OBJ_ESCORT)) {step=obj_prog/10;show=1;} /* mission progress when no building is busy */
  /* Progress bar: ten cells on the last row (only its top 4 lines are visible), filled up to `step`; blank when nothing is in progress. */
  if(step>10)step=10;
  step=show?step+1:0;

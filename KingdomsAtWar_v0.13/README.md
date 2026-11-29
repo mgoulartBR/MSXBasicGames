@@ -152,6 +152,13 @@ Em NOVO JOGO escolha **Humanos** ou **Insepultos**: cada lado tem 8 missões nos
 - **Túmulos** (casas) acomodam 3 unidades (humanos: 2) e custam 12 de madeira (humanos: 16).
 - **Unidades mais baratas só no escravo** (6 de ouro, vida 28); os demais custam o mesmo que os humanos, mas têm cerca de dois terços da vida: guerreiro 31, chacal 30, arqueiro 21, cameleiro 47; o sarcófago tem 88 (humano: 96). Com o ressurgimento, isso deixa os duelos do mesmo tipo praticamente empatados; a vantagem dos mortos é a economia e a recuperação.
 
+## Objetivos de missão
+
+Além de destruir a fortaleza, sobreviver, derrotar inimigos, juntar ouro e construir, há dois objetivos novos, sempre sinalizados por uma **bandeira** no mapa (e um ponto amarelo no minimapa):
+
+- **Segurar a bandeira** (humanos missão 3, Insepultos missão 2): mantenha uma unidade a até 2 células da bandeira, sem inimigos a menos de 4 células, por 50 s. Se não houver ninguém seu lá, o contador recua 1 s por segundo. O progresso aparece na barra fina do rodapé.
+- **Escolta** (missão 7 dos dois lados): o **segundo camponês/escravo** (unidade 1) tem de chegar até 1 célula da bandeira, que fica perto do portão inimigo. Se ele morrer, a missão falha.
+
 ## Salvar progresso e opções (senha)
 
 Se o cartucho tiver **SRAM** (mapper ASCII8 com SRAM), o jogo grava sozinho as opções, o idioma e o progresso de cada campanha, e CONTINUAR abre as campanhas salvas (Humanos n/8, Insepultos n/8). Sem SRAM, o progresso e as opções ficam numa **senha de 6 caracteres**. Ela aparece nas telas de vitória (a senha da próxima missão) e de derrota (a da missão atual) e também no topo do menu de opções. Para retomar: título → **CONTINUAR** → digite a senha (letras, exceto I e O, e dígitos 2 a 9; Backspace apaga, Enter confirma, Esc volta). A senha guarda o lado (Humanos ou Insepultos), a missão, música, efeitos e volume. O gerador/verificador é `tools/password.py`.

@@ -8,7 +8,7 @@ Symbol Table
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
     ___sdcc_bcall_ehl                                               ******** GX
-  7 ___str_0                                                        00001C61 R
+  7 ___str_0                                                        00001C87 R
     __divuchar                                                      ******** GX
     __divuint                                                       ******** GX
     __moduchar                                                      ******** GX
@@ -342,6 +342,7 @@ Symbol Table
     _mine_step                                                      ******** GX
     _mis                                                            ******** GX
     _nav_base_dirty                                                 ******** GX
+    _obj_prog                                                       ******** GX
     _order_one                                                      ******** GX
     _place_valid                                                    ******** GX
     _place_worker                                                   ******** GX
@@ -357,12 +358,12 @@ Symbol Table
   7 _production                                                     00000C62 GR
   7 _production_cancel                                              00000ACF GR
   7 _recruit_allowed                                                0000085A GR
-    _recruit_gold                                                   ******** GX
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 7
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _recruit_gold                                                   ******** GX
     _recruit_gold_u                                                 ******** GX
     _recruit_wood                                                   ******** GX
     _recruit_wood_u                                                 ******** GX
@@ -417,12 +418,12 @@ Symbol Table
     _work_timer                                                     ******** GX
     _work_tries                                                     ******** GX
     _worker_kind                                                    ******** GX
-    _worker_task                                                    ******** GX
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 8
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _worker_task                                                    ******** GX
     b_art_index                                                     ******** GX
     b_build_assign                                              =   0000001D G
     b_build_unlocked                                            =   0000001D G
@@ -453,6 +454,7 @@ Symbol Table
     b_work_route                                                    ******** GX
     b_work_stop                                                     ******** GX
 
+
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 9
 Hexadecimal [32-Bits]
 
@@ -465,7 +467,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG29                                     size     1C62   flags    0
+   7 _SEG29                                     size     1C88   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

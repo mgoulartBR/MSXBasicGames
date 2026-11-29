@@ -7,4 +7,6 @@ typedef struct {u8 wood,gold;u16 first_wave;u8 wave_gap,extras,ai_on,obj;u16 obj
 #define OBJ_KILLS 2
 #define OBJ_GOLD 3
 #define OBJ_BUILD 4
+#define OBJ_CAPTURE 5  /* hold the flag cell (poi_cx,poi_cy) for obj_param seconds without enemies around */
+#define OBJ_ESCORT 6   /* unit 1 (the messenger) must reach the flag cell (poi_ex,poi_ey) alive */
 #endif

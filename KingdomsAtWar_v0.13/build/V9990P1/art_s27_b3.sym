@@ -15,10 +15,10 @@ Symbol Table
     _actor_x                                                        ******** GX
     _actor_y                                                        ******** GX
     _ai_route_n                                                     ******** GX
-  7 _art_index                                                      00000755 GR
+  7 _art_index                                                      00000771 GR
     _art_set                                                        ******** GX
     _attack_flash                                                   ******** GX
-  7 _bit8                                                           00001150 R
+  7 _bit8                                                           0000116C R
     _build_base                                                     ******** GX
     _build_kind                                                     ******** GX
     _builder_working                                                ******** GX
@@ -30,7 +30,8 @@ Symbol Table
     _cam_x                                                          ******** GX
     _cam_y                                                          ******** GX
     _camera_pixels                                                  ******** GX
-  7 _camera_update                                                  000009D8 GR
+  7 _camera_update                                                  000009F4 GR
+    _cap_t                                                          ******** GX
     _cargo                                                          ******** GX
     _cargo_kind                                                     ******** GX
     _combat_alive                                                   ******** GX
@@ -41,6 +42,7 @@ Symbol Table
     _eb_y                                                           ******** GX
     _edge_hold                                                      ******** GX
     _edge_keys                                                      ******** GX
+    _esc_d0                                                         ******** GX
     _fog_at                                                         ******** GX
     _fog_epoch                                                      ******** GX
     _g_ACPAGE                                                   =   0000FAF6 G
@@ -56,13 +58,13 @@ Symbol Table
     _g_BOTTOM                                                   =   0000FC48 G
     _g_BRDATR                                                   =   0000FCB2 G
     _g_BREAKV                                                   =   0000F325 G
-    _g_CAPST                                                    =   0000FCAB G
-    _g_CASPRV                                                   =   0000FCB1 G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 2
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_CAPST                                                    =   0000FCAB G
+    _g_CASPRV                                                   =   0000FCB1 G
     _g_CGTABL                                                   =   00000004 G
     _g_CHAR_16                                                  =   00000034 G
     _g_CHRCNT                                                   =   0000FAF9 G
@@ -116,13 +118,13 @@ Symbol Table
     _g_GYPOS                                                    =   0000FCB5 G
     _g_HEADER                                                   =   0000F40A G
     _g_HIGH                                                     =   0000F408 G
-    _g_HIMEM                                                    =   0000FC4A G
-    _g_INSFLG                                                   =   0000FCA8 G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 3
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_HIMEM                                                    =   0000FC4A G
+    _g_INSFLG                                                   =   0000FCA8 G
     _g_INTCNT                                                   =   0000FCA2 G
     _g_INTFLG                                                   =   0000FC9B G
     _g_INTVAL                                                   =   0000FCA0 G
@@ -176,13 +178,13 @@ Symbol Table
     _g_OLDSTT                                                   =   0000FB0C G
     _g_ONGSBF                                                   =   0000FBD8 G
     _g_PADX                                                     =   0000FC9D G
-    _g_PADY                                                     =   0000FC9C G
-    _g_PATWRK                                                   =   0000FC40 G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 4
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_PADY                                                     =   0000FC9C G
+    _g_PATWRK                                                   =   0000FC40 G
     _g_PLYCNT                                                   =   0000FB40 G
     _g_PROCNM                                                   =   0000FD89 G
     _g_PRSCNT                                                   =   0000FB35 G
@@ -236,13 +238,13 @@ Symbol Table
     _g_RG5SAV                                                   =   0000F3E4 G
     _g_RG6SAV                                                   =   0000F3E5 G
     _g_RG7SAV                                                   =   0000F3E6 G
-    _g_ROMA                                                     =   0000FAFA G
-    _g_ROMVersion                                               =   0000002B G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 5
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_ROMA                                                     =   0000FAFA G
+    _g_ROMVersion                                               =   0000002B G
     _g_RS2IQ                                                    =   0000FAF5 G
     _g_RSFCB                                                    =   0000FB04 G
     _g_RSIQLN                                                   =   0000FB06 G
@@ -296,13 +298,13 @@ Symbol Table
     _g_V9_VRAMPort                                              =   00000060 
     _g_VCBA                                                     =   0000FB41 G
     _g_VCBB                                                     =   0000FB66 G
-    _g_VCBC                                                     =   0000FB8B G
-    _g_VDP_AddrPort                                             =   00000099 
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 6
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_VCBC                                                     =   0000FB8B G
+    _g_VDP_AddrPort                                             =   00000099 
     _g_VDP_DR                                                   =   00000006 G
     _g_VDP_DW                                                   =   00000007 G
     _g_VDP_DataPort                                             =   00000098 
@@ -339,7 +341,8 @@ Symbol Table
     _nav_y0                                                         ******** GX
     _node_x                                                         ******** GX
     _node_y                                                         ******** GX
-  7 _object_size                                                    00000BFC GR
+    _obj_prog                                                       ******** GX
+  7 _object_size                                                    00000C18 GR
     _pb_x                                                           ******** GX
     _pb_y                                                           ******** GX
     _pickups                                                        ******** GX
@@ -348,9 +351,18 @@ Symbol Table
     _place_y                                                        ******** GX
     _placement_mode                                                 ******** GX
     _placement_valid                                                ******** GX
+    _poi_cx                                                         ******** GX
+    _poi_cy                                                         ******** GX
+    _poi_ex                                                         ******** GX
+    _poi_ey                                                         ******** GX
     _pose_base                                                      ******** GX
     _repair_active                                                  ******** GX
     _repair_target                                                  ******** GX
+ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 7
+Hexadecimal [32-Bits]
+
+Symbol Table
+
     _requested                                                      ******** GX
     _research_level                                                 ******** GX
     _sc_cull                                                        ******** GX
@@ -358,17 +370,12 @@ Symbol Table
     _side                                                           ******** GX
     _sim_ticks                                                      ******** GX
     _skin_h                                                         ******** GX
-ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 7
-Hexadecimal [32-Bits]
-
-Symbol Table
-
     _skin_map                                                       ******** GX
     _sprites_dirty                                                  ******** GX
     _terrain                                                        ******** GX
     _tile                                                           ******** GX
-  7 _tt                                                             000006DA R
-  7 _unit_art_frame                                                 000013F8 GR
+  7 _tt                                                             000006F6 R
+  7 _unit_art_frame                                                 00001414 GR
     _unit_build                                                     ******** GX
     _unit_count                                                     ******** GX
     _unit_draw_x                                                    ******** GX
@@ -377,16 +384,16 @@ Symbol Table
     _unit_frame                                                     ******** GX
     _unit_hp                                                        ******** GX
     _unit_kind                                                      ******** GX
-  7 _unit_position                                                  000016F7 GR
-  7 _unit_prep                                                      00001396 GR
+  7 _unit_position                                                  00001713 GR
+  7 _unit_prep                                                      000013B2 GR
   1 _unit_prep_f                                                    00000000 GR
-  7 _unit_prep_in                                                   00000DAB R
+  7 _unit_prep_in                                                   00000DC7 R
     _unit_walk_dist                                                 ******** GX
     _unit_walk_phase                                                ******** GX
     _units                                                          ******** GX
-  7 _units_prep                                                     000013A2 GR
-  7 _units_prep_asm                                                 00001225 R
-  7 _units_prep_reset                                               000013D6 GR
+  7 _units_prep                                                     000013BE GR
+  7 _units_prep_asm                                                 00001241 R
+  7 _units_prep_reset                                               000013F2 GR
   1 _up_d                                                           00000002 R
   1 _up_f                                                           00000003 R
   1 _up_fe                                                          00000021 R
@@ -395,8 +402,8 @@ Symbol Table
   1 _up_idle                                                        00000008 R
   1 _up_kind                                                        00000015 R
   1 _up_par                                                         00000014 R
-  7 _up_plain                                                       00000C3F R
-  7 _up_slow                                                        00001158 GR
+  7 _up_plain                                                       00000C5B R
+  7 _up_slow                                                        00001174 GR
   1 _up_sz                                                          00000005 R
   1 _upa_i                                                          00000006 R
   1 _upa_v                                                          00000007 R
@@ -411,6 +418,11 @@ Symbol Table
     b_camera_update                                             =   0000001B G
     b_combat_init                                                   ******** GX
     b_init_world                                                =   0000001B G
+ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 8
+Hexadecimal [32-Bits]
+
+Symbol Table
+
     b_map_load                                                      ******** GX
     b_object_size                                               =   0000001B G
     b_placement_valid                                               ******** GX
@@ -418,41 +430,36 @@ Symbol Table
     b_unit_position                                             =   0000001B G
     b_unit_prep                                                 =   0000001B G
     b_units_prep                                                =   0000001B G
-ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 8
-Hexadecimal [32-Bits]
-
-Symbol Table
-
     b_units_prep_reset                                          =   0000001B G
-  7 up_addf                                                         00000CB8 R
-  7 up_alive                                                        00000D02 R
-  7 up_draw                                                         00000D17 R
-  7 up_end                                                          00000DA8 R
-  7 up_fa                                                           00000CDB R
-  7 up_mv                                                           00000CAE R
-  7 up_nofl                                                         00000CDF R
-  7 up_nop                                                          00000C92 R
-  7 up_ny                                                           00000C7D R
-  7 up_rd0                                                          00000D8F R
-  7 up_rd2                                                          00000D9A R
-  7 up_ret0                                                         00000DA7 R
-  7 up_ret1                                                         00000DA2 R
-  7 up_rx1                                                          00000D87 R
-  7 up_rxs                                                          00000D89 R
-  7 up_setd                                                         00000C8F R
-  7 up_still                                                        00000CB6 R
-  7 up_two                                                          00000C8D R
-  7 up_west                                                         00000C78 R
-  7 upa_cull                                                        0000133C R
-  7 upa_do                                                          000012A9 R
-  7 upa_isidle                                                      00001361 R
-  7 upa_k1                                                          00001311 R
-  7 upa_lo                                                          0000123A R
-  7 upa_lp                                                          00001229 R
-  7 upa_next                                                        0000135A R
-  7 upa_ni                                                          00001394 R
-  7 upa_plain                                                       0000127A R
-  7 upa_sh                                                          0000123D R
+  7 up_addf                                                         00000CD4 R
+  7 up_alive                                                        00000D1E R
+  7 up_draw                                                         00000D33 R
+  7 up_end                                                          00000DC4 R
+  7 up_fa                                                           00000CF7 R
+  7 up_mv                                                           00000CCA R
+  7 up_nofl                                                         00000CFB R
+  7 up_nop                                                          00000CAE R
+  7 up_ny                                                           00000C99 R
+  7 up_rd0                                                          00000DAB R
+  7 up_rd2                                                          00000DB6 R
+  7 up_ret0                                                         00000DC3 R
+  7 up_ret1                                                         00000DBE R
+  7 up_rx1                                                          00000DA3 R
+  7 up_rxs                                                          00000DA5 R
+  7 up_setd                                                         00000CAB R
+  7 up_still                                                        00000CD2 R
+  7 up_two                                                          00000CA9 R
+  7 up_west                                                         00000C94 R
+  7 upa_cull                                                        00001358 R
+  7 upa_do                                                          000012C5 R
+  7 upa_isidle                                                      0000137D R
+  7 upa_k1                                                          0000132D R
+  7 upa_lo                                                          00001256 R
+  7 upa_lp                                                          00001245 R
+  7 upa_next                                                        00001376 R
+  7 upa_ni                                                          000013B0 R
+  7 upa_plain                                                       00001296 R
+  7 upa_sh                                                          00001259 R
 
 
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 9
@@ -467,7 +474,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG27                                     size     1871   flags    0
+   7 _SEG27                                     size     188D   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

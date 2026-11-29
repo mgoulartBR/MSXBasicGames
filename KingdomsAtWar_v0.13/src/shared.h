@@ -241,7 +241,7 @@ void repair_tick(void) __banked;
 u8 repair_context(void) __banked;
 
 #define AI_ROUTE_MAX 128
-extern u8 pb_x,pb_y,eb_x,eb_y,ai_route_n,ai_rx[AI_ROUTE_MAX],ai_ry[AI_ROUTE_MAX],ai_wpi[4],map_custom;void map_load(u8 m) __banked;
+extern u8 poi_cx,poi_cy,poi_ex,poi_ey,obj_prog,esc_d0;extern u16 cap_t;extern u8 pb_x,pb_y,eb_x,eb_y,ai_route_n,ai_rx[AI_ROUTE_MAX],ai_ry[AI_ROUTE_MAX],ai_wpi[4],map_custom;void map_load(u8 m) __banked;
 extern u8 goal_x[N],goal_y[N],nav_partial[N];void map_window_load(void);extern u8 fog_refresh,vs_n,vs_x[20],vs_y[20],vs_r[20],map_w,map_h,nav_x0,nav_y0;u8 fogx_get(u8 x,u8 y);void fogx_set(u8 x,u8 y,u8 v);void map_clear_fog(void);void video_scroll_update(void);u8 fog_at(u8 x,u8 y);
 extern u8 repair_target[N],repair_timer[N],repair_active,tower_cooldown[BMAX];
 extern u16 tower_shots,repair_spent,repair_healed,fog_updates;

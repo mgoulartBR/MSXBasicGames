@@ -4,7 +4,7 @@ void init_world(void) __banked
  u8 x,y,i;
  nav_base_dirty=1;unit_count=4;building_count=1;building_selected=placement_mode=builder_working=research_level=0;build_kind=1;edge_hold=edge_keys=mouse_active=0;
  for(i=0;i<BMAX;++i){buildings[i].state=0;buildings[i].training=0;buildings[i].time=0;}
- pb_x=BASE_X;pb_y=BASE_Y;eb_x=3;eb_y=27;ai_route_n=0;map_w=map_h=32;nav_x0=nav_y0=0;map_custom=mis.map?1:0;
+ poi_cx=poi_cy=poi_ex=poi_ey=0;cap_t=0;obj_prog=0;esc_d0=0;pb_x=BASE_X;pb_y=BASE_Y;eb_x=3;eb_y=27;ai_route_n=0;map_w=map_h=32;nav_x0=nav_y0=0;map_custom=mis.map?1:0;
  for(i=0;i<N;++i)nav_partial[i]=0;
  if(mis.map)map_load(mis.map); /* campaign map: layers and base positions come from ROM (tools/maps.py) */
  buildings[0].type=0;buildings[0].state=2;buildings[0].x=pb_x;buildings[0].y=pb_y;buildings[0].worker=NONE;buildings[0].training=0;

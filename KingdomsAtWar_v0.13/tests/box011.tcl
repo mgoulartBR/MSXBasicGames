@@ -9,7 +9,7 @@ proc dump091 {name} {
  set f [open $name-$variant.bin wb];fconfigure $f -translation binary;puts -nonewline $f [debug read_block $device 0 $size];close $f
  set f [open $name-$variant.txt w];puts $f "0 [w cam_x] [w cam_y]";close $f
 }
-proc fast_host011 {command a b} {puts $::mf "$command $a $b";flush $::mf;delay 0.04}
+proc fast_host011 {command a b} {puts $::mf "$command $a $b";flush $::mf;delay 0.06}
 proc box091 {} {
  delay 45;mouse_open;keymatrixdown 7 8;delay 0.3;keymatrixup 7 8;delay 0.3 ;# esconde o minimapa (Tab): estes testes arrastam por todo o campo
  mp 34 20;press091;mp 116 68

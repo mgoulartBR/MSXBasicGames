@@ -112,7 +112,14 @@ def generate(c):
     route=path[::-1][::step]  # do portao inimigo para o castelo, um ponto a cada 2-3 celulas
     route=[p for p in route][1:]+[start]
     assert len(route)<=127,len(route)
-    return T,route
+    # pontos de interesse da missao: captura (38% do caminho do castelo ao portao inimigo) e destino da escolta (85%), em celulas de grama do caminho
+    def poi(fr):
+        k=int(len(path)*fr)
+        for d in range(0,len(path)):
+            for j in (k-d,k+d):
+                if 0<=j<len(path) and T[path[j][1]][path[j][0]]==0:return path[j]
+        return path[k]
+    return T,route,poi(0.38)+poi(0.85)
 def art_layer(T,w,h):
     A=[[0]*w for _ in range(h)]
     for y in range(h):
@@ -138,13 +145,13 @@ def art_layer(T,w,h):
 def stock_layer(T,w,h):
     return [[32 if T[y][x]==1 else 240 if (T[y][x]==4 and (x==0 or T[y][x-1]!=4) and (y==0 or T[y-1][x]!=4)) else 0 for x in range(w)] for y in range(h)]
 def main():
-    banks=[bytearray()];tables=[];hdr=[];routes=bytearray();chunk_tab=bytearray()
+    banks=[bytearray()];tables=[];hdr=[];routes=bytearray();chunk_tab=bytearray();poi_all=[]
     def add(blob):
         assert len(blob)<=8192
         if len(banks[-1])+len(blob)>8192:banks.append(bytearray())
         ref=(FIRST_BANK+len(banks)-1,0xA000+len(banks[-1]));banks[-1]+=blob;return ref
     for m,c in enumerate(MAPS,1):
-        w,h=c['w'],c['h'];T,route=generate(c);A=art_layer(T,w,h);S=stock_layer(T,w,h)
+        w,h=c['w'],c['h'];T,route,pois=generate(c);poi_all.append(pois);A=art_layer(T,w,h);S=stock_layer(T,w,h)
         # os blocos guardam os bytes da camada (w por linha), em linhas de 16
         refs=[]
         for layer in (T,A,S):
@@ -163,6 +170,7 @@ def main():
     flat=[]
     for h_ in hdr:flat+=list(h_[:8])+[h_[8]&255,h_[8]>>8,h_[9]&255,h_[9]>>8]
     out+='static const u8 map_hdr[]={%s};\n'%','.join(map(str,flat))   # 12 bytes por mapa (indice 1..)
+    out+='static const u8 map_poi[]={%s};\n'%','.join(str(v) for p in poi_all for v in p)   # 4 bytes por mapa: captura x,y e escolta x,y
     out+='static const u8 map_route[]={%s};\n'%','.join(map(str,routes or b'\0'))
     out+='static const u8 map_chunks[]={%s};\n'%','.join(map(str,chunk_tab or b'\0'))
     (r/'src/map_data.h').write_text(out)

@@ -7,7 +7,7 @@ void map_load(u8 m) __banked {
  u8 w=h[0],ht=h[1],per=h[7],layer,k,y,i,n=h[6];
  u16 ro=(u16)h[8]|((u16)h[9]<<8),co=(u16)h[10]|((u16)h[11]<<8);
  u8 row[128];
- map_w=w;map_h=ht;pb_x=h[2];pb_y=h[3];eb_x=h[4];eb_y=h[5];ai_route_n=n>AI_ROUTE_MAX?AI_ROUTE_MAX:n;
+ map_w=w;map_h=ht;pb_x=h[2];pb_y=h[3];eb_x=h[4];eb_y=h[5];ai_route_n=n>AI_ROUTE_MAX?AI_ROUTE_MAX:n;poi_cx=map_poi[(u16)(m-1)*4];poi_cy=map_poi[(u16)(m-1)*4+1];poi_ex=map_poi[(u16)(m-1)*4+2];poi_ey=map_poi[(u16)(m-1)*4+3];
  for(i=0;i<ai_route_n;++i){ai_rx[i]=map_route[ro+2*i];ai_ry[i]=map_route[ro+2*i+1];}
  for(layer=0;layer<3;++layer) {
   u32 base=layer==0?MAP_T:layer==1?MAP_ART:MAP_STOCK;

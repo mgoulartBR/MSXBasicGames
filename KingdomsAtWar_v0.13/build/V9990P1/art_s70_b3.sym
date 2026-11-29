@@ -16,7 +16,7 @@ Symbol Table
     _building_selected                                              ******** GX
     _buildings                                                      ******** GX
   7 _bwrite                                                         0000005A R
-  7 _cam_center                                                     00000947 R
+  7 _cam_center                                                     000009F0 R
     _cam_x                                                          ******** GX
     _cam_y                                                          ******** GX
     _enemy_selected                                                 ******** GX
@@ -309,16 +309,17 @@ Symbol Table
     _map_h                                                          ******** GX
     _map_w                                                          ******** GX
   7 _minimap_init                                                   0000015F GR
-  7 _minimap_tick                                                   00000864 GR
+  7 _minimap_tick                                                   0000090D GR
+    _mis                                                            ******** GX
   7 _mm_base_row                                                    000002B3 R
   1 _mm_bint                                                        00000001 GR
   1 _mm_boost                                                       00000006 R
   1 _mm_buf                                                         0000000E R
   1 _mm_cint                                                        00000000 GR
-  7 _mm_click                                                       00000A53 GR
+  7 _mm_click                                                       00000AFC GR
   1 _mm_col                                                         0000048E R
   7 _mm_color                                                       00000260 R
-  7 _mm_compose                                                     00000481 R
+  7 _mm_compose                                                     0000052A R
   1 _mm_dc                                                          0000051E R
     _mm_dirty                                                       ******** GX
   1 _mm_dn                                                          00000003 R
@@ -327,9 +328,9 @@ Symbol Table
   1 _mm_dy                                                          00000506 R
   7 _mm_erase                                                       00000125 R
   1 _mm_full                                                        00000007 R
-  7 _mm_hit                                                         0000091B GR
+  7 _mm_hit                                                         000009C4 GR
   1 _mm_last                                                        0000000C R
-  7 _mm_next_dirty                                                  00000825 R
+  7 _mm_next_dirty                                                  000008CE R
   1 _mm_odn                                                         00000004 R
   1 _mm_odx                                                         00000536 R
   1 _mm_ody                                                         0000054E R
@@ -357,20 +358,24 @@ Symbol Table
     _place_x                                                        ******** GX
     _place_y                                                        ******** GX
     _placement_mode                                                 ******** GX
-    _placement_valid                                                ******** GX
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 7
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  7 _say                                                            00000AC7 R
+    _placement_valid                                                ******** GX
+    _poi_cx                                                         ******** GX
+    _poi_cy                                                         ******** GX
+    _poi_ex                                                         ******** GX
+    _poi_ey                                                         ******** GX
+  7 _say                                                            00000B70 R
     _selected                                                       ******** GX
     _selection_mask                                                 ******** GX
     _selection_update                                               ******** GX
   7 _setpix                                                         0000009D R
     _sfx_play                                                       ******** GX
     _sprites_dirty                                                  ******** GX
-  7 _ui_keys                                                        00000AD5 GR
+  7 _ui_keys                                                        00000B7E GR
     _ui_note_id                                                     ******** GX
     _ui_note_t                                                      ******** GX
   1 _ui_prev                                                        00000672 R
@@ -395,7 +400,6 @@ Symbol Table
     b_selection_update                                              ******** GX
     b_ui_keys                                                   =   00000046 G
 
-
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 8
 Hexadecimal [32-Bits]
 
@@ -408,7 +412,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG70                                     size      C7A   flags    0
+   7 _SEG70                                     size      D23   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

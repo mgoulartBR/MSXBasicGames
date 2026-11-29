@@ -5,6 +5,7 @@
 #include "../enemy_defs.h"
 /* Boot loader of the V9990 renderer (moved out of the fixed ROM, which is full): resets the chip, writes the HUD patterns,
  * fonts, sprite cells, world tiles and poses, and finally initialises the world (the map lives in VRAM). */
+__sfr __at(0x99) io_vdp;
 __sfr __at(0x60) io_vram;
 __sfr __at(0x63) io_reg;
 __sfr __at(0x64) io_sel;
@@ -147,7 +148,12 @@ u8 music_detect(void) __banked {
 }
 /* V9990 reset and P1 mode (once, before the world is written to VRAM). */
 void video_boot(void) __banked {
- VDP_SetMode(VDP_MODE_SCREEN5);VDP_SetFrequency(VDP_FREQ_60HZ);VDP_EnableVBlank(TRUE);VDP_EnableDisplay(FALSE);
+ /* MSX2 VDP (direct writes; the MSXgl vdp module was dropped to free fixed ROM): SCREEN 5 mode bits, display off, vertical-blank interrupt on, 60 Hz */
+ __asm di __endasm;
+ io_vdp=0x06;io_vdp=0x80;        /* R#0: M3+M4 (GRAPHIC 4) */
+ io_vdp=0x20;io_vdp=0x81;        /* R#1: IE0 (vblank interrupt), display off */
+ io_vdp=(u8)((*(volatile u8*)0xFFE8)&0xFD);io_vdp=0x89;  /* R#9: 60 Hz (NT=0), keeping the other bits */
+ __asm ei __endasm;
  V9_SetPort(V9_P07,2);V9_SetPort(V9_P07,0);
  V9_SetScreenMode(V9_MODE_P1);V9_SetDisplayEnable(FALSE);V9_SetInterrupt(V9_INT_NONE);
  V9_SetCursorEnable(FALSE);V9_SetSpriteEnable(TRUE);V9_SetSpritePatternAddr(V9_P1_SGT_38000);

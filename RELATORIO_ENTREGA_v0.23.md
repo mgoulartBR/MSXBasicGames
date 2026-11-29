@@ -4,9 +4,9 @@ Branch `claude/trusting-dirac-x9z16y` (repositório `mgoulartBR/MSXBasicGames`).
 
 | Item | Valor |
 |---|---|
-| SHA-256 da ROM | `8bf2e93473023eb6ff3ec577ef59a562dae422ac3bc9bb7204df8b510c7450f6` |
+| SHA-256 da ROM | `ad9a7446746ff94214f65417b44d1cefae4965df7408a1d1945ace6fab6ad5e5` |
 | Tamanho | 1 048 576 B (128 segmentos de 8 KB; usados até o 107) |
-| Código fixo | termina em 9F05 contando a biblioteca e os valores iniciais (limite A000: sobram ~250 B) |
+| Código fixo | termina em 93D1 contando a biblioteca e os valores iniciais (limite A000: sobram ~3 KB) |
 | RAM | termina em EA44 (limite F380: sobram ~2,3 KB) |
 | Carga inicial | ~33,5 s no openMSX; ~5 s para carregar uma missão |
 | Tag pendente | `git tag v0.13-final 3b6414d && git push origin v0.13-final` (precisa ser feito por você) |
@@ -27,7 +27,7 @@ Branch `claude/trusting-dirac-x9z16y` (repositório `mgoulartBR/MSXBasicGames`).
 ### Campanha (v0.14–v0.15b)
 - Estados do jogo: título → menu → briefing → jogo → vitória/derrota → fim da campanha.
 - Texto em 4 idiomas (PT, EN, ES, JA só em kana), fonte 8×8 com acentos e kana.
-- Objetivos: destruir a fortaleza, sobreviver N minutos, derrotar N inimigos, juntar ouro, construir.
+- Objetivos: destruir a fortaleza, sobreviver N minutos, derrotar N inimigos, juntar ouro, construir, **segurar uma bandeira** e **escoltar o mensageiro** (v0.30).
 - **8 missões por lado**, todas em mapas grandes (quatro 64×64 e quatro 128×128).
 
 ### Áudio FM (v0.16, v0.21)
@@ -69,7 +69,7 @@ Detalhes por versão: `KingdomsAtWar_v0.13/CHANGELOG.md`. Roteiro: `PLANO_v1.md`
 
 ## 3. Como foi verificado
 
-- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa, com o ROM final v0.28 (SHA acima): código de saída 0, 80 blocos de resultado, nenhuma falha.
+- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa, com o ROM final v0.30 (SHA acima): código de saída 0, 88 blocos de resultado, nenhuma falha.
 - Os testes de música usam a máquina `C-BIOS_MSX2+` (traz MSX-Music); os demais, `C-BIOS_MSX2` com `gfx9000`.
 - Gravações de referência do áudio (feitas do emulador): `entrega/trilha_FM_v0.28.mp3` (humanos e efeitos), `entrega/trilha_FM_insepultos_v0.28.mp3` e `entrega/trilha_missoes_v0.28.mp3` (18 s de cada faixa por missão).
 - **Testes instáveis conhecidos:** `box011` (arrasto rápido do mouse) falha de vez em quando e é repetido até 3 vezes na suíte; cliques de teclado em `ui_hud` e `ui_polish` têm repetição por causa disso.
@@ -126,7 +126,7 @@ Equipamento: MSX2 ou superior com GFX9000 (V9990), cartucho flash ou emulador de
 3. **Jogar e equilibrar:** primeira onda, intervalo, ouro, vidas e custos dos mortos.
 4. **Arte:** unidades novas dos mortos, briefing próprio (se quiser substituir o derivado), ícones melhores.
 5. **Revisão por falante nativo** dos kanas e dos textos novos.
-6. **Opcionais:** mais objetivos (escolta, capturar ponto).
+6. **Opcionais:** mais objetivos (capturar vários pontos, chefe); mais objetivos (escolta, capturar ponto).
 
 ## 7. Como reconstruir e testar
 

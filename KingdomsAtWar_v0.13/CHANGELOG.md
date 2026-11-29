@@ -377,3 +377,10 @@ FREE mostra 0/4 porque os quatro lugares disponíveis no motor atual estão ocup
 
 ## v0.29b - desempenho em mapas grandes medido
 - `tests/perf_bigmap.tcl`: cadencia de quadros (parado, camera rolando, 4 unidades andando, combate) em qualquer missao/lado; `KAW_MM=0` esconde o minimapa, `KAW_MUTE=1` silencia, `KAW_PROF=1` conta chamadas e amostra o PC. Resultados em `RELATORIO_DESEMPENHO_v0.29.md`: 64x64 e 128x128 rodam igual (rolagem ~20 fps, andando ~22, combate ~23-24; p90 70-90 ms); musica custa 2-7%; sem mudanca de ROM (uma otimizacao em `p1_cell` foi testada e descartada: sem ganho).
+
+## v0.30 - objetivos novos: segurar a bandeira e escolta
+- `OBJ_CAPTURE` (segurar a bandeira N s: unidade propria a <=2 celulas, nenhum inimigo a <=4; sem ninguem o contador recua) e `OBJ_ESCORT` (a unidade 1 deve chegar a <=1 celula da bandeira viva; se morrer, derrota). `end_check` avalia uma vez por segundo; `obj_prog` (0..100) vira a barra fina do rodape quando nao ha obra/treino.
+- Os pontos de interesse saem de `tools/maps.py` (`map_poi`: captura a 38% do caminho castelo->portao inimigo, escolta a 85%, em celulas de grama) e sao copiados por `map_load`. A bandeira e desenhada como a dos predios inimigos (retangulos da camada A, `video_sprites`) e aparece como ponto amarelo no minimapa.
+- Missoes: Humanos 3 "Retomar o posto" (captura) e 7 "O mensageiro" (escolta); Insepultos 2 "O marco de almas" (captura) e 7 "O arauto" (escolta). Textos nos 4 idiomas.
+- **Codigo fixo liberado:** o modulo `vdp` do MSXgl (~3,3 KB de funcoes nao usadas) saiu; `video_boot` escreve R#0/R#1/R#9 direto na porta 99h (modo, vblank, 60 Hz). Codigo fixo termina em 93D1 (antes 9F05).
+- Testes: `objectives.tcl` (captura, escolta, escolta com mensageiro morto, lado dos mortos). `box011` (arrasto rapido) passou a espacar os eventos em 60 ms: com 40 ms o resultado dependia do tempo exato do codigo (condicao de corrida do proprio teste).

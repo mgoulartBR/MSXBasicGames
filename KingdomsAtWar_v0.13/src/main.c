@@ -211,6 +211,7 @@ u8 building_size(u8 type) {return build_sizes[type];}
 
 /* S,E,N,W. Kept outside Unit so route/debug ABI stays 16 bytes. */
 
+u8 poi_cx,poi_cy,poi_ex,poi_ey,obj_prog,esc_d0;u16 cap_t; /* mission points of interest (capture flag, escort goal) and objective progress */
 u8 goal_x[N],goal_y[N],nav_partial[N];u8 pb_x,pb_y,eb_x,eb_y,ai_route_n,ai_rx[128],ai_ry[128],ai_wpi[4],map_custom;u8 fog_refresh,fog_build_dirty;u16 fog_epoch;u8 map_w,map_h,nav_x0,nav_y0;
 
 u8 repair_target[N],repair_timer[N],repair_active,repair_pending,tower_cooldown[BMAX];

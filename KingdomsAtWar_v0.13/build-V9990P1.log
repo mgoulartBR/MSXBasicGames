@@ -21,11 +21,11 @@
 └───────────────────────────────────────────────────────────────────────────┘
 [94mCompiling KAW9990P1 using SDCC...[0m
 Creating crt0 config file...
-» MSXgl Modules: system,bios,vdp,input,memory,v9990
+» MSXgl Modules: system,bios,input,memory,v9990
 [94mCompiling /home/user/aoineko-fr/msxgl/engine/src/crt0/crt0_rom_mapper.asm using SDASZ80 ASM compiler...[0m
 [92mSuccess[0m
 [94mCompiling ./main.c using SDCC C compiler...[0m
-In file included from ./main.c:238:
+In file included from ./main.c:239:
 ./video.h:274:10: warning: missing terminating ' character
   274 |  ex af,af'
       |          ^
@@ -35,19 +35,17 @@ In file included from ./main.c:238:
 ./video.h:297:10: warning: missing terminating ' character
   297 |  ex af,af'
       |          ^
-./video.h:1177: warning 85: in function video_sprites unreferenced local variable : 'j'
-./video.h:1256: warning 85: in function video_game_reset unreferenced local variable : 'x'
-./video.h:1256: warning 85: in function video_game_reset unreferenced local variable : 'y'
-./video.h:1296: warning 85: in function video_scroll_update unreferenced local variable : 'nx0'
-./video.h:1296: warning 85: in function video_scroll_update unreferenced local variable : 'ny0'
-./video.h:1296: warning 85: in function video_scroll_update unreferenced local variable : 'nx1'
-./video.h:1296: warning 85: in function video_scroll_update unreferenced local variable : 'ny1'
+./video.h:1181: warning 85: in function video_sprites unreferenced local variable : 'j'
+./video.h:1260: warning 85: in function video_game_reset unreferenced local variable : 'x'
+./video.h:1260: warning 85: in function video_game_reset unreferenced local variable : 'y'
+./video.h:1300: warning 85: in function video_scroll_update unreferenced local variable : 'nx0'
+./video.h:1300: warning 85: in function video_scroll_update unreferenced local variable : 'ny0'
+./video.h:1300: warning 85: in function video_scroll_update unreferenced local variable : 'nx1'
+./video.h:1300: warning 85: in function video_scroll_update unreferenced local variable : 'ny1'
 [92mSuccess[0m
 [94mCompiling /home/user/aoineko-fr/msxgl/engine/src/system.c using SDCC C compiler...[0m
 [92mSuccess[0m
 [94mCompiling /home/user/aoineko-fr/msxgl/engine/src/bios.c using SDCC C compiler...[0m
-[92mSuccess[0m
-[94mCompiling /home/user/aoineko-fr/msxgl/engine/src/vdp.c using SDCC C compiler...[0m
 [92mSuccess[0m
 [94mCompiling /home/user/aoineko-fr/msxgl/engine/src/input.c using SDCC C compiler...[0m
 [92mSuccess[0m
@@ -162,9 +160,9 @@ Segment found: banks/art_s53_b3.c (addr: 0035A000h)
 [92mSuccess[0m
 Segment found: banks/art_s54_b3.c (addr: 0036A000h)
 [94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s54_b3.c using SDCC C compiler...[0m
-/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s54_b3.c:271: warning 85: in function video_init unreferenced local variable : 'y'
-/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s54_b3.c:271: warning 85: in function video_init unreferenced local variable : 'b'
-/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s54_b3.c:271: warning 85: in function video_init unreferenced local variable : 'k'
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s54_b3.c:277: warning 85: in function video_init unreferenced local variable : 'y'
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s54_b3.c:277: warning 85: in function video_init unreferenced local variable : 'b'
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s54_b3.c:277: warning 85: in function video_init unreferenced local variable : 'k'
 [92mSuccess[0m
 Segment found: banks/art_s55_b3.c (addr: 0037A000h)
 [94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s55_b3.c using SDCC C compiler...[0m
@@ -192,7 +190,7 @@ Segment found: banks/art_s62_b3.c (addr: 003EA000h)
 [92mSuccess[0m
 Segment found: banks/art_s70_b3.c (addr: 0046A000h)
 [94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s70_b3.c using SDCC C compiler...[0m
-/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s70_b3.c:121: warning 158: overflow in implicit constant conversion
+/home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s70_b3.c:125: warning 158: overflow in implicit constant conversion
 [92mSuccess[0m
 Segment found: banks/art_s71_b3.c (addr: 0047A000h)
 [94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s71_b3.c using SDCC C compiler...[0m
@@ -356,7 +354,7 @@ published under GNU General Public License (GPL)
 MSXhex 1.0.0 - Convert an Intel HEX file to binary
  Start=00004000h Size=00100000h Bank=00002000h Pad=FFh
 Saving /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/KAW9990P1.rom...
- Seg[0000]: Lower=4000h Higher=9F04h Size=24325 (Holes=0)
+ Seg[0000]: Lower=4000h Higher=93D0h Size=21457 (Holes=0)
  Seg[0004]: Lower=A000h Higher=BEF6h Size=7927 (Holes=0)
  Seg[0005]: Lower=A000h Higher=BF45h Size=8006 (Holes=0)
  Seg[0006]: Lower=A000h Higher=BEB3h Size=7860 (Holes=0)
@@ -375,21 +373,21 @@ Saving /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/KAW9990P1.rom...
  Seg[0020]: Lower=A000h Higher=BE61h Size=7778 (Holes=0)
  Seg[0021]: Lower=A000h Higher=A5ADh Size=1454 (Holes=0)
  Seg[0022]: Lower=A000h Higher=BFC0h Size=8129 (Holes=0)
- Seg[0023]: Lower=A000h Higher=B150h Size=4433 (Holes=0)
+ Seg[0023]: Lower=A000h Higher=B345h Size=4934 (Holes=0)
  Seg[0024]: Lower=A000h Higher=A461h Size=1122 (Holes=0)
  Seg[0025]: Lower=A000h Higher=A111h Size=274 (Holes=0)
  Seg[0026]: Lower=A000h Higher=BCBBh Size=7356 (Holes=0)
- Seg[0027]: Lower=A000h Higher=B870h Size=6257 (Holes=0)
+ Seg[0027]: Lower=A000h Higher=B88Ch Size=6285 (Holes=0)
  Seg[0028]: Lower=A000h Higher=A4F8h Size=1273 (Holes=0)
- Seg[0029]: Lower=A000h Higher=BC61h Size=7266 (Holes=0)
+ Seg[0029]: Lower=A000h Higher=BC87h Size=7304 (Holes=0)
  Seg[0030]: Lower=A000h Higher=B4DFh Size=5344 (Holes=0)
  Seg[0031]: Lower=A000h Higher=BFF3h Size=8180 (Holes=0)
  Seg[0050]: Lower=A000h Higher=B3BEh Size=5055 (Holes=0)
  Seg[0051]: Lower=A000h Higher=B3CFh Size=5072 (Holes=0)
- Seg[0052]: Lower=A000h Higher=A4D3h Size=1236 (Holes=0)
+ Seg[0052]: Lower=A000h Higher=A4CEh Size=1231 (Holes=0)
  Seg[0053]: Lower=A000h Higher=A49Dh Size=1182 (Holes=0)
- Seg[0054]: Lower=A000h Higher=AE79h Size=3706 (Holes=0)
- Seg[0055]: Lower=A000h Higher=A821h Size=2082 (Holes=0)
+ Seg[0054]: Lower=A000h Higher=AE72h Size=3699 (Holes=0)
+ Seg[0055]: Lower=A000h Higher=A871h Size=2162 (Holes=0)
  Seg[0056]: Lower=A000h Higher=BEE8h Size=7913 (Holes=0)
  Seg[0057]: Lower=A000h Higher=BF76h Size=8055 (Holes=0)
  Seg[0058]: Lower=A000h Higher=BE18h Size=7705 (Holes=0)
@@ -397,10 +395,10 @@ Saving /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/KAW9990P1.rom...
  Seg[0060]: Lower=A000h Higher=BFC4h Size=8133 (Holes=0)
  Seg[0061]: Lower=A000h Higher=BDFDh Size=7678 (Holes=0)
  Seg[0062]: Lower=A000h Higher=AE78h Size=3705 (Holes=0)
- Seg[0070]: Lower=A000h Higher=AC79h Size=3194 (Holes=0)
+ Seg[0070]: Lower=A000h Higher=AD22h Size=3363 (Holes=0)
  Seg[0071]: Lower=A000h Higher=A4F2h Size=1267 (Holes=0)
  Seg[0072]: Lower=A000h Higher=A4DCh Size=1245 (Holes=0)
- Seg[0073]: Lower=A000h Higher=BEE3h Size=7908 (Holes=0)
+ Seg[0073]: Lower=A000h Higher=BF54h Size=8021 (Holes=0)
  Seg[0074]: Lower=A000h Higher=A97Ah Size=2427 (Holes=0)
  Seg[0075]: Lower=A000h Higher=A700h Size=1793 (Holes=0)
  Seg[0076]: Lower=A000h Higher=AC7Bh Size=3196 (Holes=0)
@@ -446,7 +444,7 @@ Saving /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/out/KAW9990P1.rom...
  Seg[0116]: Lower=A000h Higher=BFFFh Size=8192 (Holes=0)
  Seg[0117]: Lower=A000h Higher=B813h Size=6164 (Holes=0)
  Seg[0118]: Lower=A000h Higher=A124h Size=293 (Holes=0)
- Total size: 472012
+ Total size: 470061
 [92mSuccess[0m
 
 ┌───────────────────────────────────────────────────────────────────────────┐
