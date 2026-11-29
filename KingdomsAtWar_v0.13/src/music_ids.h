@@ -1,7 +1,8 @@
 /* gerado por tools/music.py */
 #define SONG_SIDE_STEP 6   /* musicas dos Insepultos = id + 6 */
-#define SONG_COUNT 12
+#define SONG_COUNT 44
 #define SFX_COUNT 12
+#define SONG_MISSION0 12   /* 12 + ((lado*8+missao)*2 + batalha): calma/batalha de cada missao */
 #define SONG_TITLE 0
 #define SONG_CALM 1
 #define SONG_BATTLE 2

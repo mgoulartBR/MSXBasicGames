@@ -355,6 +355,18 @@ def compile_sfx(spec):
         prev=tk
     toks.append(bytes([0xFF]))
     return b''.join(toks)
+def pack_region(songs_toks,first_bank):
+    """varias musicas por banco: cada uma comeca onde a anterior terminou (se cabem ao menos 300 B) e continua no banco seguinte com 0xFD"""
+    banks=[bytearray()];info=[]
+    for toks in songs_toks:
+        if len(banks[-1])>BANK_SIZE-300:banks.append(bytearray())
+        start=(len(banks)-1,len(banks[-1]))
+        for tk in toks:
+            if len(banks[-1])+len(tk)>BANK_SIZE-1:banks[-1].append(0xFD);banks.append(bytearray())
+            banks[-1]+=tk
+        info.append((first_bank+start[0],0xA000+start[1]))
+    return banks,info
+MISSION_FIRST_BANK=108
 def main():
     banks_all=[];song_info=[]
     for name,fn in SONG_BUILDERS:
@@ -366,24 +378,36 @@ def main():
         banks,loop=pack_tokens(toks,0)
         song_info.append((name,len(banks_all),len(banks),loop,sum(len(b) for b in banks),length/60.0))
         banks_all+= [bytes(b) for b in banks]
+    import music_missions
+    ms_toks=[];ms_names=[]
+    for sg in music_missions.all_songs():
+        W,end=compile_song(sg);bar=sg.tick(bar_units());length=((end+bar)//bar)*bar
+        toks=stream_bytes(W,length);toks.append(bytes([0xFE]));ms_toks.append(toks);ms_names.append(sg.name)
+    mbanks,minfo=pack_region(ms_toks,MISSION_FIRST_BANK)
     sfx_bank=len(banks_all);sfx_blob=bytearray();sfx_ptr=[]
     for name,spec in SFX:
         sfx_ptr.append(len(sfx_blob));sfx_blob+=compile_sfx(spec)
     assert len(sfx_blob)<BANK_SIZE
     banks_all.append(bytes(sfx_blob))
+    for i,b in enumerate(mbanks):
+        n=MISSION_FIRST_BANK+i;(r/'src/banks'/f'art_s{n}_b3.c').write_text('#include "msxgl.h"\nconst u8 artbank_%d[] = {\n'%n+'\n'.join(','.join(map(str,bytes(b)[j:j+32]))+',' for j in range(0,len(b),32))+'\n};\n')
     for i,b in enumerate(banks_all):
         (r/'src/banks'/f'art_s{FIRST_BANK+i}_b3.c').write_text('#include "msxgl.h"\nconst u8 artbank_%d[] = {\n'%(FIRST_BANK+i)+'\n'.join(','.join(map(str,b[j:j+32]))+',' for j in range(0,len(b),32))+'\n};\n')
-    ids='/* gerado por tools/music.py */\n#define SONG_SIDE_STEP 6   /* musicas dos Insepultos = id + 6 */\n#define SONG_COUNT %d\n#define SFX_COUNT %d\n'%(len(song_info),len(SFX))
+    ids='/* gerado por tools/music.py */\n#define SONG_SIDE_STEP 6   /* musicas dos Insepultos = id + 6 */\n#define SONG_COUNT %d\n#define SFX_COUNT %d\n#define SONG_MISSION0 %d   /* 12 + ((lado*8+missao)*2 + batalha): calma/batalha de cada missao */\n'%(len(song_info)+len(minfo),len(SFX),len(song_info))
     for k,(name,*_) in enumerate(song_info):ids+='#define SONG_%s %d\n'%(name.upper(),k)
     for k,(name,_) in enumerate(SFX):ids+='#define SFX_%s %d\n'%(name.upper(),k)
     (r/'src/music_ids.h').write_text(ids)
-    out='/* gerado por tools/music.py */\n#include "music_ids.h"\n#define SFX_BANK %d\n'%(FIRST_BANK+sfx_bank)
-    out+='static const u8 song_bank[]={%s};\n'%','.join(str(FIRST_BANK+s[1]) for s in song_info)
-    out+='static const u8 song_loop_bank[]={%s};\n'%','.join(str(FIRST_BANK+s[1]+s[3][0]) for s in song_info)
-    out+='static const u16 song_loop_ptr[]={%s};\n'%','.join(str(0xA000+s[3][1]) for s in song_info)
-    out+='static const u8 sfx_prio[]={%s};\n'%','.join(str(sp['prio']) for _,sp in SFX)
-    out+='static const u16 sfx_ptr[]={%s};\n'%','.join(str(0xA000+p) for p in sfx_ptr)
+    sb=[FIRST_BANK+s[1] for s in song_info]+[b for b,_ in minfo]
+    sp=[0xA000]*len(song_info)+[p for _,p in minfo]
+    out='/* gerado por tools/music.py: tabelas das musicas (lidas por music_play, no banco 118); a repeticao volta ao inicio da musica */\n#include "music_ids.h"\n'
+    out+='static const u8 song_bank[]={%s};\n'%','.join(map(str,sb))
+    out+='static const u16 song_ptr[]={%s};\n'%','.join(map(str,sp))
     (r/'src/music_data.h').write_text(out)
+    sf='/* gerado por tools/music.py: efeitos sonoros */\n#include "music_ids.h"\n#define SFX_BANK %d\n'%(FIRST_BANK+sfx_bank)
+    sf+='static const u8 sfx_prio[]={%s};\n'%','.join(str(sp_['prio']) for _,sp_ in SFX)
+    sf+='static const u16 sfx_ptr[]={%s};\n'%','.join(str(0xA000+p_) for p_ in sfx_ptr)
+    (r/'src/sfx_data.h').write_text(sf)
     for name,first,n,loop,size,secs in song_info:print(f'{name:8s} bancos {FIRST_BANK+first}..{FIRST_BANK+first+n-1}  {size} B  {secs:.1f} s')
+    print('musicas por missao:',len(minfo),'em',len(mbanks),'bancos',MISSION_FIRST_BANK,'..',MISSION_FIRST_BANK+len(mbanks)-1,[len(b) for b in mbanks])
     print('sfx',len(sfx_blob),'B no banco',FIRST_BANK+sfx_bank,[len(compile_sfx(sp)) for _,sp in SFX])
 if __name__=='__main__':main()

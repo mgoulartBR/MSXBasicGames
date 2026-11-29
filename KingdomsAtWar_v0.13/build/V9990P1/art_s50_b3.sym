@@ -14,7 +14,7 @@ Symbol Table
   7 _draw_items                                                     000009D6 R
   7 _draw_title                                                     00000025 R
     _end_hide                                                       ******** GX
-  7 _end_screen                                                     0000112E GR
+  7 _end_screen                                                     00001141 GR
     _end_show                                                       ******** GX
     _fm_found                                                       ******** GX
     _g_ACPAGE                                                   =   0000FAF6 G
@@ -293,7 +293,7 @@ Symbol Table
     _kbrow                                                          ******** GX
     _lang                                                           ******** GX
     _menu_auto                                                      ******** GX
-  7 _menu_run                                                       00000CBD GR
+  7 _menu_run                                                       00000CD0 GR
     _mission_n                                                      ******** GX
     _mission_total                                                  ******** GX
     _mouse_x                                                        ******** GX
@@ -307,7 +307,7 @@ Symbol Table
     _music_cur                                                      ******** GX
     _music_play                                                     ******** GX
     _music_stop                                                     ******** GX
-  7 _opt_change                                                     00000C41 R
+  7 _opt_change                                                     00000C54 R
   7 _opt_line                                                       000008A1 R
     _opt_music                                                      ******** GX
     _opt_sfx                                                        ******** GX
@@ -348,10 +348,12 @@ Symbol Table
     b_end_screen                                                =   00000032 G
     b_hud_init                                                      ******** GX
     b_menu_run                                                  =   00000032 G
+    b_music_play                                                    ******** GX
     b_save_boot                                                 =   00000032 G
     b_save_progress                                             =   00000032 G
     b_save_write                                                =   00000032 G
     b_sram_probe                                                =   00000032 G
+
 
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 7
 Hexadecimal [32-Bits]
@@ -365,7 +367,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG50                                     size     13AC   flags    0
+   7 _SEG50                                     size     13BF   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

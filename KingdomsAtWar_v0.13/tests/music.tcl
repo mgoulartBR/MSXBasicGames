@@ -36,8 +36,8 @@ proc mus_case {} {
  ck drums_play {$drum==1}
  # efeito sonoro: toca o efeito 'alarm' (id 9) pela estrutura sx
  # efeito 'alarm' (id 9) no canal 5 pela estrutura sx
- set tbl [regexp -inline {sfx_ptr\[\]=\{([0-9,]+)\}} [exec cat ../src/music_data.h]]
- set ptrs [split [lindex $tbl 1] ,];set bank [lindex [regexp -inline {SFX_BANK ([0-9]+)} [exec cat ../src/music_data.h]] 1]
+ set tbl [regexp -inline {sfx_ptr\[\]=\{([0-9,]+)\}} [exec cat ../src/sfx_data.h]]
+ set ptrs [split [lindex $tbl 1] ,];set bank [lindex [regexp -inline {SFX_BANK ([0-9]+)} [exec cat ../src/sfx_data.h]] 1]
  set p [lindex $ptrs 9];set a $::S(sx)
  debug write memory $a 0;debug write memory [expr {$a+1}] 0;debug write memory [expr {$a+2}] $bank
  debug write memory [expr {$a+4}] [expr {$p&255}];debug write memory [expr {$a+5}] [expr {$p>>8}];debug write memory $a 1

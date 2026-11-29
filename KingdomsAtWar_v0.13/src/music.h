@@ -5,7 +5,7 @@
  * Tokens: 00..3F register + value | 80+k wait k+1 frames | FD next bank | FE loop | FF end. */
 #ifndef KAW_MUSIC_H
 #define KAW_MUSIC_H
-#include "music_data.h"
+#include "sfx_data.h"
 typedef struct {u8 on,delay,bank,lbank;u16 ptr,lptr;} MStream;
 MStream ms,sx;
 extern u8 side;
@@ -53,14 +53,8 @@ void music_isr(void) {
  if(sx.on)stream_run(&sx,0);
  *(volatile u8*)0x7800=g_Bank3Segment;
 }
-void music_play(u8 id) {
- u8 r;
- if(!fm_ok || !opt_music || (id==music_cur && side==music_side))return;
- r=(u8)(id+(side?SONG_SIDE_STEP:0)); /* the Unburied campaign has its own set of songs */
- __asm di __endasm;
- music_cur=id;music_side=side;ms.on=0;ms.delay=0;ms.bank=song_bank[r];ms.ptr=0xA000;ms.lbank=song_loop_bank[r];ms.lptr=song_loop_ptr[r];ms.on=1;
- __asm ei __endasm;
-}
+u8 music_real;
+/* music_play (with the song tables) is banked: bank 118, src/banks/art_s118_b3.c */
 void music_stop(void) {
  u8 c;
  if(!fm_ok)return;

@@ -4,9 +4,9 @@ Branch `claude/trusting-dirac-x9z16y` (repositório `mgoulartBR/MSXBasicGames`).
 
 | Item | Valor |
 |---|---|
-| SHA-256 da ROM | `049190644811110dda97446c9608e23894d94e00f48b71510ad5c958eb37c50e` |
+| SHA-256 da ROM | `2407a62185e5f0bd7f542014f8f5ae336e783abbe11cc487933c14526800e313` |
 | Tamanho | 1 048 576 B (128 segmentos de 8 KB; usados até o 107) |
-| Código fixo | termina em 9F7F contando a biblioteca e os valores iniciais (limite A000: sobram ~130 B) |
+| Código fixo | termina em 9F05 contando a biblioteca e os valores iniciais (limite A000: sobram ~250 B) |
 | RAM | termina em EA44 (limite F380: sobram ~2,3 KB) |
 | Carga inicial | ~33,5 s no openMSX; ~5 s para carregar uma missão |
 | Tag pendente | `git tag v0.13-final 3b6414d && git push origin v0.13-final` (precisa ser feito por você) |
@@ -32,7 +32,7 @@ Branch `claude/trusting-dirac-x9z16y` (repositório `mgoulartBR/MSXBasicGames`).
 
 ### Áudio FM (v0.16, v0.21)
 - Música e efeitos no **MSX-MUSIC (OPLL)**: detecção do chip interno ou FM-PAC, motor na interrupção do V9990 (um quadro = um tick), partituras compiladas de MML (`tools/music.py`) para fluxos de escritas no OPLL.
-- **12 faixas** (6 dos humanos, 6 dos Insepultos: título, calma, batalha, vitória, derrota, fim) e **12 efeitos** num canal reservado.
+- **44 faixas:** 12 gerais (6 de cada lado: título, calma, batalha, vitória, derrota, fim) e **32 por missão** (calma e batalha de cada uma das 8 missões de cada lado, v0.27, geradas por um compositor algorítmico) e **12 efeitos** num canal reservado.
 - A música muda com a situação (batalha quando há inimigo à vista).
 
 ### Interface (v0.17–v0.19)
@@ -69,9 +69,9 @@ Detalhes por versão: `KingdomsAtWar_v0.13/CHANGELOG.md`. Roteiro: `PLANO_v1.md`
 
 ## 3. Como foi verificado
 
-- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa, com o ROM final v0.26 (SHA acima): código de saída 0, 76 blocos de resultado, nenhuma falha.
+- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa, com o ROM final v0.27 (SHA acima): código de saída 0, 80 blocos de resultado, nenhuma falha.
 - Os testes de música usam a máquina `C-BIOS_MSX2+` (traz MSX-Music); os demais, `C-BIOS_MSX2` com `gfx9000`.
-- Gravações de referência do áudio (feitas do emulador): `entrega/trilha_FM_v0.16.mp3` (humanos e efeitos) e `entrega/trilha_FM_insepultos_v0.21.mp3`.
+- Gravações de referência do áudio (feitas do emulador): `entrega/trilha_FM_v0.16.mp3` (humanos e efeitos), `entrega/trilha_FM_insepultos_v0.21.mp3` e `entrega/trilha_missoes_v0.27.mp3` (18 s de cada faixa por missão).
 - **Testes instáveis conhecidos:** `box011` (arrasto rápido do mouse) falha de vez em quando e é repetido até 3 vezes na suíte; cliques de teclado em `ui_hud` e `ui_polish` têm repetição por causa disso.
 
 ## 4. Limites e coisas que ficaram como estão
@@ -126,7 +126,7 @@ Equipamento: MSX2 ou superior com GFX9000 (V9990), cartucho flash ou emulador de
 3. **Jogar e equilibrar:** primeira onda, intervalo, ouro, vidas e custos dos mortos.
 4. **Arte:** unidades novas dos mortos, briefing próprio (se quiser substituir o derivado), ícones melhores.
 5. **Revisão por falante nativo** dos kanas e dos textos novos.
-6. **Opcionais:** música por missão; mais objetivos (escolta, capturar ponto).
+6. **Opcionais:** mais objetivos (escolta, capturar ponto).
 
 ## 7. Como reconstruir e testar
 

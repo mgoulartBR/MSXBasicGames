@@ -389,10 +389,12 @@ Symbol Table
     b_minimap_tick                                              =   00000046 G
     b_mm_click                                                  =   00000046 G
     b_mm_hit                                                    =   00000046 G
+    b_music_play                                                    ******** GX
     b_order_at                                                      ******** GX
     b_placement_valid                                               ******** GX
     b_selection_update                                              ******** GX
     b_ui_keys                                                   =   00000046 G
+
 
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 8
 Hexadecimal [32-Bits]
@@ -406,7 +408,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG70                                     size      C72   flags    0
+   7 _SEG70                                     size      C7A   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

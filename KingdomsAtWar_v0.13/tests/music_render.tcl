@@ -29,8 +29,8 @@ proc mr_case {} {
  }
  # efeitos em sequencia (1,2 s cada), na ordem de tools/music.py
  debug write memory $::S(ms) 0
- set tbl [regexp -inline {sfx_ptr\[\]=\{([0-9,]+)\}} [exec cat ../src/music_data.h]]
- set ptrs [split [lindex $tbl 1] ,];set bank [lindex [regexp -inline {SFX_BANK ([0-9]+)} [exec cat ../src/music_data.h]] 1]
+ set tbl [regexp -inline {sfx_ptr\[\]=\{([0-9,]+)\}} [exec cat ../src/sfx_data.h]]
+ set ptrs [split [lindex $tbl 1] ,];set bank [lindex [regexp -inline {SFX_BANK ([0-9]+)} [exec cat ../src/sfx_data.h]] 1]
  record start -audioonly ../../musica/efeitos.wav
  foreach p $ptrs {
   set a $::S(sx)

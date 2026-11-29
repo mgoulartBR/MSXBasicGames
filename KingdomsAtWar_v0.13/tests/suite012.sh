@@ -16,6 +16,7 @@ if [[ "$KAW_SUITE_VARIANT" == V9990P1 ]]; then
  KAW_SIDE=1 KAW_MENU=1 KAW_OBJ=1 KAW_TEST_SCRIPT=allmaps.tcl python3 tests/run_tests.py V9990P1
  KAW_MENU=1 KAW_TEST_SCRIPT=undead_campaign.tcl python3 tests/run_tests.py V9990P1
  KAW_MENU=1 KAW_TEST_SCRIPT=undead_rules.tcl python3 tests/run_tests.py V9990P1
+ for KAW_SD in 0 1; do KAW_SIDE=$KAW_SD KAW_MENU=1 KAW_OBJ=1 KAW_MACHINE=C-BIOS_MSX2+ KAW_TEST_SCRIPT=music_missions.tcl python3 tests/run_tests.py V9990P1; done
  KAW_MENU=1 KAW_TEST_SCRIPT=password_flow.tcl python3 tests/run_tests.py V9990P1
  rm -rf "$HOME/.openMSX/persistent/roms/KAW9990P1.ROM"   # SRAM do cartucho: duas fases em processos separados
  for KAW_PH in A B; do KAW_MACHINE=C-BIOS_MSX2+ KAW_ROMTYPE=ASCII8SRAM8 KAW_PHASE=$KAW_PH KAW_MENU=1 KAW_TEST_SCRIPT=sram_save.tcl python3 tests/run_tests.py V9990P1; done
