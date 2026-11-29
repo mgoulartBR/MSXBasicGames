@@ -145,18 +145,3 @@ Segment found: banks/art_s30_b3.c (addr: 001EA000h)
 [92mSuccess[0m
 Segment found: banks/art_s31_b3.c (addr: 001FA000h)
 [94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s31_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s50_b3.c (addr: 0032A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s50_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s51_b3.c (addr: 0033A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s51_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s52_b3.c (addr: 0034A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s52_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s53_b3.c (addr: 0035A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s53_b3.c using SDCC C compiler...[0m
-[92mSuccess[0m
-Segment found: banks/art_s54_b3.c (addr: 0036A000h)
-[94mCompiling /home/user/MSXBasicGames/KingdomsAtWar_v0.13/src/banks/art_s54_b3.c using SDCC C compiler...[0m
