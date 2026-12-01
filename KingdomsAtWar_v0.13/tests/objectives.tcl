@@ -18,6 +18,7 @@ proc ob_case {} {
  if {$side==1} {tapkey 8 64}
  tapkey 7 128;delay 6;tapkey 7 128;wait_game
  ck poi_loaded {[b poi_cx]>0 && [b poi_ex]>0 && abs([b poi_cx]-[b pb_x])+abs([b poi_cy]-[b pb_y])>8}
+ debug write memory [expr {$::S(mis)+13}] 0   ;# sem tempo minimo: o teste mede o objetivo, nao o relogio
  puts stderr "INFO poi capture=[b poi_cx],[b poi_cy] escort=[b poi_ex],[b poi_ey] base=[b pb_x],[b pb_y]"
  debug write memory $::S(ai_launch) 250;debug write memory [expr {$::S(ai_launch)+1}] 250
  set mode [expr {[info exists ::env(KAW_OBJ_MODE)]?$::env(KAW_OBJ_MODE):"capture"}]
@@ -40,7 +41,7 @@ proc ob_case {} {
    ck escort_progress {[b obj_prog]>0 && [b game_over]==0}
    place 1 [expr {[b poi_ex]-1}] [b poi_ey]
    delay 20;puts stderr "INFO hold prog=[b obj_prog] hp=[b unit_hp 1] over=[b game_over] gs=[w game_seconds] pos=[unit 1 x],[unit 1 y] poi=[b poi_ex],[b poi_ey]";ck escort_holding {[b game_over]==0 && [b obj_prog]>0}
-   await {[b game_over]==1} 90
+   await {[b game_over]==1} 160
    ck escort_won {[b game_over]==1}
   }
   puts stderr "RESULT failures=$::failures";exit

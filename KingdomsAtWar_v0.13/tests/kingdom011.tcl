@@ -45,8 +45,8 @@ proc kingdom011 {} {
  await {[b unit_hp 9]==0} 40
  ck tower_defeats_defender {[w combat_kills]==2 && [b building_hp $tower]>0}
  attack011 7 129
- await {[b building_hp 1]<180} 140
- ck upgraded_ram_damage {[b building_hp 1]<=142}
+ await {[b building_hp 1]<255} 140
+ ck upgraded_ram_damage {[b building_hp 1]<=217}
  await {[bd 1 state]==0 && [w combat_buildings]==1} 40
  ck castle_destroyed {[b building_hp 1]==0 && [b building_hp]==240}
  ck all_buildings_and_units {[b building_count]==10 && [b unit_count]==8 && [conserved]}

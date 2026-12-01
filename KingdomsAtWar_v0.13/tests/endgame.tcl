@@ -34,7 +34,7 @@ proc eg_case {} {
  await {[b game_over]==0 && [w game_seconds]<5} 20
  await {[w sim_ticks]>30} 30
  ck restarted {[b game_over]==0 && [w game_seconds]<20}
- ck new_game_running {[w sim_ticks]>0 && [b building_hp 0]==240 && [b building_hp 1]==180 && [bd 0 state]==2 && [bd 1 state]==2 && [b game_over]==0}
+ ck new_game_running {[w sim_ticks]>0 && [b building_hp 0]==240 && [b building_hp 1]==255 && [bd 0 state]==2 && [bd 1 state]==2 && [b game_over]==0}
  shot endgame-restarted
  puts stderr "RESULT failures=$::failures";exit
 }

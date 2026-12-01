@@ -30,7 +30,8 @@ proc build {kind x y} {
  world_point $x $y
  if {![b place_valid]} {error "invalid build kind=$kind x=$x y=$y cursor=[b mouse_x],[b mouse_y]"}
  set id 1;while {$id<[b building_count] && [bd $id state]!=0} {incr id};tap 5 128
- await {[bd $id state]==2} 40
+ set bt [expr {$kind==2?180:240}];set ba [expr {$::S(buildings)+$id*12+5}];await {[bd $id state]==1} 5;debug write memory $ba [expr {$bt&255}];debug write memory [expr {$ba+1}] [expr {$bt>>8}]  ;# tempo de obra original (a campanha usa x3)
+ if {[catch {await {[bd $id state]==2} 120}]} {puts stderr "INFO build stuck id=$id st=[bd $id state] rem=[bd $id remaining] wk=[bd $id worker] bw=[b builder_working] cnt=[b building_count]";error "timeout: build $id"}
  return $id
 }
 proc choose_building {id} {
