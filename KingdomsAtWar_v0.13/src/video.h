@@ -78,7 +78,7 @@ u8 rf_cx,rf_cy;
 void video_stream(void) {
  u8 n,m,x0,y0;
  if(!video_enabled)return;
- m=sprites_dirty?1:6; /* spend idle frames, barely touch busy ones */
+ m=sprites_dirty?0:2; /* heal 2 cells per idle frame (about 1.5 s per sweep); none while the screen is busy */
  x0=(u8)(cam_x>>4);y0=(u8)(cam_y>>4);
  for(n=0;n<m;++n) {
   u8 x=x0+rf_cx,y=y0+rf_cy;
@@ -118,7 +118,7 @@ void p1_cell(u8 x,u8 y) {
  st=fog_at(x,y);
  a=PNT_B+((u16)(y&31)<<8)+((u16)(x&31)<<2);
  if(!st) {names_put(a,1,1,1,1);return;}
- {u8 art=fog_art(x,y);
+ {u8 art=st==2?art_tile(x,y):fmem_get(x,y);
   if(art>=64 && art<201) {
    u8 t=tile(x,y),bi=BIDX(t);
    if(bi!=255) {
@@ -1272,20 +1272,24 @@ void video_enable(void) {
 /* World layers in VRAM (stride 128 bytes per row, so maps up to 128x128 fit): terrain, art, stock and the player's fog memory.
  * 0x66000..0x7A000 is free VRAM (above the raw enemy tiles, below the layer A names). The RAM array terrain[] mirrors the
  * 32x32 window the navigation works on; tile_set keeps both. */
-static u8 vm_get(u32 a) {u8 v;__asm di __endasm;io_sel=3;io_reg=(u8)a;io_reg=(u8)(a>>8);io_reg=(u8)(a>>16);v=io_vram;__asm ei __endasm;return v;}
+static u8 vm_get16(u16 lo,u8 hi) {u8 v;__asm di __endasm;io_sel=3;io_reg=(u8)lo;io_reg=(u8)(lo>>8);io_reg=hi;v=io_vram;__asm ei __endasm;return v;}
+static void vm_put16(u16 lo,u8 hi,u8 v) {__asm di __endasm;io_sel=0;io_reg=(u8)lo;io_reg=(u8)(lo>>8);io_reg=hi;io_vram=v;__asm ei __endasm;}
+/* map layers live below 0x7A000 and each is 128x128: low 16 bits = base+y*128+x never carries for y<128 */
+#define MG(base,x,y) vm_get16((u16)((base)&0xFFFFUL)+((u16)(y)<<7)+(x),(u8)((base)>>16))
+#define MP(base,x,y,v) vm_put16((u16)((base)&0xFFFFUL)+((u16)(y)<<7)+(x),(u8)((base)>>16),v)
 static void vm_put(u32 a,u8 v) {__asm di __endasm;io_vset(a);io_vram=v;__asm ei __endasm;}
 #define MAPA(base,x,y) ((base)+((u32)(y)<<7)+(x))
-u8 tile(u8 x,u8 y) {return vm_get(MAPA(MAP_T,x,y));}
+u8 tile(u8 x,u8 y) {return MG(MAP_T,x,y);}
 u8 mm_dirty[16]; /* map rows whose terrain or explored flags changed since the minimap last sampled them (bit y&7 of byte y>>3) */
-void tile_set(u8 x,u8 y,u8 t) {mm_dirty[y>>3]|=(u8)(1<<(y&7));vm_put(MAPA(MAP_T,x,y),t);if(x>=nav_x0 && x<nav_x0+32 && y>=nav_y0 && y<nav_y0+32)terrain[((u16)(y-nav_y0)<<5)+(x-nav_x0)]=t;}
-u8 art_tile(u8 x,u8 y) {return vm_get(MAPA(MAP_ART,x,y));}
-void art_set(u8 x,u8 y,u8 a) {vm_put(MAPA(MAP_ART,x,y),a);}
-u8 stock_get(u8 x,u8 y) {return vm_get(MAPA(MAP_STOCK,x,y));}
-void stock_set(u8 x,u8 y,u8 n) {vm_put(MAPA(MAP_STOCK,x,y),n);}
-u8 fmem_get(u8 x,u8 y) {return vm_get(MAPA(MAP_FOGM,x,y));}
-void fmem_set(u8 x,u8 y,u8 a) {vm_put(MAPA(MAP_FOGM,x,y),a);}
-u8 fogx_get(u8 x,u8 y) {return vm_get(MAPA(MAP_FOGX,x,y));}
-void fogx_set(u8 x,u8 y,u8 v) {mm_dirty[y>>3]|=(u8)(1<<(y&7));vm_put(MAPA(MAP_FOGX,x,y),v);}
+void tile_set(u8 x,u8 y,u8 t) {mm_dirty[y>>3]|=(u8)(1<<(y&7));MP(MAP_T,x,y,t);if(x>=nav_x0 && x<nav_x0+32 && y>=nav_y0 && y<nav_y0+32)terrain[((u16)(y-nav_y0)<<5)+(x-nav_x0)]=t;}
+u8 art_tile(u8 x,u8 y) {return MG(MAP_ART,x,y);}
+void art_set(u8 x,u8 y,u8 a) {MP(MAP_ART,x,y,a);}
+u8 stock_get(u8 x,u8 y) {return MG(MAP_STOCK,x,y);}
+void stock_set(u8 x,u8 y,u8 n) {MP(MAP_STOCK,x,y,n);}
+u8 fmem_get(u8 x,u8 y) {return MG(MAP_FOGM,x,y);}
+void fmem_set(u8 x,u8 y,u8 a) {MP(MAP_FOGM,x,y,a);}
+u8 fogx_get(u8 x,u8 y) {return MG(MAP_FOGX,x,y);}
+void fogx_set(u8 x,u8 y,u8 v) {mm_dirty[y>>3]|=(u8)(1<<(y&7));MP(MAP_FOGX,x,y,v);}
 void map_clear_fog(void) {V9_FillVRAM(MAP_FOGM,0,16384);V9_FillVRAM(MAP_FOGX,0,16384);}
 /* The rendered rectangle follows the camera (view plus a margin of cells): cells entering it are drawn, the ones leaving are
  * simply overwritten by the torus. Called every frame before the sprites; a fresh rectangle (reset) draws everything. */
