@@ -59,6 +59,18 @@ u8 fog_update(void) __banked {
  fog_cur=0;
  return 1;
 }
+/* x interval [lo,hi] of the disc (same shape as in_disc) on row y; 0 when the row misses it */
+static u8 row_iv(u8 on,u8 sx,u8 sy,u8 r,u8 y,u8* lo,u8* hi) {
+ u8 dy,w;
+ if(!on)return 0;
+ dy=y>sy?y-sy:sy-y;if(dy>r)return 0;
+ w=r+(r>>1)-dy;if(w>r)w=r;
+ *lo=sx>w?sx-w:0;*hi=sx+w;return 1;
+}
+static void fog_cell(u8 x,u8 y,u8 enter) {
+ if(enter){fogx_set(x,y,1);fmem_set(x,y,art_tile(x,y));}
+ p1_cell(x,y);
+}
 /* One changed source: its old and new discs. Returns when all rows of the union box were visited. */
 static void apply_slot(u8 s) {
  u8 x,y,x0,x1,y0,y1,r0=fo_r[s],r1=fs_r[s];
@@ -69,11 +81,13 @@ static void apply_slot(u8 s) {
  if(on1){u8 a=fs_x[s]>r1?fs_x[s]-r1:0,b=fs_x[s]+r1,c=fs_y[s]>r1?fs_y[s]-r1:0,d=fs_y[s]+r1;
   if(a<x0)x0=a;if(b>x1)x1=b;if(c<y0)y0=c;if(d>y1)y1=d;}
  if(x1>=map_w)x1=map_w-1;if(y1>=map_h)y1=map_h-1;
- for(y=y0;y<=y1;++y)for(x=x0;x<=x1;++x) {
-  u8 a=in_disc(on0,fo_x[s],fo_y[s],r0,x,y),b=in_disc(on1,fs_x[s],fs_y[s],r1,x,y);
-  if(a==b)continue;
-  if(b){fogx_set(x,y,1);fmem_set(x,y,art_tile(x,y));}
-  p1_cell(x,y);
+ /* per row: the old and new discs are x intervals; only cells in exactly one of them change */
+ for(y=y0;y<=y1;++y) {
+  u8 l0,h0,l1,h1,k0=row_iv(on0,fo_x[s],fo_y[s],r0,y,&l0,&h0),k1=row_iv(on1,fs_x[s],fs_y[s],r1,y,&l1,&h1);
+  if(k0 && h0>=map_w)h0=map_w-1;
+  if(k1 && h1>=map_w)h1=map_w-1;
+  if(k0)for(x=l0;x<=h0;++x)if(!k1 || x<l1 || x>h1)fog_cell(x,y,0);   /* leaves the sight */
+  if(k1)for(x=l1;x<=h1;++x)if(!k0 || x<l0 || x>h0)fog_cell(x,y,1);   /* enters the sight */
  }
  fo_on[s]=fs_on[s];fo_x[s]=fs_x[s];fo_y[s]=fs_y[s];fo_r[s]=fs_r[s];
 }
