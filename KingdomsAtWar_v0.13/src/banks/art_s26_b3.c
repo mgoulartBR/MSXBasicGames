@@ -93,7 +93,7 @@ void combat_init(void) __banked {
  for(i=0;i<BMAX;++i) {building_owner[i]=0;building_hp[i]=i?0:240;}
  nav_base_dirty=1;
  if(!map_custom)for(y=20;y<32;++y)for(x=0;x<12;++x) {tile_set(x,y,0);stock_set(x,y,0);}
- building_count=2;buildings[1].type=0;buildings[1].state=2;buildings[1].x=eb_x;buildings[1].y=eb_y;buildings[1].worker=NONE;buildings[1].training=0;building_owner[1]=1;building_hp[1]=180;
+ building_count=2;buildings[1].type=0;buildings[1].state=2;buildings[1].x=eb_x;buildings[1].y=eb_y;buildings[1].worker=NONE;buildings[1].training=0;building_owner[1]=1;building_hp[1]=255;
  for(y=eb_y;y<eb_y+4;++y)for(x=eb_x;x<eb_x+4;++x)tile_set(x,y,11);
  for(i=N;i<RN;++i) {Unit* u=&units[i];u->x=u->tx=u->nx=eb_x+(i==N?0:5);u->y=u->ty=u->ny=eb_y-4;u->px=(u16)u->x*16;u->py=(u16)u->y*16;u->owner=1;u->state=ARRIVED;u->len=u->pos=u->progress=u->phase=0;unit_kind[i]=6;unit_hp[i]=48;unit_facing[i]=2;unit_frame[i]=9;unit_walk_dist[i]=unit_walk_phase[i]=0;}
  /* actors 10 and 11 are light reinforcements the AI trains later: dead (and 32 px sized) until then */

@@ -175,7 +175,7 @@ Area                                    Addr        Size        Decimal Bytes (A
      00000701  l__SEG75                        
      00000718  l__SEG11                        
      0000077D  l__SEG80                        
-     000007F0  l__SEG12                        
+     00000868  l__SEG12                        
      00000872  l__SEG55                        
 ASxxxx Linker V05.50.4-SDLD,  page 4.
 Hexadecimal  [32-Bits]
@@ -1353,7 +1353,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG12                              000CA000    000007F0 =        2032. bytes (REL,CON)
+_SEG12                              000CA000    00000868 =        2152. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -1361,7 +1361,7 @@ _SEG12                              000CA000    000007F0 =        2032. bytes (R
      000CA07D  _fog_target                        art_s12_b3
      000CA2F6  _fog_init                          art_s12_b3
      000CA3A3  _fog_update                        art_s12_b3
-     000CA71C  _fog_apply                         art_s12_b3
+     000CA794  _fog_apply                         art_s12_b3
 
 ASxxxx Linker V05.50.4-SDLD,  page 36.
 Hexadecimal  [32-Bits]

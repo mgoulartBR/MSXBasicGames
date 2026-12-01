@@ -71,7 +71,7 @@ void placement_confirm(void) __banked {
  for(id=1;id<BMAX;++id)if(!buildings[id].state)break;
  building_owner[id]=0;building_hp[id]=96;tower_cooldown[id]=0;
  b=&buildings[id];b->type=build_kind;b->state=1;b->x=place_x;b->y=place_y;b->worker=NONE;
- b->remaining=build_kind==2?180:240;b->training=0;b->time=0;b->rallyx=place_x;b->rallyy=place_y+building_size(build_kind);
+ b->remaining=(build_kind==2?180:240)*TSC;b->training=0;b->time=0;b->rallyx=place_x;b->rallyy=place_y+building_size(build_kind);
  if(id>=building_count)building_count=id+1;
  wood-=BW(build_kind);gold-=BG(build_kind);placement_mode=0;sfx_play(SFX_BUILD);
  building_refresh(id);build_assign(id,place_worker);hud_dirty=3;sprites_dirty=3;
@@ -91,10 +91,10 @@ void train_kind(u8 kind) __banked {
  if(b->state!=2 || b->training || !recruit_allowed(building_selected-1,kind))return;
  if(kind==6) {
   u8 j;for(j=0;j<building_count;++j)if(buildings[j].training==7)return;
-  if(wood<16 || gold<16)return;wood-=16;gold-=16;b->time=180;
+  if(wood<16 || gold<16)return;wood-=16;gold-=16;b->time=180*TSC;
  } else {
   if(!population_free() || wood<RW(kind) || gold<RG(kind)) {sfx_play(SFX_ERROR);return;}
-  wood-=RW(kind);gold-=RG(kind);b->time=kind==0?90:kind>=4?180:120;
+  wood-=RW(kind);gold-=RG(kind);b->time=(kind==0?90:kind>=4?180:120)*TSC;
  }
  b->training=kind+1;hud_dirty=3;
 }
@@ -192,8 +192,8 @@ void hud_actions(void) __banked {
   else if(b->type==5) {n=1;ic[0]=13;kd[0]=104;}
   else if(b->type==7) {n=1;ic[0]=14;kd[0]=105;}
   else if(b->type==4) {n=1;ic[0]=15;kd[0]=106;}
-  if(b->state==1) {step=b->type==2?(180-b->remaining)/18:(240-b->remaining)/24;show=1;}
-  else if(b->training) {u16 total=b->training==1?90:b->training>=5?180:120;step=(total-b->time)*10/total;show=1;}
+  if(b->state==1) {u16 tot=(b->type==2?180:240)*TSC;step=(u8)((u32)(tot-b->remaining)*10/tot);show=1;}
+  else if(b->training) {u16 total=(b->training==1?90:b->training>=5?180:120)*TSC;step=(u8)((u32)(total-b->time)*10/total);show=1;}
  } else line="";
  wm=n?1:0;
  if(hud_act_mode[p]!=wm) { /* the action area changes between icons and text: clear it and forget what was drawn */
@@ -224,6 +224,7 @@ void hud_actions(void) __banked {
   t[k]=0;hud_context_text(t);
  }
  if(!show && obj_prog && (mis.obj==OBJ_CAPTURE || mis.obj==OBJ_ESCORT)) {step=obj_prog/10;show=1;} /* mission progress when no building is busy */
+ else if(!show && mis.min_min && mis.obj!=OBJ_DESTROY && mis.obj!=OBJ_SURVIVE) {step=(u8)(game_seconds/((u16)mis.min_min*6));show=1;} /* otherwise the share of the minimum mission time */
  /* Progress bar: ten cells on the last row (only its top 4 lines are visible), filled up to `step`; blank when nothing is in progress. */
  if(step>10)step=10;
  step=show?step+1:0;

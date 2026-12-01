@@ -8,7 +8,8 @@ static const u8 ord_type[8]={2,3,1,6,5,7,1,6};
 static const i8 ord_dx[8]={4,-3,-3,5,4,-3,-3,5},ord_dy[8]={-3,-8,-3,-8,1,-12,1,-12};
 /* Balance knobs (see CHANGELOG): first wave, gap between launches, training times, gold income, wave table. */
 /* The mission (mis) sets the first wave, the wave gap and whether the two light reinforcements (actors 10 and 11) join. */
-#define ESC_HOLD 60
+#define ESC_HOLD 120
+#define MIN_WIN() do{if(game_seconds>=(u16)mis.min_min*60)game_over=1;}while(0) /* the goal counts only after the mission's minimum time */
 #define AI_TRAIN_LIGHT 15
 #define AI_TRAIN_HEAVY 25
 static const u8 wave_kind[12]={2,3, 4,1, 4,3, 4,4, 5,4, 4,4};
@@ -120,9 +121,9 @@ void end_check(void) __banked {
   switch(mis.obj) {
    case OBJ_DESTROY:if(!buildings[1].state || !building_hp[1])game_over=1;break;
    case OBJ_SURVIVE:if(game_seconds>=mis.obj_param)game_over=1;break;
-   case OBJ_KILLS:if(enemy_kills>=mis.obj_param)game_over=1;break;
-   case OBJ_GOLD:if(gold>=mis.obj_param)game_over=1;break;
-   case OBJ_BUILD:if(built_count((u8)mis.obj_param)>=(u8)(mis.obj_param>>8))game_over=1;break;
+   case OBJ_KILLS:if(enemy_kills>=mis.obj_param)MIN_WIN();break;
+   case OBJ_GOLD:if(gold>=mis.obj_param)MIN_WIN();break;
+   case OBJ_BUILD:if(built_count((u8)mis.obj_param)>=(u8)(mis.obj_param>>8))MIN_WIN();break;
    case OBJ_CAPTURE: { /* one of our units within 2 cells of the flag and no enemy within 4: +1 s; nobody of ours there: -1 s */
     u8 here=0,foe=0,p;
     for(i=0;i<RN;++i) {
@@ -133,7 +134,7 @@ void end_check(void) __banked {
     }
     if(here && !foe){if(cap_t<mis.obj_param)++cap_t;} else if(!here && cap_t)--cap_t;
     p=(u8)((u32)cap_t*100/(mis.obj_param?mis.obj_param:1));if(p!=obj_prog){obj_prog=p;hud_dirty=3;}
-    if(cap_t>=mis.obj_param)game_over=1;
+    if(cap_t>=mis.obj_param)MIN_WIN();
     break; }
    case OBJ_ESCORT: {
     u8 dx,dy,d,p;
@@ -142,7 +143,7 @@ void end_check(void) __banked {
     if(!esc_d0)esc_d0=d?d:1;
     if(d<=1){if(cap_t<ESC_HOLD)++cap_t;} else if(cap_t)--cap_t; /* arrived: the messenger must hold the spot ESC_HOLD s */
     p=cap_t?(u8)((u16)cap_t*100/ESC_HOLD):d>=esc_d0?0:(u8)((u16)(esc_d0-d)*100/esc_d0);if(p!=obj_prog){obj_prog=p;hud_dirty=3;}
-    if(cap_t>=ESC_HOLD)game_over=1;
+    if(cap_t>=ESC_HOLD)MIN_WIN();
     break; }
   }
   if(!game_over && mis.limit && mis.obj!=OBJ_SURVIVE && game_seconds>=(u16)mis.limit*60)game_over=2;
