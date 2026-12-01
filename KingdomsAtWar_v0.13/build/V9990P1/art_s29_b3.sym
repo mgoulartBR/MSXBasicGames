@@ -7,10 +7,12 @@ Symbol Table
     .__.ABS.                                                    =   00000000 G
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
+    ___muluint2ulong                                                ******** GX
     ___sdcc_bcall_ehl                                               ******** GX
-  7 ___str_0                                                        00001C87 R
+  7 ___str_0                                                        00001D1B R
     __divuchar                                                      ******** GX
     __divuint                                                       ******** GX
+    __divulong                                                      ******** GX
     __moduchar                                                      ******** GX
     __moduint                                                       ******** GX
     _art_index                                                      ******** GX
@@ -56,13 +58,13 @@ Symbol Table
     _g_BOTTOM                                                   =   0000FC48 G
     _g_BRDATR                                                   =   0000FCB2 G
     _g_BREAKV                                                   =   0000F325 G
-    _g_CAPST                                                    =   0000FCAB G
-    _g_CASPRV                                                   =   0000FCB1 G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 2
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_CAPST                                                    =   0000FCAB G
+    _g_CASPRV                                                   =   0000FCB1 G
     _g_CGTABL                                                   =   00000004 G
     _g_CHAR_16                                                  =   00000034 G
     _g_CHRCNT                                                   =   0000FAF9 G
@@ -116,13 +118,13 @@ Symbol Table
     _g_GYPOS                                                    =   0000FCB5 G
     _g_HEADER                                                   =   0000F40A G
     _g_HIGH                                                     =   0000F408 G
-    _g_HIMEM                                                    =   0000FC4A G
-    _g_INSFLG                                                   =   0000FCA8 G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 3
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_HIMEM                                                    =   0000FC4A G
+    _g_INSFLG                                                   =   0000FCA8 G
     _g_INTCNT                                                   =   0000FCA2 G
     _g_INTFLG                                                   =   0000FC9B G
     _g_INTVAL                                                   =   0000FCA0 G
@@ -176,13 +178,13 @@ Symbol Table
     _g_OLDSTT                                                   =   0000FB0C G
     _g_ONGSBF                                                   =   0000FBD8 G
     _g_PADX                                                     =   0000FC9D G
-    _g_PADY                                                     =   0000FC9C G
-    _g_PATWRK                                                   =   0000FC40 G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 4
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_PADY                                                     =   0000FC9C G
+    _g_PATWRK                                                   =   0000FC40 G
     _g_PLYCNT                                                   =   0000FB40 G
     _g_PROCNM                                                   =   0000FD89 G
     _g_PRSCNT                                                   =   0000FB35 G
@@ -236,13 +238,13 @@ Symbol Table
     _g_RG5SAV                                                   =   0000F3E4 G
     _g_RG6SAV                                                   =   0000F3E5 G
     _g_RG7SAV                                                   =   0000F3E6 G
-    _g_ROMA                                                     =   0000FAFA G
-    _g_ROMVersion                                               =   0000002B G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 5
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_ROMA                                                     =   0000FAFA G
+    _g_ROMVersion                                               =   0000002B G
     _g_RS2IQ                                                    =   0000FAF5 G
     _g_RSFCB                                                    =   0000FB04 G
     _g_RSIQLN                                                   =   0000FB06 G
@@ -296,13 +298,13 @@ Symbol Table
     _g_V9_VRAMPort                                              =   00000060 
     _g_VCBA                                                     =   0000FB41 G
     _g_VCBB                                                     =   0000FB66 G
-    _g_VCBC                                                     =   0000FB8B G
-    _g_VDP_AddrPort                                             =   00000099 
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 6
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_VCBC                                                     =   0000FB8B G
+    _g_VDP_AddrPort                                             =   00000099 
     _g_VDP_DR                                                   =   00000006 G
     _g_VDP_DW                                                   =   00000007 G
     _g_VDP_DataPort                                             =   00000098 
@@ -319,6 +321,7 @@ Symbol Table
     _g_XSAVE                                                    =   0000FAFE G
     _g_YSAVE                                                    =   0000FB00 G
     _game_over                                                      ******** GX
+    _game_seconds                                                   ******** GX
     _gold                                                           ******** GX
     _group_context                                                  ******** GX
   7 _has_building                                                   00000000 GR
@@ -326,9 +329,9 @@ Symbol Table
     _hp_u                                                           ******** GX
     _hud_act_mode                                                   ******** GX
     _hud_action_cache                                               ******** GX
-  7 _hud_actions                                                    0000141F GR
+  7 _hud_actions                                                    00001441 GR
     _hud_context                                                    ******** GX
-  7 _hud_context_text                                               000013BB GR
+  7 _hud_context_text                                               000013DD GR
     _hud_dirty                                                      ******** GX
     _hud_draw                                                       ******** GX
     _hud_icon_cache                                                 ******** GX
@@ -355,14 +358,14 @@ Symbol Table
   7 _placement_valid                                                00000250 GR
   7 _population_free                                                00000088 GR
   7 _population_limit                                               00000041 GR
-  7 _production                                                     00000C62 GR
-  7 _production_cancel                                              00000ACF GR
-  7 _recruit_allowed                                                0000085A GR
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 7
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+  7 _production                                                     00000C84 GR
+  7 _production_cancel                                              00000AF1 GR
+  7 _recruit_allowed                                                00000870 GR
     _recruit_gold                                                   ******** GX
     _recruit_gold_u                                                 ******** GX
     _recruit_wood                                                   ******** GX
@@ -393,8 +396,8 @@ Symbol Table
     _tile_set                                                       ******** GX
     _tower_cooldown                                                 ******** GX
     _tr                                                             ******** GX
-  7 _train_kind                                                     00000909 GR
-  7 _train_start                                                    00000A8B GR
+  7 _train_kind                                                     0000091F GR
+  7 _train_start                                                    00000AAD GR
     _ui_note_id                                                     ******** GX
     _ui_note_t                                                      ******** GX
     _unit_build                                                     ******** GX
@@ -415,14 +418,14 @@ Symbol Table
     _work_adjacent                                                  ******** GX
     _work_route                                                     ******** GX
     _work_stop                                                      ******** GX
-    _work_timer                                                     ******** GX
-    _work_tries                                                     ******** GX
-    _worker_kind                                                    ******** GX
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 8
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _work_timer                                                     ******** GX
+    _work_tries                                                     ******** GX
+    _worker_kind                                                    ******** GX
     _worker_task                                                    ******** GX
     b_art_index                                                     ******** GX
     b_build_assign                                              =   0000001D G
@@ -467,7 +470,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG29                                     size     1C88   flags    0
+   7 _SEG29                                     size     1D1C   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

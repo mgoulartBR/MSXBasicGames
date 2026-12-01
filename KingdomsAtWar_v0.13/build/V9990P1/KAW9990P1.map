@@ -200,9 +200,9 @@ Area                                    Addr        Size        Decimal Bytes (A
      00001146  l__SEG91                        
      0000136B  l__SEG92                        
      00001373  l__SEG106                       
-     00001397  l__SEG23                        
      000013BF  l__SEG50                        
      000013D0  l__SEG51                        
+     0000141F  l__SEG23                        
      000014E0  l__SEG30                        
      000014E6  l__SEG97                        
      000015CE  l__SEG93                        
@@ -217,8 +217,8 @@ Area                                    Addr        Size        Decimal Bytes (A
      00001ADF  l__SEG102                       
      00001ADF  l__SEG90                        
      00001B68  l__SEG88                        
-     00001C88  l__SEG29                        
      00001CBC  l__SEG26                        
+     00001D1C  l__SEG29                        
      00001D89  l__SEG103                       
      00001DCB  l__SEG101                       
      00001DFE  l__SEG61                        
@@ -235,8 +235,8 @@ Area                                    Addr        Size        Decimal Bytes (A
      00001F46  l__SEG5                         
      00001F5F  l__SEG8                         
      00001F77  l__SEG57                        
-     00001F8E  l__SEG73                        
      00001FA8  l__SEG110                       
+     00001FA9  l__SEG73                        
 ASxxxx Linker V05.50.4-SDLD,  page 5.
 Hexadecimal  [32-Bits]
 
@@ -1468,14 +1468,14 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG23                              0017A000    00001397 =        5015. bytes (REL,CON)
+_SEG23                              0017A000    0000141F =        5151. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
      0017A000  _ai_init                           art_s23_b3
      0017A58E  _ai_second                         art_s23_b3
      0017A936  _end_check                         art_s23_b3
-     0017B376  _ai_move                           art_s23_b3
+     0017B3FE  _ai_move                           art_s23_b3
 
 ASxxxx Linker V05.50.4-SDLD,  page 46.
 Hexadecimal  [32-Bits]
@@ -1556,7 +1556,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG29                              001DA000    00001C88 =        7304. bytes (REL,CON)
+_SEG29                              001DA000    00001D1C =        7452. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -1571,13 +1571,13 @@ _SEG29                              001DA000    00001C88 =        7304. bytes (R
      001DA664  _placement_choose                  art_s29_b3
      001DA6B4  _placement_toggle                  art_s29_b3
      001DA6DE  _placement_confirm                 art_s29_b3
-     001DA85A  _recruit_allowed                   art_s29_b3
-     001DA909  _train_kind                        art_s29_b3
-     001DAA8B  _train_start                       art_s29_b3
-     001DAACF  _production_cancel                 art_s29_b3
-     001DAC62  _production                        art_s29_b3
-     001DB3BB  _hud_context_text                  art_s29_b3
-     001DB41F  _hud_actions                       art_s29_b3
+     001DA870  _recruit_allowed                   art_s29_b3
+     001DA91F  _train_kind                        art_s29_b3
+     001DAAAD  _train_start                       art_s29_b3
+     001DAAF1  _production_cancel                 art_s29_b3
+     001DAC84  _production                        art_s29_b3
+     001DB3DD  _hud_context_text                  art_s29_b3
+     001DB441  _hud_actions                       art_s29_b3
 ASxxxx Linker V05.50.4-SDLD,  page 52.
 Hexadecimal  [32-Bits]
 
@@ -1813,7 +1813,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG73                              0049A000    00001F8E =        8078. bytes (REL,CON)
+_SEG73                              0049A000    00001FA9 =        8105. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
