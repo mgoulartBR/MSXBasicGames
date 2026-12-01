@@ -4,7 +4,7 @@ Branch `claude/trusting-dirac-x9z16y` (repositório `mgoulartBR/MSXBasicGames`).
 
 | Item | Valor |
 |---|---|
-| SHA-256 da ROM | `64ba2714c994a5d317f2e16bd2723f9e6b18ac78ec6105a7a2692a6ff1a8cb16` |
+| SHA-256 da ROM | `0690cf65b6733af98455e13c87009fdd20956eda4885545d95819fc897d9e01e` |
 | Tamanho | 1 048 576 B (128 segmentos de 8 KB; usados até o 107) |
 | Código fixo | termina em 93D1 contando a biblioteca e os valores iniciais (limite A000: sobram ~3 KB) |
 | RAM | termina em EA44 (limite F380: sobram ~2,3 KB) |
@@ -69,7 +69,7 @@ Detalhes por versão: `KingdomsAtWar_v0.13/CHANGELOG.md`. Roteiro: `PLANO_v1.md`
 
 ## 3. Como foi verificado
 
-- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa, com o ROM final v0.31 (SHA acima): código de saída 0, nenhuma falha de jogo; o teste `ui_hud` (clique no ícone do castelo) falhou duas vezes dentro da suíte, passou isolado em todas as tentativas e foi reforçado, o restante da suíte (`options_menu`, `verify_fog_p1`) foi rodado à mão e passou.
+- **Suíte de regressão** (`bash tests/suite012.sh V9990P1`, ~40 min no openMSX): ~65 scripts, entre eles `bigmap`, `bigmap_ai`, `bigmap128`, `allmaps` (as 8 missões, com `KAW_SIDE=1` as dos mortos), `campaign_flow`, `menu_flow`, `options_menu`, `ui_polish`, `ui_hud`, `music`, `undead_campaign`, `undead_rules`, além dos testes antigos de combate, fog, economia e mouse. Última rodada completa, com o ROM final v0.32 (SHA acima): código de saída 0, nenhuma falha de jogo; o teste `ui_hud` (clique no ícone do castelo) falhou duas vezes dentro da suíte, passou isolado em todas as tentativas e foi reforçado, o restante da suíte (`options_menu`, `verify_fog_p1`) foi rodado à mão e passou.
 - Os testes de música usam a máquina `C-BIOS_MSX2+` (traz MSX-Music); os demais, `C-BIOS_MSX2` com `gfx9000`.
 - Gravações de referência do áudio (feitas do emulador): `entrega/trilha_FM_v0.28.mp3` (humanos e efeitos), `entrega/trilha_FM_insepultos_v0.28.mp3` e `entrega/trilha_missoes_v0.28.mp3` (18 s de cada faixa por missão).
 - **Testes instáveis conhecidos:** `box011` (arrasto rápido do mouse) falha de vez em quando e é repetido até 3 vezes na suíte; cliques de teclado em `ui_hud` e `ui_polish` têm repetição por causa disso.
@@ -144,3 +144,7 @@ Mapa aproximado dos bancos da ROM: até ~31 código e arte de unidades e prédio
 
 ## Atualização v0.31 - missões mais longas
 Ouro 1200, 3 quartéis na missão 1, escolta com mensageiro lento e posse de 60 s no destino (a 90% do caminho), captura de 300 s, ondas mais seguidas nas missões de destruir base. Detalhes e ressalvas em `CHANGELOG.md` (v0.31). **Tempos reais de ouro, construir e destruir base não foram medidos**: confirmar jogando.
+
+
+## Atualização v0.32 - desempenho e ritmo
+Desempenho: rolagem ~24 fps e andar ~24 fps (antes ~20 e ~22), com bem menos quadros acima de 100 ms; ainda não é 30 fps firme. Ritmo: construção e treino 3x mais lentos, tempo mínimo por missão (6 a 10 min nas missões de construir, ouro, captura e escolta), metas maiores. Suíte completa: saída 0, 88 blocos, nenhuma falha. Durações reais de ouro, construir e destruir base não foram medidas.

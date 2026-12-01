@@ -401,3 +401,13 @@ FREE mostra 0/4 porque os quatro lugares disponíveis no motor atual estão ocup
 - Testes: `objectives.tcl` escolta desliga a IA durante a espera e confere o progresso durante a posse.
 - Aviso de metodo: o build leva mais de 10 min e o log de progresso fica em `build-V9990P1.log` (o `build.sh` so imprime no final). Tarefas em segundo plano morrem aos 30 min: usar `timeout` de 2 h.
 - **Nao medido:** tempos reais das missoes de ouro, construir e destruir base (so estimativa; o jogador automatico nao joga a economia). Confirmar jogando.
+
+## v0.32 - desempenho e ritmo das missoes
+- **Desempenho (openMSX, mapa 64x64, quadros por segundo):** rolagem 19,9 -> ~24; andar com 4 unidades 22,1 -> ~24, e os quadros acima de 100 ms (que o relatorio v0.29 descartava) quase sumiram (85 -> 225 quadros validos em 12 s). Causas achadas com amostragem de PC (`tests/prof_play*.tcl`, `tools/pcprof.py`):
+  - a varredura de "cura" da camada B redesenhava 6 celulas por quadro, o tempo todo, mesmo parado (~45% da CPU); agora 2 por quadro parado e 0 ocupado (`video_stream`);
+  - `p1_cell` consultava a nevoa duas vezes; leituras/escritas de VRAM do mapa faziam conta de 32 bits (`vm_get16/vm_put16`, `MG/MP`);
+  - `fog_apply` varria a caixa dos dois discos de visao (~130 celulas) chamando `in_disc` duas vezes por celula; agora so visita as celulas que mudam (intervalos por linha, `row_iv`). Codigo fixo termina em 927F (antes 93D1).
+  - Limite: continua ~24 fps com picos de 70-80 ms; 30 fps firmes pedem mexer no desenho dos sprites e na busca de caminho. A "lentidao na reescrita de textos" nao foi medida a parte.
+- **Ritmo:** construcao e treino x3 (`TSC`: casa/quartel 24 s, soldado 12 s). Tempo minimo por missao (`min`, byte 13 do registro; `MIN_WIN`): construir 6 min, captura 8, ouro 10, escolta 6; metas: 3 quarteis, ouro 1500, sobreviver 8 e 12 min, escolta com posse de 120 s, chave inimiga com 255 de vida. A barra do HUD mostra o avanco do tempo minimo. Textos de meta e briefing atualizados nos 4 idiomas.
+- Testes: obra com tempo original no auxiliar `build`, chave 255, objetivos sem tempo minimo. Suite completa: codigo de saida 0, 88 blocos, nenhuma falha.
+- **Nao medido:** a duracao real das missoes de ouro, construir e destruir base (so estimativa); depende de jogar.
